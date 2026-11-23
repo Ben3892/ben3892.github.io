@@ -6,6 +6,7 @@ on:
       - 'codex/pr/homepage-*'
 
 permissions:
+  contents: read
   pull-requests: write
 
 concurrency:
