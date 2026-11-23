@@ -6,6 +6,8 @@ published: true
 order: 4
 period: "持续迭代"
 project_type: "OPEN SOURCE · EVALUATION"
+repository_url: "https://github.com/Ben3892/data_evaluation_loop"
+project_status: "离线评分与接口已实现"
 role: "评测诊断 · 实验闭环"
 stack:
   - Capability Slices

@@ -6,6 +6,8 @@ published: true
 order: 5
 period: "持续迭代"
 project_type: "OPEN SOURCE · TRAINING"
+repository_url: "https://github.com/Ben3892/nano_model_experiment_framework"
+project_status: "CPU 实验已有记录，GPU 待验收"
 role: "实验设计 · 训练与评测"
 stack:
   - PyTorch

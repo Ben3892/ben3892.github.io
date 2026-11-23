@@ -21,13 +21,21 @@
   {% if post.excerpt %}
     <p class="project-card__summary">{{ post.excerpt | markdownify | strip_html | strip_newlines }}</p>
   {% endif %}
+  {% if post.project_status %}
+    <p class="project-stage"><strong>当前状态</strong>{{ post.project_status | escape }}</p>
+  {% endif %}
 
+  {% if project_tags and project_tags.size > 0 %}
+    <div class="project-card__tags">
+    {% for tag in project_tags %}
+      <span class="meta-chip">{{ tag | escape }}</span>
+    {% endfor %}
+    </div>
+  {% endif %}
   <div class="project-card__footer">
-    {% if project_tags and project_tags.size > 0 %}
-      {% for tag in project_tags %}
-        <span class="meta-chip">{{ tag }}</span>
-      {% endfor %}
+    <a href="{{ base_path }}{{ post.url }}" aria-label="{{ card_link_label }}：{{ post.title | escape }}">{{ card_link_label }}</a>
+    {% if post.repository_url %}
+      <a href="{{ post.repository_url | escape }}" aria-label="查看源代码：{{ post.title | escape }}">源代码</a>
     {% endif %}
-    <a href="{{ base_path }}{{ post.url }}" aria-label="{{ card_link_label }}：{{ post.title }}">{{ card_link_label }} <span aria-hidden="true">→</span></a>
   </div>
 </article>
