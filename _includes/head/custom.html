@@ -12,6 +12,9 @@
 <meta name="theme-color" content="#ffffff"/>
 <link rel="stylesheet" href="{{ base_path }}/assets/css/academicons.css"/>
 <link rel="stylesheet" href="{{ base_path }}/assets/css/custom.css"/>
+{% if page.url == "/" or page.url == "/portfolio/" or page.url == "/publications/" %}
+<link rel="stylesheet" href="{{ '/assets/css/homepage.css' | relative_url }}"/>
+{% endif %}
 
 
 <!-- Support for MatJax -->
