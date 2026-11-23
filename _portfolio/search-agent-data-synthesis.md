@@ -135,3 +135,10 @@ $$
 ## 结果
 
 形成了“检索构建—图上采样—轨迹合成—质量控制—能力评测”的完整多跳数据生产流程。
+
+## 开源检索环境
+
+[search_agent_environment](https://github.com/Ben3892/search_agent_environment) 公开了上述方向中的离线检索服务：从 JSONL/Parquet 语料构建 dense FAISS 与 BM25 索引，组合召回与重排，并提供 `/search`、`/search_chunks` 和 `/visit` 接口。仓库还记录了 SGLang embedding/reranker 服务的启动方式、本地模型、模板与索引路径等部署前提。
+
+当前公开实现主要覆盖检索环境；完整 GPU 链路仍需在目标环境验证。实体图采样、轨迹合成与中训练效果的范围，以各自的实验记录为准。
+

@@ -8,7 +8,7 @@ author_profile: true
   <p class="home-intro__eyebrow">LLM SYSTEMS · DISTILLATION · HIGH-PERFORMANCE COMPUTING</p>
   <h2 id="home-intro-title" class="home-intro__title">让大模型训练更高效、更可靠。</h2>
   <p class="home-intro__lead">
-    我目前在百度搜索策略部从事大语言模型预训练与中训练，关注知识蒸馏、训练数据闭环、search agent mid-training及大模型可解释性问题。
+    我目前在百度搜索策略部从事大语言模型预训练与中训练，关注知识蒸馏、训练数据与评测闭环、搜索 Agent 中训练及大模型可解释性。
   </p>
   <div class="home-intro__actions">
     <a class="btn btn--primary" href="{{ site.baseurl }}/publications/">查看论文</a>
@@ -25,7 +25,7 @@ author_profile: true
     2025 年 8 月至今，我在百度参与 100B 级 MoE 搜索大模型的预训练与中训练，主要负责蒸馏目标、数学与代码数据策略、评测归因和搜索 Agent 数据合成。
   </p>
   <p>
-    我于cuhksz获得ds master学位，本科毕业于华南理工大学。此前曾在字节跳动飞书搜索团队从事企业知识问答模型的 SFT 训练与优化。
+    我在香港中文大学（深圳）获得数据科学硕士学位，本科毕业于华南理工大学。此前曾在字节跳动飞书搜索团队从事企业知识问答模型的 SFT 训练与优化。
   </p>
 </section>
 
@@ -62,7 +62,7 @@ author_profile: true
     <article class="work-card">
       <p class="work-card__type">LLM TRAINING</p>
       <h3>大模型蒸馏目标设计</h3>
-      <p>分析 Forward KL 与 NTP 的领域权衡，并以动态监督策略完成规模化验证</p>
+      <p>分析 Forward KL 与 NTP 的领域权衡，并将领域条件监督策略从代理实验扩展到目标模型。</p>
       <p class="work-card__links"><a href="{{ '/portfolio/llm-distillation-objectives/' | relative_url }}">项目详情 →</a></p>
     </article>
     <article class="work-card">
@@ -74,8 +74,26 @@ author_profile: true
     <article class="work-card">
       <p class="work-card__type">DATA & EVALUATION</p>
       <h3>数学与代码数据质量闭环</h3>
-      <p>构建合成、过滤、沙箱校验与评测归因，提升pass@k、薄弱领域以及容易看见的错误</p>
+      <p>连接合成、过滤、沙箱校验与错误归因，通过等 Token 对照实验验证数据干预的收益。</p>
       <p class="work-card__links"><a href="{{ '/portfolio/math-code-data-pipeline/' | relative_url }}">项目详情 →</a></p>
+    </article>
+    <article class="work-card">
+      <p class="work-card__type">OPEN SOURCE · EVALUATION</p>
+      <h3>能力诊断与题级评测闭环</h3>
+      <p>连接能力切片、过程标注与重复作答统计，已接入 AIME 整数答案判分和 pass@k。</p>
+      <p class="work-card__links"><a href="{{ '/portfolio/evaluation-diagnosis-loop/' | relative_url }}">项目详情</a> · <a href="https://github.com/Ben3892/data_evaluation_loop">GitHub</a></p>
+    </article>
+    <article class="work-card">
+      <p class="work-card__type">OPEN SOURCE · TRAINING</p>
+      <h3>最小训练与递归 SFT 实验框架</h3>
+      <p>统一预训练、SFT 与 checkpoint 流转；已提供 A800 验收脚本，真实 GPU 验证待完成。</p>
+      <p class="work-card__links"><a href="{{ '/portfolio/training-experiment-framework/' | relative_url }}">项目详情</a> · <a href="https://github.com/Ben3892/nano_model_experiment_framework">GitHub</a></p>
+    </article>
+    <article class="work-card">
+      <p class="work-card__type">OPEN SOURCE · SEARCH AGENT</p>
+      <h3>搜索 Agent 离线检索环境</h3>
+      <p>组合 BM25、Embedding/FAISS 与重排，提供文档搜索、chunk 检索与访问接口。</p>
+      <p class="work-card__links"><a href="{{ '/portfolio/search-agent-data-synthesis/' | relative_url }}">项目详情</a> · <a href="https://github.com/Ben3892/search_agent_environment">GitHub</a></p>
     </article>
   </div>
 </section>
@@ -87,11 +105,12 @@ author_profile: true
       <h2>最新动态</h2>
     </div>
     <ul class="timeline-list">
+      <li><time datetime="2026-11-23">2026-11-23</time><span>训练实验框架合并 <a href="https://github.com/Ben3892/nano_model_experiment_framework/pull/2">A800 smoke 脚本与原生 Megatron RSI 接入</a>，真实 GPU 验收待完成。</span></li>
+      <li><time datetime="2026-11-20">2026-11-20</time><span>评测闭环合并 <a href="https://github.com/Ben3892/data_evaluation_loop/pull/2">AIME 整数答案判分与 pass@k</a>，支持导入结果的离线评测。</span></li>
       <li><time>2026-07</time><span>预印本 <em>Let the Data Decide</em> 发布于 arXiv。</span></li>
       <li><time>2025-08</time><span>加入百度搜索策略部，从事大模型预训练与中训练。</span></li>
-      <li><time>2025-07</time><span>获cuhksz data
-       science master</span></li>
-      <li><time>2023-07</time><span>获华南理工大学学士学位</span></li>
+      <li><time>2025-07</time><span>获香港中文大学（深圳）数据科学硕士学位。</span></li>
+      <li><time>2023-07</time><span>获华南理工大学学士学位。</span></li>
     </ul>
   </div>
 
@@ -129,3 +148,4 @@ author_profile: true
     <a class="btn btn--inverse" href="https://github.com/{{ site.author.github }}">GitHub</a>
   </div>
 </section>
+
