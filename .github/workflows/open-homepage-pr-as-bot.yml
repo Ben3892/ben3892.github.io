@@ -38,10 +38,13 @@ jobs:
             fi
             title=${COMMIT_MESSAGE%%$'\n'*}
             title=${title:-"Changes from $head"}
-            pr=$(gh api --method POST "$endpoint" \
+            if ! response=$(gh api --method POST "$endpoint" \
               -f "base=$BASE_BRANCH" -f "head=$head" -f "title=${title:0:240}" \
-              -f "body=$body" \
-              --jq '[.html_url, .user.login] | @tsv')
+              -f "body=$body"); then
+              printf '%s\n' "$response" >&2
+              exit 1
+            fi
+            pr=$(jq -r '[.html_url, .user.login] | @tsv' <<< "$response")
           fi
 
           IFS=$'\t' read -r url author <<< "$pr"
