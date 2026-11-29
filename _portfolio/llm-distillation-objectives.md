@@ -42,6 +42,30 @@ read_time: false
 
 按领域训练在 MBPP 上超过两组基线；在 MATH-500 上，相比纯蒸馏追回 20.20 个百分点，仍比纯 NTP 低 1.20 个百分点。PIQA 则接近纯蒸馏。这样的取舍支持在同一个模型里保留两种监督信号。[论文表 10–11](https://github.com/Ben3892/domain_routing_distillation/blob/383ff67d1ebba8e351776b2247f0f607bb0360b5/Let_the_Data_Decide.pdf)
 
+## 为什么用领域标签来选训练目标？
+
+我们从训练语料抽取 **1B tokens**，固定教师 Top-256、温度 1。先看图 3 左栏：在通用、数学、代码三个领域，语料中实际出现的 token 都有超过 97% 能进入教师候选集。真正拉开差距的是中栏：**进入候选集以后，教师分给这个 token 多少概率？**
+
+<a href="../../images/domain-routing/domain_routing-diagnostics.webp"><img src="../../images/domain-routing/domain_routing-diagnostics.webp" width="1680" height="492" loading="lazy" style="display:block;max-width:100%;height:auto" alt="三个域的教师 Top-256 覆盖率均高于 97%；命中后，教师给实际 token 的平均概率从通用的 49.58% 升至代码的 82.58%。"></a>
+
+这个条件均值（CondOTMass）在通用、数学、代码上分别为 **49.58%、65.56%、82.58%**。在通用数据上，教师平均还留了约一半概率给其他候选；在代码上，概率更集中于实际出现的 token。领域标签由此提供了一条选择监督信号的线索，前面的等预算训练对照检验了这条线索是否有用。
+
+**既然能测到每个 token 的概率，直接用它来分流会怎样？** 论文也试了 OTMass：命中时取教师给实际 token 的概率，未命中时记为 0。在 MATH-500 Pass@128 上，两档 OTMass 阈值中较好的一档达到 **74.00%**，高于纯蒸馏的 **63.00%**；按领域分流达到 **83.20%**，接近纯 NTP 的 **84.40%**。这是我们在这套训练配置下保留领域路由的直接依据。[论文 §7.2–7.3，图 3 与表 11、13](https://github.com/Ben3892/domain_routing_distillation/blob/383ff67d1ebba8e351776b2247f0f607bb0360b5/Let_the_Data_Decide.pdf)
+
+<details>
+<summary>展开两组消融：Top-k 和温度各改变了什么？</summary>
+
+<p><strong>扩大 Top-k，更多实际 token 能进入候选集。</strong> 固定温度 1，Top-1 到 Top-256 的覆盖率从 71.57% 升至 98.76%。同时，命中后实际 token 的平均概率从 1 降至 0.6439。图 1 左上和中上两栏分别展示了这两种变化。</p>
+
+<a href="../../images/domain-routing/topk-diagnostics.webp"><img src="../../images/domain-routing/topk-diagnostics.webp" width="1680" height="927" loading="lazy" style="display:block;max-width:100%;height:auto" alt="温度为 1 时，Top-k 从 1 增至 256，实际 token 的覆盖率从 71.57% 升至 98.76%。"></a>
+
+<p><strong>调高温度，概率会在同一组候选之间重新分配。</strong> 固定 Top-256，从温度 0.25 调到 1，候选成员保持相同，教师分布的熵从 0.1909 升至 1.1166。图 2 显示，首选 token 分到的概率随之下降。</p>
+
+<a href="../../images/domain-routing/temperature-diagnostics.webp"><img src="../../images/domain-routing/temperature-diagnostics.webp" width="1680" height="507" loading="lazy" style="display:block;max-width:100%;height:auto" alt="固定 Top-256，温度从 0.25 升至 1，教师分布的熵从 0.1909 升至 1.1166。"></a>
+
+<p><a href="https://github.com/Ben3892/domain_routing_distillation/blob/383ff67d1ebba8e351776b2247f0f607bb0360b5/Let_the_Data_Decide.pdf">论文 §6.3–6.4，图 1–2</a></p>
+</details>
+
 ## 从代理实验到目标模型
 
 我搭建了离线 Forward KL 训练流程，在 T 级预训练数据上开展裁剪恢复，并比较不同领域、Top-k、温度和 LM loss 权重。裁剪后的 V1 Base 在代表性评测上保留教师约 92% 的能力，数学为 85%，代码为 88%。这些是裁剪后的起点；上图单独比较后续训练目标。
