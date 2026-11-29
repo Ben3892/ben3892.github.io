@@ -33,6 +33,12 @@ jobs:
             --jq '.[] | [.html_url, .user.login] | @tsv')
 
           if [[ -z "$pr" ]]; then
+            ahead=$(gh api "repos/$GITHUB_REPOSITORY/compare/$BASE_BRANCH...$GITHUB_SHA" --jq .ahead_by)
+            if [[ "$ahead" == 0 ]]; then
+              printf 'Branch has no new commits relative to %s.\n' "$BASE_BRANCH" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+
             body=${COMMIT_MESSAGE#*$'\n'}
             if [[ "$body" == "$COMMIT_MESSAGE" ]]; then
               body="Homepage content update prepared for human review."
