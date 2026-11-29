@@ -292,3 +292,9 @@ $$
 - Teacher Logits 可以视为比 One-hot Label 更密集的训练信号。
 
 > 公开页面仅展示可对外说明的方法与结果，具体模型和内部实验配置已省略。
+
+## 开源实现与复现范围
+
+[domain_routing_distillation](https://github.com/Ben3892/domain_routing_distillation) 已于 **2026-11-26** 合并 [实验启动器、matched controls 与论文实验协议](https://github.com/Ben3892/domain_routing_distillation/pull/1)。公开配置覆盖 LM、KD、领域路由、匹配 KD 预算的混合/随机对照，以及 Top-k、温度、OTMass 与 Entropy 路由设置。
+
+CPU 合成 smoke 用于检查目标与路由行为。完整 GPU 复现仍需训练数据、teacher 缓存、checkpoint、评测 harness 与后端接入；入口、控制变量及 CPU/Megatron 温度实现的差异见 [实验指南](https://github.com/Ben3892/domain_routing_distillation/blob/main/projects/README.md)。

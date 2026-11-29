@@ -34,7 +34,8 @@ read_time: false
 | PyTorch 预训练与 SFT | 使用小型 Dense GPT；SFT 对 response 与 EOS 计算损失，支持从同后端的预训练权重热启。 |
 | Pai-Megatron-Patch | 适配上游 Qwen3 训练入口，生成预训练与 SFT 输入、tokenizer 和启动配置；保留分布式 checkpoint 与训练日志。 |
 | A800 验收 | 提供单卡与双卡 DP smoke 脚本，核对拓扑、有限 loss、checkpoint 文件及 SFT 实际加载的父目录和 iteration。 |
-| 原生 Megatron rollout | 提供从 `torch_dist` checkpoint 加载并进行单卡采样的实现，固定加载 iteration，并检查 tracker 漂移。 |
+| checkpoint 清单 | 检查 `metadata.json` 声明的分片/公共存储后端与版本，并将格式清单纳入文件摘要。 |
+| 原生 Megatron rollout | 提供从 `torch_dist` checkpoint 加载并进行单卡采样的实现，固定加载 iteration，并检查 tracker 漂移；单 rank 验收入口保存请求、启动配置、响应与加载日志。 |
 
 ## 递归 SFT 的实验设计
 
@@ -48,6 +49,8 @@ read_time: false
 
 **2026-11-23** 已合并 [A800 smoke 脚本与原生 Megatron RSI 接入](https://github.com/Ben3892/nano_model_experiment_framework/pull/2)。
 
+**2026-11-25** 已合并 [checkpoint 清单校验与单 rank rollout 验收](https://github.com/Ben3892/nano_model_experiment_framework/pull/3)。新增测试覆盖缺失或不支持的格式清单、预期 iteration、单样本请求与产物契约；worker 使用模拟实现检查协议，真实 A800 加载与生成仍需在目标节点验收。
+
 | 状态 | 范围 |
 | --- | --- |
 | 已有 CPU 实验记录 | PyTorch 小模型预训练、SFT 热启及递归/固定生成器对照，使用合成算术数据验证流程。 |
@@ -55,5 +58,7 @@ read_time: false
 | 后续计划 | verl 与 OPD/RL 实验接入。 |
 
 CPU 合成实验用于验证流程与对照设计，其结果不能直接推广为真实模型能力提升。真实 A800 验收应以目标节点产生的日志、checkpoint 和验收汇总为准。
+
+单 rank rollout 的验收目标是成功加载与生成；答案正确率由独立评测记录。
 
 启动方式、产物约定和后续计划见 [README](https://github.com/Ben3892/nano_model_experiment_framework#readme)，A800 验收入口见 [scripts/a800_smoke.sh](https://github.com/Ben3892/nano_model_experiment_framework/blob/main/scripts/a800_smoke.sh)。
