@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 455" width="560" height="455" role="img" aria-labelledby="t d"><title id="t">13 项常规评测的逐项取舍</title><desc id="d">四项高于逐项较强单目标，一项持平，八项低于。MBPP 加 3.60 个百分点，RACE 减 1.91 个百分点。</desc><g font-family="system-ui,sans-serif"><rect x="0" y="0" width="560" height="455" fill="#f7f8f4"/><text x="16" y="30" text-anchor="start" font-size="19" font-weight="bold" fill="#203835">领域路由比每项较强的单目标基线高多少？</text>
+<text x="16" y="56" text-anchor="start" font-size="14" font-weight="normal" fill="#203835">领域路由得分 − max（纯 NTP，纯蒸馏） · 百分点</text>
+<rect x="170" y="83" width="1" height="329" fill="#dce4df"/>
+<text x="170" y="79" text-anchor="middle" font-size="12" font-weight="normal" fill="#203835">-2</text>
+<rect x="223" y="83" width="1" height="329" fill="#dce4df"/>
+<text x="223" y="79" text-anchor="middle" font-size="12" font-weight="normal" fill="#203835">-1</text>
+<rect x="276" y="83" width="1" height="329" fill="#85978e"/>
+<text x="276" y="79" text-anchor="middle" font-size="12" font-weight="normal" fill="#203835">0</text>
+<rect x="329" y="83" width="1" height="329" fill="#dce4df"/>
+<text x="329" y="79" text-anchor="middle" font-size="12" font-weight="normal" fill="#203835">1</text>
+<rect x="382" y="83" width="1" height="329" fill="#dce4df"/>
+<text x="382" y="79" text-anchor="middle" font-size="12" font-weight="normal" fill="#203835">2</text>
+<rect x="435" y="83" width="1" height="329" fill="#dce4df"/>
+<text x="435" y="79" text-anchor="middle" font-size="12" font-weight="normal" fill="#203835">3</text>
+<rect x="488" y="83" width="1" height="329" fill="#dce4df"/>
+<text x="488" y="79" text-anchor="middle" font-size="12" font-weight="normal" fill="#203835">4</text>
+<text x="16" y="104" text-anchor="start" font-size="15" font-weight="normal" fill="#203835">MBPP</text>
+<rect x="276" y="93" width="190.8" height="12" fill="#267666"/>
+<text x="541" y="104" text-anchor="end" font-size="15" font-weight="bold" fill="#203835">+3.60</text>
+<text x="16" y="129" text-anchor="start" font-size="15" font-weight="normal" fill="#203835">BBH</text>
+<rect x="276" y="118" width="44.519999999999996" height="12" fill="#267666"/>
+<text x="541" y="129" text-anchor="end" font-size="15" font-weight="bold" fill="#203835">+0.84</text>
+<text x="16" y="154" text-anchor="start" font-size="15" font-weight="normal" fill="#203835">MATH (Minerva)</text>
+<rect x="276" y="143" width="10.600000000000001" height="12" fill="#267666"/>
+<text x="541" y="154" text-anchor="end" font-size="15" font-weight="bold" fill="#203835">+0.20</text>
+<text x="16" y="179" text-anchor="start" font-size="15" font-weight="normal" fill="#203835">HellaSwag</text>
+<rect x="276" y="168" width="7.420000000000001" height="12" fill="#267666"/>
+<text x="541" y="179" text-anchor="end" font-size="15" font-weight="bold" fill="#203835">+0.14</text>
+<text x="16" y="204" text-anchor="start" font-size="15" font-weight="normal" fill="#203835">DROP</text>
+<rect x="276" y="193" width="2" height="12" fill="#916454"/>
+<text x="541" y="204" text-anchor="end" font-size="15" font-weight="bold" fill="#203835">0.00</text>
+<text x="16" y="229" text-anchor="start" font-size="15" font-weight="normal" fill="#203835">CMMLU</text>
+<rect x="273.35" y="218" width="2.6500000000000004" height="12" fill="#916454"/>
+<text x="541" y="229" text-anchor="end" font-size="15" font-weight="bold" fill="#203835">-0.05</text>
+<text x="16" y="254" text-anchor="start" font-size="15" font-weight="normal" fill="#203835">TriviaQA</text>
+<rect x="267.52" y="243" width="8.48" height="12" fill="#916454"/>
+<text x="541" y="254" text-anchor="end" font-size="15" font-weight="bold" fill="#203835">-0.16</text>
+<text x="16" y="279" text-anchor="start" font-size="15" font-weight="normal" fill="#203835">GSM8K</text>
+<rect x="267.52" y="268" width="8.48" height="12" fill="#916454"/>
+<text x="541" y="279" text-anchor="end" font-size="15" font-weight="bold" fill="#203835">-0.16</text>
+<text x="16" y="304" text-anchor="start" font-size="15" font-weight="normal" fill="#203835">MMLU-Pro</text>
+<rect x="262.22" y="293" width="13.780000000000001" height="12" fill="#916454"/>
+<text x="541" y="304" text-anchor="end" font-size="15" font-weight="bold" fill="#203835">-0.26</text>
+<text x="16" y="329" text-anchor="start" font-size="15" font-weight="normal" fill="#203835">PIQA</text>
+<rect x="261.69" y="318" width="14.31" height="12" fill="#916454"/>
+<text x="541" y="329" text-anchor="end" font-size="15" font-weight="bold" fill="#203835">-0.27</text>
+<text x="16" y="354" text-anchor="start" font-size="15" font-weight="normal" fill="#203835">MMLU</text>
+<rect x="238.37" y="343" width="37.629999999999995" height="12" fill="#916454"/>
+<text x="541" y="354" text-anchor="end" font-size="15" font-weight="bold" fill="#203835">-0.71</text>
+<text x="16" y="379" text-anchor="start" font-size="15" font-weight="normal" fill="#203835">C-Eval</text>
+<rect x="217.17" y="368" width="58.830000000000005" height="12" fill="#916454"/>
+<text x="541" y="379" text-anchor="end" font-size="15" font-weight="bold" fill="#203835">-1.11</text>
+<text x="16" y="404" text-anchor="start" font-size="15" font-weight="normal" fill="#203835">RACE</text>
+<rect x="174.77" y="393" width="101.22999999999999" height="12" fill="#916454"/>
+<text x="541" y="404" text-anchor="end" font-size="15" font-weight="bold" fill="#203835">-1.91</text>
+<text x="16" y="438" text-anchor="start" font-size="14" font-weight="normal" fill="#203835">按差值排序。零线表示与该任务较强基线持平。</text></g></svg>
