@@ -75,14 +75,14 @@ author_profile: true
       <article class="opensource-card">
         <p class="opensource-card__area">评测诊断</p>
         <h3>能力诊断与题级评测闭环</h3>
-        <p>记录能力切片、过程标注和重复作答，支持 AIME 整数答案判分与 pass@k。</p>
-        <p class="project-stage"><strong>当前状态</strong>离线评分与接口已实现</p>
+        <p>记录能力切片、过程标注和重复作答，支持 AIME 原始响应提取、整数判分与 pass@k。</p>
+        <p class="project-stage"><strong>当前状态</strong>已提供公开响应回放与契约校验</p>
         <div class="opensource-card__links"><a href="{{ '/portfolio/evaluation-diagnosis-loop/' | relative_url }}">项目介绍</a><a href="https://github.com/Ben3892/data_evaluation_loop" aria-label="查看 data_evaluation_loop 源代码">源代码</a></div>
       </article>
       <article class="opensource-card">
         <p class="opensource-card__area">训练实验</p>
         <h3>最小训练与递归 SFT 框架</h3>
-        <p>统一预训练、SFT 与 checkpoint 流转，支持 PyTorch 和 Pai-Megatron-Patch。</p>
+        <p>统一预训练、SFT 与 checkpoint 流转，新增格式清单校验和单 rank rollout 验收入口。</p>
         <p class="project-stage"><strong>当前状态</strong>CPU 实验已有记录，GPU 待验收</p>
         <div class="opensource-card__links"><a href="{{ '/portfolio/training-experiment-framework/' | relative_url }}">项目介绍</a><a href="https://github.com/Ben3892/nano_model_experiment_framework" aria-label="查看 nano_model_experiment_framework 源代码">源代码</a></div>
       </article>
@@ -115,6 +115,9 @@ author_profile: true
     <div>
       <div class="profile-section__heading"><div><p class="profile-kicker">UPDATES</p><h2>最新动态</h2></div></div>
       <ul class="profile-timeline">
+        <li><time datetime="2026-11-26">2026-11-26</time><p>合并 <a href="https://github.com/Ben3892/domain_routing_distillation/pull/1">领域路由实验启动器与 matched controls</a>，提供配置矩阵和 CPU 合成 smoke。</p></li>
+        <li><time datetime="2026-11-25">2026-11-25</time><p>合并 <a href="https://github.com/Ben3892/data_evaluation_loop/pull/4">AIME 公开响应回放与契约校验</a>，覆盖答案提取、重复作答配对及 pass@k。</p></li>
+        <li><time datetime="2026-11-25">2026-11-25</time><p>合并 <a href="https://github.com/Ben3892/nano_model_experiment_framework/pull/3">checkpoint 清单校验与单 rank rollout 验收入口</a>，真实 A800 验证仍待完成。</p></li>
         <li><time datetime="2026-11-23">2026-11-23</time><p>合并 <a href="https://github.com/Ben3892/nano_model_experiment_framework/pull/2">A800 smoke 脚本与原生 Megatron RSI 接入</a>，真实 GPU 验收待完成。</p></li>
         <li><time datetime="2026-11-20">2026-11-20</time><p>合并 <a href="https://github.com/Ben3892/data_evaluation_loop/pull/2">AIME 整数答案判分与 pass@k</a>，支持导入结果的离线评测。</p></li>
         <li><time datetime="2026-07">2026-07</time><p>预印本 <a href="https://arxiv.org/abs/2607.16246"><em>Let the Data Decide</em></a> 发布于 arXiv。</p></li>
