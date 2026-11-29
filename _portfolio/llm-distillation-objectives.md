@@ -22,25 +22,15 @@ read_time: false
 
 ## 数学和代码也该跟教师学吗？
 
-我负责裁剪后 MoE 模型的离线蒸馏与训练目标消融。对同一个学生模型，纯蒸馏在 PIQA 上得分更高，纯 NTP 在数学多次采样上更强。我最终采用了按训练样本的领域分配目标：**通用数据学习教师的下一 token 分布（Forward KL），数学和代码学习语料中的实际 token（NTP）。**
+我负责裁剪后 MoE 模型的离线蒸馏流程和训练目标消融。同一个学生、同一批数据，换一种监督信号，优势就换了位置：PIQA 上纯蒸馏比纯 NTP 高 **1.47 个百分点**；AIME 2024 Pass@128 上纯 NTP 却高出 **13.33 个百分点**。我想知道，一个模型能否在通用语料上学习教师给出的备选 token，同时在数学和代码上保留对原文的监督？[论文表 4–5](https://github.com/Ben3892/domain_routing_distillation/blob/383ff67d1ebba8e351776b2247f0f607bb0360b5/Let_the_Data_Decide.pdf)
 
-![五组配置的 AIME 2024 Pass@128：纯蒸馏 10.00%，熵阈值 0.1 为 10.00%，熵阈值 0.5 为 13.33%，纯 NTP 为 23.33%，按领域为 33.33%。](../../images/distillation-aime24-routing.svg)
+## 先固定数据，只换监督目标
 
-五组均从同一 24B 总参数、4.5B 激活参数的学生 checkpoint 续训 100B tokens，保持训练数据配比与评测采样协议一致。图中报告的是给每题 128 次采样机会的 Pass@128。[论文表 11、15](https://github.com/Ben3892/domain_routing_distillation/blob/383ff67d1ebba8e351776b2247f0f607bb0360b5/Let_the_Data_Decide.pdf)
+三组实验从同一个 M₃ checkpoint 热启（总参数 24B，每个 token 激活 4.5B），在相同的 100B tokens 上续训。纯 NTP 预测语料中实际出现的下一个 token；纯蒸馏用 Forward KL 拟合 DeepSeek V3.1 Base 的 Top-256 分布，温度为 1。第三组在样本进入训练前按领域选目标，各域分别 packing，每条序列只用一种监督。
 
-## 哪个实验改变了训练方案？
+![按相同的通用 33%、数学 40%、代码 27% 配比训练。纯 NTP 和纯蒸馏各自覆盖所有领域；领域路由只在通用域使用蒸馏。](../../images/domain-routing/training-allocation.svg)
 
-我先检查教师对每个 token 有多确定：教师熵低时用 NTP，熵高时用蒸馏。两档阈值在 AIME 2024 上都落后于纯 NTP。一个关键局限是，教师可以很自信地预测另一个 token；只看熵，看不出它给语料中的实际 token 分配了多少概率。
-
-按领域分配后，每条序列只使用一种目标。论文实验把 General、Math、Code 按 33 / 40 / 27 混合，各域单独 packing；General 使用 Top-256、温度 1 的教师分布，Math 和 Code 使用 NTP。下面三项评测说明了为什么要分任务读结果。
-
-| 评测（%） | 纯 NTP | 纯蒸馏 | 按领域 |
-| --- | ---: | ---: | ---: |
-| PIQA | 79.16 | **80.63** | 80.36 |
-| MBPP | 53.00 | 54.80 | **58.40** |
-| MATH-500 Pass@128 | **84.40** | 63.00 | 83.20 |
-
-按领域训练在 MBPP 上超过两组基线；在 MATH-500 上，相比纯蒸馏追回 20.20 个百分点，仍比纯 NTP 低 1.20 个百分点。PIQA 则接近纯蒸馏。这样的取舍支持在同一个模型里保留两种监督信号。[论文表 10–11](https://github.com/Ben3892/domain_routing_distillation/blob/383ff67d1ebba8e351776b2247f0f607bb0360b5/Let_the_Data_Decide.pdf)
+图中的 **33 / 40 / 27 是三组续训共用的数据配比**。构建初始模型时用过的 50 / 30 / 20 属于更早的裁剪恢复阶段。续训固定全局 batch size 5760、序列长度 4096、学习率 5×10⁻⁵。[论文 §4.2、§5.1、§7.1](https://github.com/Ben3892/domain_routing_distillation/blob/383ff67d1ebba8e351776b2247f0f607bb0360b5/Let_the_Data_Decide.pdf)
 
 ## 为什么用领域标签来选训练目标？
 
@@ -48,9 +38,29 @@ read_time: false
 
 <a href="../../images/domain-routing/domain_routing-diagnostics.webp"><img src="../../images/domain-routing/domain_routing-diagnostics.webp" width="1680" height="492" loading="lazy" style="display:block;max-width:100%;height:auto" alt="三个域的教师 Top-256 覆盖率均高于 97%；命中后，教师给实际 token 的平均概率从通用的 49.58% 升至代码的 82.58%。"></a>
 
-这个条件均值（CondOTMass）在通用、数学、代码上分别为 **49.58%、65.56%、82.58%**。在通用数据上，教师平均还留了约一半概率给其他候选；在代码上，概率更集中于实际出现的 token。领域标签由此提供了一条选择监督信号的线索，前面的等预算训练对照检验了这条线索是否有用。
+这个条件均值（CondOTMass）在通用、数学、代码上分别为 **49.58%、65.56%、82.58%**。在通用数据上，教师平均还留了约一半概率给其他候选；在代码上，概率更集中于实际出现的 token。这说明领域标签能区分教师如何分配概率。仅凭分布差异，还推不出哪个训练目标的下游得分会更高。[论文 §7.2，图 3](https://github.com/Ben3892/domain_routing_distillation/blob/383ff67d1ebba8e351776b2247f0f607bb0360b5/Let_the_Data_Decide.pdf)
 
-**既然能测到每个 token 的概率，直接用它来分流会怎样？** 论文也试了 OTMass：命中时取教师给实际 token 的概率，未命中时记为 0。在 MATH-500 Pass@128 上，两档 OTMass 阈值中较好的一档达到 **74.00%**，高于纯蒸馏的 **63.00%**；按领域分流达到 **83.20%**，接近纯 NTP 的 **84.40%**。这是我们在这套训练配置下保留领域路由的直接依据。[论文 §7.2–7.3，图 3 与表 11、13](https://github.com/Ben3892/domain_routing_distillation/blob/383ff67d1ebba8e351776b2247f0f607bb0360b5/Let_the_Data_Decide.pdf)
+## 更细的 token 路由能取代领域标签吗？
+
+我比较了两类逐 token 信号。**教师熵**衡量教师对候选的预测有多集中；教师可能对一个与原文不同的 token 很自信。**OTMass** 直接读取教师给原文 token 的概率，原文 token 落在 Top-256 之外时记为零。前者检验教师的确定性，后者检验教师与这条训练数据的一致程度。
+
+![五组配置的 AIME 2024 Pass@128：纯蒸馏 10.00%，熵阈值 0.1 为 10.00%，熵阈值 0.5 为 13.33%，纯 NTP 为 23.33%，按领域为 33.33%。](../../images/distillation-aime24-routing.svg)
+
+在 AIME 2024 上，两个熵阈值（0.1、0.5）的 Pass@128 分别为 10.00% 和 13.33%，领域路由为 33.33%。换一个任务看，MATH-500 Pass@128 上较好的 OTMass 阈值得到 **74.00%**，比纯蒸馏的 **63.00%** 有恢复，仍低于领域路由的 **83.20%** 和纯 NTP 的 **84.40%**。这些对照支持在这套配置里采用领域标签。[论文表 11、13、15](https://github.com/Ben3892/domain_routing_distillation/blob/383ff67d1ebba8e351776b2247f0f607bb0360b5/Let_the_Data_Decide.pdf)
+
+MATH-500 的纯蒸馏 Pass@128 在论文表 5 记为 68.40%，在路由对照表 11、13 记为 63.00%。这里采用路由对照表内的数值；两处差异的原因有待核对原始评测记录。
+
+采样预算也会改变结论。AIME 2024 的 Pass@1 上，领域路由为 0.52%，略低于纯 NTP 的 0.57%；到 Pass@128，两者才拉开到 33.33% 和 23.33%。这里采用 zero-shot 采样，生成端固定 Top-k=50、Top-p=0.95、温度 1。[论文 §4.3、表 11](https://github.com/Ben3892/domain_routing_distillation/blob/383ff67d1ebba8e351776b2247f0f607bb0360b5/Let_the_Data_Decide.pdf)
+
+## 这项选择在哪些任务上付出了代价？
+
+下图覆盖论文表 10 的全部 13 项常规评测。每项都用领域路由对比该任务上较强的单目标。这个参照允许每项评测单独挑模型，比固定选择一个纯蒸馏或纯 NTP 模型更苛刻。
+
+![13 项常规评测相对逐项较强基线的差值：4 项更高、1 项持平、8 项更低。MBPP 加 3.60 个百分点，RACE 减 1.91。](../../images/domain-routing/benchmark-tradeoffs.svg)
+
+最明显的收益在 MBPP（3-shot Pass@1）：领域路由 58.40%，纯蒸馏 54.80%，纯 NTP 53.00%。最大的代价在 RACE（5-shot 准确率）：领域路由 44.98%，两组基线分别为 45.74% 和 46.89%。其余差距里有些小于 0.2 个百分点；论文报告三次评测的均值，图中差值按表中精度计算。[论文表 3、10](https://github.com/Ben3892/domain_routing_distillation/blob/383ff67d1ebba8e351776b2247f0f607bb0360b5/Let_the_Data_Decide.pdf)
+
+这组结果让我选择领域路由来兼顾通用能力和多次采样推理。还有一个需要单独验证的问题：按配比算，领域路由约有 33% 的 token 用蒸馏。收益有多少来自蒸馏占比本身，又有多少来自恰好把这部分预算放在通用域？公开仓库提供了相同全局 KD 权重的混合目标，以及匹配 KD token 数的随机路由配置。两者是后续对照，论文表 10 没有报告它们的目标模型结果。[匹配对照配置](https://github.com/Ben3892/domain_routing_distillation/blob/383ff67d1ebba8e351776b2247f0f607bb0360b5/projects/README.md)
 
 <details>
 <summary>展开两组消融：Top-k 和温度各改变了什么？</summary>
@@ -68,7 +78,7 @@ read_time: false
 
 ## 从代理实验到目标模型
 
-我搭建了离线 Forward KL 训练流程，在 T 级预训练数据上开展裁剪恢复，并比较不同领域、Top-k、温度和 LM loss 权重。裁剪后的 V1 Base 在代表性评测上保留教师约 92% 的能力，数学为 85%，代码为 88%。这些是裁剪后的起点；上图单独比较后续训练目标。
+我搭建了离线 Forward KL 训练流程，在 T 级预训练数据上开展裁剪恢复，并比较不同领域、Top-k、温度和 LM loss 权重。裁剪后的 V1 Base 在代表性评测上保留教师约 92% 的能力，数学为 85%，代码为 88%。这些是裁剪后的起点；前面的等预算实验比较后续训练目标。
 
 领域路由在代理实验和目标模型上都做了验证。我还在 **1B 代理模型**上把温度、Top-k、LM loss 权重和数据领域各取四档，共做 256 组实验，用 MLP、LightGBM 和 XGBoost 拟合固定 token 预算下的 validation loss。代理实验中，Math/Code 使用 Top-k=4、温度 1 的配置进一步优于硬路由；这组配置仍待目标模型验证。
 
@@ -284,7 +294,7 @@ $$
 \qquad \lambda_d\in\{0,1\}
 $$
 
-其中 \\(\lambda_d\\) 是领域 \\(d\\) 的固定目标开关，而不是由模型动态学习的路由权重。在当前实验中，General/STEM 使用 \\(\lambda_d=1\\)，Math/Code 使用 \\(\lambda_d=0\\)。该形式化直接表达了“按数据域路由监督目标”的核心思路。
+其中 \\(\lambda_d\\) 是领域 \\(d\\) 的固定目标开关，而不是由模型动态学习的路由权重。在论文三域对照中，General 使用 \\(\lambda_d=1\\)，Math/Code 使用 \\(\lambda_d=0\\)。该形式化直接表达了“按数据域路由监督目标”的核心思路。
 
 ## 思考
 - 领域条件目标也可以从不同训练目标学习速度不一致的角度理解，后续可结合 GradNorm 等工作继续分析。

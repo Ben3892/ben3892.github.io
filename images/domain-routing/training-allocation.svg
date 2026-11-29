@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 240" width="560" height="240" role="img" aria-labelledby="t d"><title id="t">三种训练目标的域内分配</title><desc id="d">通用 33%、数学 40%、代码 27%。领域路由在通用域使用 KD，在数学和代码域使用 NTP。</desc><g font-family="system-ui,sans-serif"><rect x="0" y="0" width="560" height="240" fill="#f7f8f4"/><text x="16" y="30" text-anchor="start" font-size="19" font-weight="bold" fill="#203835">同一批 100B tokens，三种监督分配</text>
+<text x="16" y="101" text-anchor="start" font-size="15" font-weight="normal" fill="#203835">纯 NTP</text>
+<text x="180.95" y="66" text-anchor="middle" font-size="15" font-weight="normal" fill="#203835">通用 · 33%</text>
+<rect x="110" y="82" width="139.9" height="29" fill="#d1dce7"/>
+<text x="180.95" y="102" text-anchor="middle" font-size="15" font-weight="bold" fill="#203835">NTP</text>
+<text x="337.9" y="66" text-anchor="middle" font-size="15" font-weight="normal" fill="#203835">数学 · 40%</text>
+<rect x="251.9" y="82" width="170.0" height="29" fill="#d1dce7"/>
+<text x="337.9" y="102" text-anchor="middle" font-size="15" font-weight="bold" fill="#203835">NTP</text>
+<text x="481.95" y="66" text-anchor="middle" font-size="15" font-weight="normal" fill="#203835">代码 · 27%</text>
+<rect x="423.9" y="82" width="114.1" height="29" fill="#d1dce7"/>
+<text x="481.95" y="102" text-anchor="middle" font-size="15" font-weight="bold" fill="#203835">NTP</text>
+<text x="16" y="141" text-anchor="start" font-size="15" font-weight="normal" fill="#203835">纯蒸馏</text>
+<rect x="110" y="122" width="139.9" height="29" fill="#b9dacf"/>
+<text x="180.95" y="142" text-anchor="middle" font-size="15" font-weight="bold" fill="#203835">KD</text>
+<rect x="251.9" y="122" width="170.0" height="29" fill="#b9dacf"/>
+<text x="337.9" y="142" text-anchor="middle" font-size="15" font-weight="bold" fill="#203835">KD</text>
+<rect x="423.9" y="122" width="114.1" height="29" fill="#b9dacf"/>
+<text x="481.95" y="142" text-anchor="middle" font-size="15" font-weight="bold" fill="#203835">KD</text>
+<text x="16" y="181" text-anchor="start" font-size="15" font-weight="normal" fill="#203835">按领域</text>
+<rect x="110" y="162" width="139.9" height="29" fill="#b9dacf"/>
+<text x="180.95" y="182" text-anchor="middle" font-size="15" font-weight="bold" fill="#203835">KD</text>
+<rect x="251.9" y="162" width="170.0" height="29" fill="#d1dce7"/>
+<text x="337.9" y="182" text-anchor="middle" font-size="15" font-weight="bold" fill="#203835">NTP</text>
+<rect x="423.9" y="162" width="114.1" height="29" fill="#d1dce7"/>
+<text x="481.95" y="182" text-anchor="middle" font-size="15" font-weight="bold" fill="#203835">NTP</text>
+<text x="16" y="222" text-anchor="start" font-size="14" font-weight="normal" fill="#203835">带宽按训练 token 占比绘制。KD 为 Forward KL。</text></g></svg>
