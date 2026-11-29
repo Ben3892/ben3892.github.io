@@ -7,24 +7,50 @@ order: 1
 period: "2025.08 — 2026.04"
 project_type: "LLM TRAINING"
 role: "训练目标设计 · 实验归因"
+repository_url: "https://github.com/Ben3892/domain_routing_distillation"
 stack:
   - Knowledge Distillation
   - Forward KL
   - NTP
   - MoE
-excerpt: "分析 Mid-training 退火阶段中 Forward KL 与 NTP 的领域能力权衡，并将领域条件监督策略从代理实验扩展到目标模型。"
+excerpt: "在相同的 100B token 续训预算下，通用数据用蒸馏、数学和代码用 NTP，AIME 2024 Pass@128 达到 33.33%，高于纯 NTP 的 23.33% 和纯蒸馏的 10.00%。"
 author_profile: true
 share: false
 comments: false
 read_time: false
 ---
 
-## 项目背景
+## 数学和代码也该跟教师学吗？
 
-参与 100B 级 MoE 搜索大模型预训练与中训练，围绕模型裁剪后的能力恢复、领域自适应训练以及蒸馏监督信号选择开展实验。
-- 在数据实验中发现Forward KL和NTP loss各自存在不同的优势区间，因此尝试在模型训练中把NTP和Forward KL的优势融合到一个模型里
+我负责裁剪后 MoE 模型的离线蒸馏与训练目标消融。对同一个学生模型，纯蒸馏在 PIQA 上得分更高，纯 NTP 在数学多次采样上更强。我最终采用了按训练样本的领域分配目标：**通用数据学习教师的下一 token 分布（Forward KL），数学和代码学习语料中的实际 token（NTP）。**
 
-## 相关研究
+![五组配置的 AIME 2024 Pass@128：纯蒸馏 10.00%，熵阈值 0.1 为 10.00%，熵阈值 0.5 为 13.33%，纯 NTP 为 23.33%，按领域为 33.33%。](../../images/distillation-aime24-routing.svg)
+
+五组均从同一 24B 总参数、4.5B 激活参数的学生 checkpoint 续训 100B tokens，保持训练数据配比与评测采样协议一致。图中报告的是给每题 128 次采样机会的 Pass@128。[论文表 11、15](https://github.com/Ben3892/domain_routing_distillation/blob/383ff67d1ebba8e351776b2247f0f607bb0360b5/Let_the_Data_Decide.pdf)
+
+## 哪个实验改变了训练方案？
+
+我先检查教师对每个 token 有多确定：教师熵低时用 NTP，熵高时用蒸馏。两档阈值在 AIME 2024 上都落后于纯 NTP。一个关键局限是，教师可以很自信地预测另一个 token；只看熵，看不出它给语料中的实际 token 分配了多少概率。
+
+按领域分配后，每条序列只使用一种目标。论文实验把 General、Math、Code 按 33 / 40 / 27 混合，各域单独 packing；General 使用 Top-256、温度 1 的教师分布，Math 和 Code 使用 NTP。下面三项评测说明了为什么要分任务读结果。
+
+| 评测（%） | 纯 NTP | 纯蒸馏 | 按领域 |
+| --- | ---: | ---: | ---: |
+| PIQA | 79.16 | **80.63** | 80.36 |
+| MBPP | 53.00 | 54.80 | **58.40** |
+| MATH-500 Pass@128 | **84.40** | 63.00 | 83.20 |
+
+按领域训练在 MBPP 上超过两组基线；在 MATH-500 上，相比纯蒸馏追回 20.20 个百分点，仍比纯 NTP 低 1.20 个百分点。PIQA 则接近纯蒸馏。这样的取舍支持在同一个模型里保留两种监督信号。[论文表 10–11](https://github.com/Ben3892/domain_routing_distillation/blob/383ff67d1ebba8e351776b2247f0f607bb0360b5/Let_the_Data_Decide.pdf)
+
+## 从代理实验到目标模型
+
+我搭建了离线 Forward KL 训练流程，在 T 级预训练数据上开展裁剪恢复，并比较不同领域、Top-k、温度和 LM loss 权重。裁剪后的 V1 Base 在代表性评测上保留教师约 92% 的能力，数学为 85%，代码为 88%。这些是裁剪后的起点；上图单独比较后续训练目标。
+
+领域路由在代理实验和目标模型上都做了验证。我还在 **1B 代理模型**上把温度、Top-k、LM loss 权重和数据领域各取四档，共做 256 组实验，用 MLP、LightGBM 和 XGBoost 拟合固定 token 预算下的 validation loss。代理实验中，Math/Code 使用 Top-k=4、温度 1 的配置进一步优于硬路由；这组配置仍待目标模型验证。
+
+[公开实现](https://github.com/Ben3892/domain_routing_distillation) · [实验配置与评测协议](https://github.com/Ben3892/domain_routing_distillation/blob/383ff67d1ebba8e351776b2247f0f607bb0360b5/projects/README.md) · [代理模型超参数预测](https://github.com/Ben3892/domain_routing_distillation/blob/383ff67d1ebba8e351776b2247f0f607bb0360b5/hyper_parameter_predict/README.md)
+
+## 相关研究与公式
 
 本项目从训练目标、蒸馏配置和数据选择三个维度梳理现有方法，并据此确定实验优先级。
 
@@ -235,21 +261,6 @@ $$
 $$
 
 其中 \\(\lambda_d\\) 是领域 \\(d\\) 的固定目标开关，而不是由模型动态学习的路由权重。在当前实验中，General/STEM 使用 \\(\lambda_d=1\\)，Math/Code 使用 \\(\lambda_d=0\\)。该形式化直接表达了“按数据域路由监督目标”的核心思路。
-
-## 我的工作
-
-- 搭建离线 Forward KL 蒸馏训练流程，并在 T 级预训练数据上进行模型恢复训练。
-- 对不同领域、Top-k、Temperature、loss比例开展系统消融，定位 Forward KL 与 NTP 在不同能力维度上的收益差异。
-- 在领域级硬路由实验中，General/STEM 仅使用 Forward KL，Math/Code 仅使用 NTP，使单个模型同时保留两类目标各自占优的能力区间。
-- 尝试使用 Teacher Entropy 和 Teacher Loss 等 Token 级信号选择训练目标。在当前实验设置下，细粒度路由与纯 Forward KL 基本持平，未能恢复 NTP 在 Math/Code 上的优势，因此转向使用数据领域这一更粗粒度且稳定的路由信号。
-- 将问题进一步推广为“如何为每个数据领域选择收敛更快的蒸馏配置”，并以固定 Token 预算下的 Validation Loss 作为优化指标。
-  - 采用类似 RegMix 的代理建模方法，将 Temperature、Top-k、LM Loss Weight 和 Data Field 各取 4 档组合，共 \\(4^4=256\\) 组实验。使用 1B Proxy 模型生成训练结果，再通过多层感知机、LightGBM 与 XGBoost 拟合超参数到 Validation Loss 的映射，并以 MSE 作为预测损失。代理实验发现，Math/Code 采用 Top-k = 4、Temperature = 1 的蒸馏配置优于领域级硬路由。
-
-## 结果
-
-- V1 版本模型裁剪后，Base 模型在代表性评测上保留 Teacher 约 **92%** 的能力，其中数学为 **85%**、代码为 **88%**。领域级硬路由补充了 Student 在数学和代码上的短板，使其提升到与其他领域持平或略高。
-- 领域级硬路由在代理实验和目标模型上均优于单独使用 KL 或 NTP：General Benchmark 优于纯 NTP，Math/Code Benchmark 优于纯 Forward KL。
-- 后续 1B Proxy 超参数搜索得到的 Top-k = 4、Temperature = 1 配置在 Math/Code 上进一步优于硬路由；其向目标模型的迁移效果仍需单独验证。
 
 ## 思考
 - 领域条件目标也可以从不同训练目标学习速度不一致的角度理解，后续可结合 GradNorm 等工作继续分析。
