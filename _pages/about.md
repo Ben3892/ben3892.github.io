@@ -40,6 +40,15 @@ author_profile: true
         <a class="research-entry__link" href="{{ '/portfolio/llm-distillation-objectives/' | relative_url }}" aria-label="阅读蒸馏目标项目详情">项目详情</a>
       </article>
       <article class="research-entry">
+        <div class="research-entry__topic">后训练蒸馏</div>
+        <div class="research-entry__body">
+          <h3><a href="{{ '/portfolio/teacher-cot-transfer/' | relative_url }}">多 Teacher SFT 与思维链诊断</a></h3>
+          <p>同一底座学习不同教师后，数学成绩出现排序反转。沿着复杂指令的逐项得分和 Kimi K2.6、K3 的同题轨迹，追踪学生学到的解题行为。</p>
+          <p class="research-entry__evidence"><span>评测方法</span>约束逐项判分、推导与验证动作标注、重复作答统计</p>
+        </div>
+        <a class="research-entry__link" href="{{ '/portfolio/teacher-cot-transfer/' | relative_url }}" aria-label="阅读多教师蒸馏与思维链诊断项目详情">项目详情</a>
+      </article>
+      <article class="research-entry">
         <div class="research-entry__topic">数据策略</div>
         <div class="research-entry__body">
           <h3><a href="{{ '/portfolio/math-code-data-pipeline/' | relative_url }}">数学与代码数据质量闭环</a></h3>
