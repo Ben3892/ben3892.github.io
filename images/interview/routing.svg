@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="626.4pt" height="280.8pt" viewBox="0 0 626.4 280.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>AIME 2024 上，采样预算改变了目标选择</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>AIME 2024 上，采样预算改变了目标选择</dc:title>
+    <dc:description>同一学生、100B token 续训 · zero-shot pass@k（%）；数值单位 %</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 280.8 
+L 626.4 280.8 
+L 626.4 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 162.864 219.024 
+L 576.288 219.024 
+L 576.288 78.624 
+L 162.864 78.624 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 162.864 219.024 
+L 162.864 78.624 
+" clip-path="url(#p70c52c455d)" style="fill: none; stroke: #dce4e9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #425566" x="162.864" y="232.07525" transform="rotate(-0 162.864 232.07525)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 255.146143 219.024 
+L 255.146143 78.624 
+" clip-path="url(#p70c52c455d)" style="fill: none; stroke: #dce4e9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #425566" x="255.146143" y="232.07525" transform="rotate(-0 255.146143 232.07525)">10</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 347.428286 219.024 
+L 347.428286 78.624 
+" clip-path="url(#p70c52c455d)" style="fill: none; stroke: #dce4e9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #425566" x="347.428286" y="232.07525" transform="rotate(-0 347.428286 232.07525)">20</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 439.710429 219.024 
+L 439.710429 78.624 
+" clip-path="url(#p70c52c455d)" style="fill: none; stroke: #dce4e9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_4">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #425566" x="439.710429" y="232.07525" transform="rotate(-0 439.710429 232.07525)">30</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 531.992571 219.024 
+L 531.992571 78.624 
+" clip-path="url(#p70c52c455d)" style="fill: none; stroke: #dce4e9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_5">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #425566" x="531.992571" y="232.07525" transform="rotate(-0 531.992571 232.07525)">40</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_11"/>
+     <g id="text_6">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #162c40" x="159.364" y="113.208371" transform="rotate(-0 159.364 113.208371)">单次采样  k=1</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_12"/>
+     <g id="text_7">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #162c40" x="159.364" y="193.990879" transform="rotate(-0 159.364 193.990879)">多次采样  k=128</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 162.864 85.005818 
+L 168.124082 85.005818 
+L 168.124082 106.817096 
+L 162.864 106.817096 
+z
+" clip-path="url(#p70c52c455d)" style="fill: #34698b"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 162.864 165.788327 
+L 378.158239 165.788327 
+L 378.158239 187.599604 
+L 162.864 187.599604 
+z
+" clip-path="url(#p70c52c455d)" style="fill: #34698b"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 162.864 110.048396 
+L 167.662671 110.048396 
+L 167.662671 131.859673 
+L 162.864 131.859673 
+z
+" clip-path="url(#p70c52c455d)" style="fill: #ca692c"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 162.864 190.830904 
+L 470.440382 190.830904 
+L 470.440382 212.642182 
+L 162.864 212.642182 
+z
+" clip-path="url(#p70c52c455d)" style="fill: #ca692c"/>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 10px; font-family: 'Noto Sans CJK JP'; text-anchor: start; fill: #34698b" x="172.553625" y="98.745832" transform="rotate(-0 172.553625 98.745832)">0.57</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 10px; font-family: 'Noto Sans CJK JP'; text-anchor: start; fill: #34698b" x="382.587782" y="179.52834" transform="rotate(-0 382.587782 179.52834)">23.33</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 10px; font-family: 'Noto Sans CJK JP'; text-anchor: start; fill: #ca692c" x="172.092214" y="123.78841" transform="rotate(-0 172.092214 123.78841)">0.52</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 10px; font-family: 'Noto Sans CJK JP'; text-anchor: start; fill: #ca692c" x="474.869925" y="204.570918" transform="rotate(-0 474.869925 204.570918)">33.33</text>
+   </g>
+   <g id="legend_1">
+    <g id="patch_7">
+     <path d="M 254.633145 264.64725 
+L 278.633145 264.64725 
+L 278.633145 256.24725 
+L 254.633145 256.24725 
+z
+" style="fill: #34698b"/>
+    </g>
+    <g id="text_12">
+     <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: start; fill: #162c40" x="288.233145" y="264.64725" transform="rotate(-0 288.233145 264.64725)">纯 NTP</text>
+    </g>
+    <g id="patch_8">
+     <path d="M 350.381895 264.64725 
+L 374.381895 264.64725 
+L 374.381895 256.24725 
+L 350.381895 256.24725 
+z
+" style="fill: #ca692c"/>
+    </g>
+    <g id="text_13">
+     <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: start; fill: #162c40" x="383.981895" y="264.64725" transform="rotate(-0 383.981895 264.64725)">按领域选择目标</text>
+    </g>
+   </g>
+  </g>
+  <g id="text_14">
+   <text style="font-weight: 700; font-size: 18px; font-family: 'Noto Sans CJK JP'; text-anchor: start; fill: #162c40" x="21.924" y="21.06" transform="rotate(-0 21.924 21.06)">AIME 2024 上，采样预算改变了目标选择</text>
+  </g>
+  <g id="text_15">
+   <text style="font-size: 11px; font-family: 'Noto Sans CJK JP'; text-anchor: start; fill: #425566" x="21.924" y="47.736" transform="rotate(-0 21.924 47.736)">同一学生、100B token 续训 · zero-shot pass@k（%）</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p70c52c455d">
+   <rect x="162.864" y="78.624" width="413.424" height="140.4"/>
+  </clipPath>
+ </defs>
+</svg>
