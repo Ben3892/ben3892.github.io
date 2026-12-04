@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="626.4pt" height="280.8pt" viewBox="0 0 626.4 280.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>K3 与 K2.6 的行为差距在推理题上最大</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>K3 与 K2.6 的行为差距在推理题上最大</dc:title>
+    <dc:description>各任务抽样轨迹中出现指定动作的比例（%）；数值单位 %</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 280.8 
+L 626.4 280.8 
+L 626.4 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 162.864 219.024 
+L 576.288 219.024 
+L 576.288 78.624 
+L 162.864 78.624 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 162.864 219.024 
+L 162.864 78.624 
+" clip-path="url(#p70c52c455d)" style="fill: none; stroke: #dce4e9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #425566" x="162.864" y="232.07525" transform="rotate(-0 162.864 232.07525)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 255.146143 219.024 
+L 255.146143 78.624 
+" clip-path="url(#p70c52c455d)" style="fill: none; stroke: #dce4e9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #425566" x="255.146143" y="232.07525" transform="rotate(-0 255.146143 232.07525)">25</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 347.428286 219.024 
+L 347.428286 78.624 
+" clip-path="url(#p70c52c455d)" style="fill: none; stroke: #dce4e9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #425566" x="347.428286" y="232.07525" transform="rotate(-0 347.428286 232.07525)">50</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 439.710429 219.024 
+L 439.710429 78.624 
+" clip-path="url(#p70c52c455d)" style="fill: none; stroke: #dce4e9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_4">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #425566" x="439.710429" y="232.07525" transform="rotate(-0 439.710429 232.07525)">75</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 531.992571 219.024 
+L 531.992571 78.624 
+" clip-path="url(#p70c52c455d)" style="fill: none; stroke: #dce4e9; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_5">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #425566" x="531.992571" y="232.07525" transform="rotate(-0 531.992571 232.07525)">100</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_11"/>
+     <g id="text_6">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #162c40" x="159.364" y="104.128166" transform="rotate(-0 159.364 104.128166)">推理 · 两轮推导验证</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_12"/>
+     <g id="text_7">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #162c40" x="159.364" y="153.599625" transform="rotate(-0 159.364 153.599625)">代码 · 两轮执行检查</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_13"/>
+     <g id="text_8">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #162c40" x="159.364" y="203.071084" transform="rotate(-0 159.364 203.071084)">指令 · 列约束、起草、核对</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 162.864 85.005818 
+L 450.784286 85.005818 
+L 450.784286 98.363112 
+L 162.864 98.363112 
+z
+" clip-path="url(#p70c52c455d)" style="fill: #34698b"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 162.864 134.477277 
+L 450.784286 134.477277 
+L 450.784286 147.834571 
+L 162.864 147.834571 
+z
+" clip-path="url(#p70c52c455d)" style="fill: #34698b"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 162.864 183.948736 
+L 447.093 183.948736 
+L 447.093 197.30603 
+L 162.864 197.30603 
+z
+" clip-path="url(#p70c52c455d)" style="fill: #34698b"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 162.864 100.34197 
+L 351.119571 100.34197 
+L 351.119571 113.699264 
+L 162.864 113.699264 
+z
+" clip-path="url(#p70c52c455d)" style="fill: #ca692c"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 162.864 149.813429 
+L 388.032429 149.813429 
+L 388.032429 163.170723 
+L 162.864 163.170723 
+z
+" clip-path="url(#p70c52c455d)" style="fill: #ca692c"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 162.864 199.284888 
+L 417.562714 199.284888 
+L 417.562714 212.642182 
+L 162.864 212.642182 
+z
+" clip-path="url(#p70c52c455d)" style="fill: #ca692c"/>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 10px; font-family: 'Noto Sans CJK JP'; text-anchor: start; fill: #34698b" x="455.213829" y="94.51884" transform="rotate(-0 455.213829 94.51884)">78</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 10px; font-family: 'Noto Sans CJK JP'; text-anchor: start; fill: #34698b" x="455.213829" y="143.990299" transform="rotate(-0 455.213829 143.990299)">78</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 10px; font-family: 'Noto Sans CJK JP'; text-anchor: start; fill: #34698b" x="451.522543" y="193.461758" transform="rotate(-0 451.522543 193.461758)">77</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 10px; font-family: 'Noto Sans CJK JP'; text-anchor: start; fill: #ca692c" x="355.549114" y="109.854992" transform="rotate(-0 355.549114 109.854992)">51</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 10px; font-family: 'Noto Sans CJK JP'; text-anchor: start; fill: #ca692c" x="392.461971" y="159.326451" transform="rotate(-0 392.461971 159.326451)">61</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 10px; font-family: 'Noto Sans CJK JP'; text-anchor: start; fill: #ca692c" x="421.992257" y="208.79791" transform="rotate(-0 421.992257 208.79791)">69</text>
+   </g>
+   <g id="legend_1">
+    <g id="patch_9">
+     <path d="M 296.298457 264.64725 
+L 320.298457 264.64725 
+L 320.298457 256.24725 
+L 296.298457 256.24725 
+z
+" style="fill: #34698b"/>
+    </g>
+    <g id="text_15">
+     <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: start; fill: #162c40" x="329.898458" y="264.64725" transform="rotate(-0 329.898458 264.64725)">K2.6</text>
+    </g>
+    <g id="patch_10">
+     <path d="M 378.305332 264.64725 
+L 402.305332 264.64725 
+L 402.305332 256.24725 
+L 378.305332 256.24725 
+z
+" style="fill: #ca692c"/>
+    </g>
+    <g id="text_16">
+     <text style="font-size: 12px; font-family: 'Noto Sans CJK JP'; text-anchor: start; fill: #162c40" x="411.905332" y="264.64725" transform="rotate(-0 411.905332 264.64725)">K3</text>
+    </g>
+   </g>
+  </g>
+  <g id="text_17">
+   <text style="font-weight: 700; font-size: 18px; font-family: 'Noto Sans CJK JP'; text-anchor: start; fill: #162c40" x="21.924" y="21.06" transform="rotate(-0 21.924 21.06)">K3 与 K2.6 的行为差距在推理题上最大</text>
+  </g>
+  <g id="text_18">
+   <text style="font-size: 11px; font-family: 'Noto Sans CJK JP'; text-anchor: start; fill: #425566" x="21.924" y="47.736" transform="rotate(-0 21.924 47.736)">各任务抽样轨迹中出现指定动作的比例（%）</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p70c52c455d">
+   <rect x="162.864" y="78.624" width="413.424" height="140.4"/>
+  </clipPath>
+ </defs>
+</svg>
