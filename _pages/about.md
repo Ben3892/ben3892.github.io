@@ -90,9 +90,9 @@ author_profile: true
       </article>
       <article class="opensource-card">
         <p class="opensource-card__area">训练实验</p>
-        <h3>最小训练与递归 SFT 框架</h3>
-        <p>统一预训练、SFT 与 checkpoint 流转，新增格式清单校验和单 rank rollout 验收入口。</p>
-        <p class="project-stage"><strong>当前状态</strong>CPU 实验已有记录，GPU 待验收</p>
+        <h3>最小训练、递归 SFT 与实验记忆</h3>
+        <p>以同 seed 配比对照和跨实验记忆组织研究，提供 Bridge 预训练、HF 导出与 verl GRPO 入口。</p>
+        <p class="project-stage"><strong>当前状态</strong>CPU 合成实验与契约测试，GPU 待验收</p>
         <div class="opensource-card__links"><a href="{{ '/portfolio/training-experiment-framework/' | relative_url }}">项目介绍</a><a href="https://github.com/Ben3892/nano_model_experiment_framework" aria-label="查看 nano_model_experiment_framework 源代码">源代码</a></div>
       </article>
       <article class="opensource-card">
@@ -124,6 +124,8 @@ author_profile: true
     <div>
       <div class="profile-section__heading"><div><p class="profile-kicker">UPDATES</p><h2>最新动态</h2></div></div>
       <ul class="profile-timeline">
+        <li><time datetime="2026-12-06">2026-12-06</time><p>合并 <a href="https://github.com/Ben3892/nano_model_experiment_framework/pull/6">Bridge 预训练、HF 导出与 verl GRPO 入口</a>，已做模拟 worker 契约测试，真实 GPU 链路待验收。</p></li>
+        <li><time datetime="2026-12-04">2026-12-04</time><p>合并 <a href="https://github.com/Ben3892/nano_model_experiment_framework/pull/5">跨实验记忆与预测核对</a>，用旧实验调整候选顺序，并以目标 CPU 实验检查预测是否成立。</p></li>
         <li><time datetime="2026-11-26">2026-11-26</time><p>合并 <a href="https://github.com/Ben3892/domain_routing_distillation/pull/1">领域路由实验启动器与 matched controls</a>，提供配置矩阵和 CPU 合成 smoke。</p></li>
         <li><time datetime="2026-11-25">2026-11-25</time><p>合并 <a href="https://github.com/Ben3892/data_evaluation_loop/pull/4">AIME 公开响应回放与契约校验</a>，覆盖答案提取、重复作答配对及 pass@k。</p></li>
         <li><time datetime="2026-11-25">2026-11-25</time><p>合并 <a href="https://github.com/Ben3892/nano_model_experiment_framework/pull/3">checkpoint 清单校验与单 rank rollout 验收入口</a>，真实 A800 验证仍待完成。</p></li>
