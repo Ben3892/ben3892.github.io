@@ -11,14 +11,30 @@ redirect_from:
 <div class="listing-page">
   <header class="listing-header">
     <p class="listing-kicker">NOTES & ARTICLES</p>
-    <p class="archive-intro">记录大模型训练、知识蒸馏、分布式系统和高性能算子相关的技术思考。</p>
+    <p class="archive-intro">从一次具体的训练决策出发，复盘实验条件、反例和下一步验证。</p>
   </header>
 
   {% assign visible_posts = site.posts | where_exp: "post", "post.published != false" %}
   {% if visible_posts.size > 0 %}
+    <div class="exp-notes">
+      {% for post in visible_posts %}
+        {% if post.experiment %}
+          {% assign note_study = site.data.experiment_boards[post.experiment] %}
+          <article class="project-card">
+            <div class="project-card__topline">
+              <span>实验复盘 · {{ note_study.group | escape }}</span>
+              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+            </div>
+            <h2 class="project-card__title"><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+            {% if note_study %}{% include experiment-board.html study=note_study %}{% endif %}
+            <div class="project-card__footer"><a href="{{ post.url | relative_url }}">阅读全文 →</a></div>
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
     <div class="post-list">
       {% for post in visible_posts %}
-        {% include post-card.html post=post %}
+        {% unless post.experiment %}{% include post-card.html post=post %}{% endunless %}
       {% endfor %}
     </div>
   {% else %}

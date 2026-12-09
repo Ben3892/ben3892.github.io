@@ -4,7 +4,9 @@
 {% assign card_link_label = "查看项目" %}
 {% if post.collection == "publications" %}{% assign card_link_label = "查看论文" %}{% endif %}
 
-<article class="project-card">
+{% assign card_key = post.url | remove_first: "/portfolio/" | remove: "/" %}
+{% assign card_study = site.data.experiment_boards[card_key] %}
+<article class="project-card"{% if card_study %} data-topic="{{ card_study.group | escape }}"{% endif %}>
   <div class="project-card__topline">
     <span>{{ post.project_type | default: post.type | default: "PROJECT" }}</span>
     {% if post.period %}
@@ -18,7 +20,9 @@
     <a href="{{ base_path }}{{ post.url }}">{{ post.title }}</a>
   </h2>
   {% if post.role %}<p class="project-card__summary"><strong>{{ post.role }}</strong></p>{% endif %}
-  {% if post.excerpt %}
+  {% if card_study %}
+    {% include experiment-board.html study=card_study %}
+  {% elsif post.excerpt %}
     <p class="project-card__summary">{{ post.excerpt | markdownify | strip_html | strip_newlines }}</p>
   {% endif %}
   {% if post.project_status %}

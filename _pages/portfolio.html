@@ -8,11 +8,16 @@ author_profile: true
 <div class="listing-page">
   <header class="listing-header">
     <p class="listing-kicker">SELECTED WORK</p>
-    <p class="archive-intro">这里展示代表性的研究、工程和数据项目，重点说明问题、个人贡献与可量化结果。</p>
+    <p class="archive-intro">按研究方向筛选项目，展开卡片查看对照条件和结果的适用范围。</p>
   </header>
 
   {% assign visible_portfolio = site.portfolio | where_exp: "post", "post.published != false" | sort: "order" %}
   {% if visible_portfolio.size > 0 %}
+    <div class="exp-controls" hidden role="group" aria-label="筛选研究方向">
+      <button type="button" aria-pressed="true">全部</button>
+      <span role="status"></span>
+    </div>
+    <script defer src="{{ '/assets/js/experiment-filter.js' | relative_url }}"></script>
     <div class="project-grid">
       {% for post in visible_portfolio %}
         {% include project-card.html post=post %}
