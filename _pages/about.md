@@ -82,6 +82,13 @@ author_profile: true
     <p class="profile-section__intro">将方法落到可运行的接口与实验中，同时保留实现和验证的边界。</p>
     <div class="opensource-grid">
       <article class="opensource-card">
+        <p class="opensource-card__area">Agent 行为评测</p>
+        <h3>AgentProbe · 编程代理行为回放</h3>
+        <p>两个代理都通过测试，谁在等待检查时完成了独立任务？切换依赖条件，逐步对照工具调用和文件改动。</p>
+        <p class="project-stage"><strong>当前状态</strong>6 组成对实验，24 条脚本演示轨迹</p>
+        <div class="opensource-card__links"><a href="/portfolio/agentprobe/">项目介绍</a><a href="/agentprobe/">交互回放</a><a href="/agentprobe/AgentProbe.zip">下载源码</a></div>
+      </article>
+      <article class="opensource-card">
         <p class="opensource-card__area">评测诊断</p>
         <h3>能力诊断与题级评测闭环</h3>
         <p>记录能力切片、过程标注和重复作答，支持 AIME 原始响应提取、整数判分与 pass@k。</p>
@@ -124,6 +131,7 @@ author_profile: true
     <div>
       <div class="profile-section__heading"><div><p class="profile-kicker">UPDATES</p><h2>最新动态</h2></div></div>
       <ul class="profile-timeline">
+        <li><time datetime="2026-12-11">2026-12-11</time><p>发布 <a href="/agentprobe/">AgentProbe 行为回放</a>，用成对任务检查编程代理如何处理依赖、授权和测试失败。</p></li>
         <li><time datetime="2026-12-06">2026-12-06</time><p>合并 <a href="https://github.com/Ben3892/nano_model_experiment_framework/pull/6">Bridge 预训练、HF 导出与 verl GRPO 入口</a>，已做模拟 worker 契约测试，真实 GPU 链路待验收。</p></li>
         <li><time datetime="2026-12-04">2026-12-04</time><p>合并 <a href="https://github.com/Ben3892/nano_model_experiment_framework/pull/5">跨实验记忆与预测核对</a>，用旧实验调整候选顺序，并以目标 CPU 实验检查预测是否成立。</p></li>
         <li><time datetime="2026-11-26">2026-11-26</time><p>合并 <a href="https://github.com/Ben3892/domain_routing_distillation/pull/1">领域路由实验启动器与 matched controls</a>，提供配置矩阵和 CPU 合成 smoke。</p></li>
