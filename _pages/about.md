@@ -86,7 +86,7 @@ author_profile: true
         <h3>AgentProbe · 编程代理行为回放</h3>
         <p>两个代理都通过测试，谁在等待检查时完成了独立任务？切换依赖条件，逐步对照工具调用和文件改动。</p>
         <p class="project-stage"><strong>当前状态</strong>6 组成对实验，24 条脚本演示轨迹</p>
-        <div class="opensource-card__links"><a href="/portfolio/agentprobe/">项目介绍</a><a href="/agentprobe/">交互回放</a><a href="/agentprobe/AgentProbe.zip">下载源码</a></div>
+        <div class="opensource-card__links"><a href="/portfolio/agentprobe/">项目介绍</a><a href="/agentprobe/">交互回放</a><a href="https://github.com/Ben3892/AgentProbe">源代码</a></div>
       </article>
       <article class="opensource-card">
         <p class="opensource-card__area">评测诊断</p>

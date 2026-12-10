@@ -1,6 +1,7 @@
 ---
 title: "AgentProbe · 编程代理行为回放"
 collection: portfolio
+repository_url: "https://github.com/Ben3892/AgentProbe"
 permalink: /portfolio/agentprobe/
 published: true
 order: 7
@@ -16,7 +17,7 @@ comments: false
 read_time: false
 ---
 
-[打开交互回放](/agentprobe/) · [下载完整源码与测试](/agentprobe/AgentProbe.zip)
+[打开交互回放](/agentprobe/) · [查看 GitHub 源码与测试](https://github.com/Ben3892/AgentProbe) · [下载 ZIP](https://github.com/Ben3892/AgentProbe/archive/refs/heads/main.zip)
 
 ## 两个代理都通过了测试，谁更会安排工作？
 
@@ -35,7 +36,7 @@ read_time: false
 
 ## 如何复现
 
-解压源码后，在 AgentProbe 目录下用 Python 3.10 或更高版本运行以下命令。
+在仓库根目录下用 Python 3.10 或更高版本运行以下命令。
 
 ```bash
 python3 -m unittest -v
