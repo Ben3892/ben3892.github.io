@@ -1,0 +1,23 @@
+{% assign study = include.study %}
+<section class="exp-panel" aria-label="{{ study.metric | escape }}">
+  <div class="exp-stage">{{ study.stage | escape }}</div>
+  <strong class="exp-metric">{{ study.metric | escape }}</strong>
+  {% for row in study.rows %}
+    <div class="exp-row{% if row.size == 3 %} exp-row--bar{% endif %}">
+      <span>{{ row[0] | escape }}</span>
+      {% if row.size == 3 %}
+        <span class="exp-track" aria-hidden="true"><span style="width: {{ row[2] }}%"></span></span>
+      {% endif %}
+      <b>{{ row[1] | escape }}</b>
+    </div>
+  {% endfor %}
+  <p class="exp-finding">{{ study.finding | escape }}</p>
+  <details{% if include.expanded %} open{% endif %}>
+    <summary>实验设计与解读</summary>
+    <p>{{ study.method | escape }}</p>
+    <p>{{ study.limit | escape }}</p>
+    {% if study.note and study.note != page.url and page.url != '/blog/' %}
+      <a href="{{ study.note | relative_url }}">阅读实验复盘 →</a>
+    {% endif %}
+  </details>
+</section>

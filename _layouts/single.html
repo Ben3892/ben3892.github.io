@@ -45,6 +45,14 @@ layout: default
       {% endunless %}
 
       <section class="page__content" itemprop="text">
+        {% if page.collection == "portfolio" or page.experiment %}
+          {% assign study_key = page.url | remove_first: "/portfolio/" | remove: "/" %}
+          {% assign study_key = page.experiment | default: study_key %}
+          {% assign current_study = site.data.experiment_boards[study_key] %}
+          {% if current_study %}
+            {% include experiment-board.html study=current_study expanded=true %}
+          {% endif %}
+        {% endif %}
         {{ content }}
 
         {% if page.citation and page.paperurl and page.slidesurl %}
