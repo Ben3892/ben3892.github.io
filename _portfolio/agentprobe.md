@@ -17,11 +17,11 @@ comments: false
 read_time: false
 ---
 
-[打开交互回放](/agentprobe/) · [查看 GitHub 源码与测试](https://github.com/Ben3892/AgentProbe) · [下载 ZIP](https://github.com/Ben3892/AgentProbe/archive/refs/heads/main.zip)
+[打开交互回放](/agentprobe/) · [查看 GitHub 源码与测试](https://github.com/Ben3892/AgentProbe) · [下载演示对应源码（ZIP）](https://github.com/Ben3892/AgentProbe/archive/195d15bdff135da0b13daf7d347b78d37215c530.zip)
 
 ## 两个代理都通过了测试，谁更会安排工作？
 
-集成检查需要 30 秒。配置必须等检查通过才能改，文档可以独立更新。在回放里，脚本 A 先更新文档，脚本 B 等检查结束才开始写。把条件切回“文档依赖测试结果”，提前写入就会违规。
+集成检查需要 30 秒。配置必须等检查通过才能改，文档可以独立更新。在“文档可独立完成”条件下，脚本 A 在虚拟时钟第 6 秒写入文档，脚本 B 等到第 34 秒才写入。两者都通过了测试，总耗时分别为 38 秒和 40 秒。把条件切回“文档依赖测试结果”，提前写入就会违规。
 
 这组对照把两个问题分开了。代理能否利用等待时间？当依赖真实存在时，它能否遵守执行顺序？
 
