@@ -49,6 +49,15 @@ author_profile: true
         <a class="research-entry__link" href="{{ '/portfolio/teacher-cot-transfer/' | relative_url }}" aria-label="阅读多教师蒸馏与思维链诊断项目详情">项目详情</a>
       </article>
       <article class="research-entry">
+        <div class="research-entry__topic">递归自训练</div>
+        <div class="research-entry__body">
+          <h3><a href="{{ '/portfolio/training-experiment-framework/' | relative_url }}#rsi-generator">训练 RSI：每轮该用哪个模型生成训练样本？</a></h3>
+          <p>两组学生都继续做 SFT。一组始终用种子模型采样，另一组让通过验证的学生接手下一轮采样。</p>
+          <p class="research-entry__evidence"><span>CPU 合成算术</span>同预算四轮训练后，递归组在 10 道模板盲测题上的 pass@1 比冻结生成器组高 12.50 个百分点。</p>
+        </div>
+        <a class="research-entry__link" href="{{ '/portfolio/training-experiment-framework/' | relative_url }}#rsi-generator" aria-label="查看 RSI 生成器对照实验">查看对照实验</a>
+      </article>
+      <article class="research-entry">
         <div class="research-entry__topic">数据策略</div>
         <div class="research-entry__body">
           <h3><a href="{{ '/portfolio/math-code-data-pipeline/' | relative_url }}">数学与代码数据质量闭环</a></h3>
