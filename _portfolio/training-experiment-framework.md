@@ -43,11 +43,21 @@ read_time: false
 | HF 权重导出 | 从指定 Bridge iteration 调用严格导出，检查 HF 配置、tokenizer 与权重或分片索引，供后训练接续。 |
 | verl GRPO | 从本地 HF 模型与训练/验证 Parquet 启动 FSDP actor、vLLM rollout 和规则奖励，配置采样、reward 日志及最终 actor 产物。 |
 
-## 递归 SFT 的实验设计
+## 训练 RSI：更新生成器能带来多少收益？ {#rsi-generator}
 
-每轮从当前晋级模型采样，用外部整数答案验证器筛选正确轨迹，混入固定 replay 后训练候选模型，再由独立 dev 集决定晋级或保留原模型。控制器记录生成器、父 checkpoint、数据入库情况、训练与采样预算，以及晋级或停止的原因；最终选定模型另做盲测。
+递归自训练同时改变学生权重与下一轮训练样本的来源。为测出更新生成器带来的差异，两组学生都从本组当前晋级的 checkpoint 继续做 SFT。冻结组始终用初始种子模型生成样本，递归组用最近通过验证的模型生成样本。两组都用整数答案验证器筛选带 EOS 的正确回复，再混入回放数据。
 
-框架同时提供固定生成器对照，便于在核对实际预算后分析收益是否来自生成器更新。数据拆分检查样本 ID、规范化 prompt 和题族的隔离；晋级结合增益阈值、按题配对 bootstrap 与题族回退限制。正样本不足、连续未晋级或预算触顶都会触发停止。
+| 生成器设置 | 合成盲测 pass@1 |
+| --- | ---: |
+| 初始种子模型，训练前参考值 | 15.00% |
+| 冻结生成器，学生继续训练 | 71.25% |
+| 更新生成器，学生继续训练 | 83.75% |
+
+这次 PyTorch CPU 实验固定回放配比和随机种子 42。两组各跑四轮，各使用 29,440 个训练 token 位置和 7,680 个采样 token 位置。以冻结生成器为对照，递归组高出 **12.50 个百分点**。盲测只有 10 道个位数加零模板题，pass@1 按每题重复采样的答对比例取平均。这个差值描述该次运行，跨种子复现和真实数学任务仍待验证。
+
+每轮是否采用新权重由独立 dev 集决定。控制器比较同题正确率，检查增益门槛、按题配对 bootstrap 区间下界和各题族最大回退。正样本覆盖不足或连续未晋级时停止。在另一项提高晋级门槛的实验中，后两轮均未达标，最终保留了第二轮的权重。
+
+[实验记录与复现命令](https://github.com/Ben3892/nano_model_experiment_framework/blob/368c3ca6a6253241a4e9fb08009fa9bad4837e97/README.md#rsi-递归自训练) · [生成器与 checkpoint 选择](https://github.com/Ben3892/nano_model_experiment_framework/blob/368c3ca6a6253241a4e9fb08009fa9bad4837e97/src/rsi/run_round.py) · [答案判分与晋级规则](https://github.com/Ben3892/nano_model_experiment_framework/blob/368c3ca6a6253241a4e9fb08009fa9bad4837e97/src/rsi/evaluate.py)
 
 可选的 DeepSeek Harness 接口只在控制器限定范围内提出 replay 比例建议；训练、验证和晋级条件由显式规则执行。
 
