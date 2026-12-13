@@ -5,10 +5,10 @@ permalink: /portfolio/
 author_profile: true
 ---
 
-<div class="listing-page">
+<div class="listing-page" data-filter-scope>
   <header class="listing-header">
     <p class="listing-kicker">SELECTED WORK</p>
-    <p class="archive-intro">按研究方向筛选项目，展开卡片查看对照条件和结果的适用范围。</p>
+    <p class="archive-intro">按研究方向联动筛选开源验证状态矩阵与研究项目，展开卡片查看对照条件和结果的适用范围。</p>
   </header>
 
   {% assign visible_portfolio = site.portfolio | where_exp: "post", "post.published != false" | sort: "order" %}
@@ -17,6 +17,7 @@ author_profile: true
       <button type="button" aria-pressed="true">全部</button>
       <span role="status"></span>
     </div>
+    {% include opensource-matrix.html compact=true heading="开源验证状态矩阵" caption="与上方研究方向筛选联动；点击任意方向标签可快速切换，对比接口契约、离线/CPU 验证与目标 GPU 验收进度。" %}
     <script defer src="{{ '/assets/js/experiment-filter.js' | relative_url }}"></script>
     <div class="project-grid">
       {% for post in visible_portfolio %}

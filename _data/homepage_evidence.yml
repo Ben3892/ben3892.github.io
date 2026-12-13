@@ -1,0 +1,199 @@
+# 首页交互式对照实验证据看板数据
+# 所有数值与实验条件均对应站内项目页与实验复盘的公开记录。
+tabs:
+  - id: domain-routing
+    label: 领域路由
+    short_desc: pass@1 vs pass@128
+    topic: 训练目标
+    stage: 受控续训 · 100B tokens
+    title: 同一组 AIME 2024 实验，换一个采样预算就反转排序
+    finding: 领域路由将多次采样覆盖（pass@128）提高 10.00 个百分点，但单次生成（pass@1）并未领先纯 NTP。
+    panels:
+      - title: 单次生成 · AIME 2024 pass@1
+        scale_note: 比例尺 0–1%（单次作答）
+        badge: 路由 −0.05 个百分点
+        badge_tone: warn
+        kind: bars
+        rows:
+          - label: 纯 NTP
+            value: "0.57%"
+            width: 57
+            tone: primary
+          - label: 领域路由
+            value: "0.52%"
+            width: 52
+            tone: compare
+      - title: 多次采样 · AIME 2024 pass@128
+        scale_note: 比例尺 0–40%（候选覆盖）
+        badge: 路由 +10.00 个百分点
+        badge_tone: positive
+        kind: bars
+        rows:
+          - label: 纯蒸馏
+            value: "10.00%"
+            width: 25
+            tone: muted
+          - label: 纯 NTP
+            value: "23.33%"
+            width: 58.3
+            tone: primary
+          - label: 领域路由
+            value: "33.33%"
+            width: 83.3
+            tone: compare
+    highlights:
+      - label: 教师条件概率均值（1B tokens）
+        value: 通用 49.58% · 数学 65.56% · 代码 82.58%
+      - label: 13 项常规评测 vs 逐项较强基线
+        value: 4 项更高 · 1 项持平 · 8 项更低（MBPP +3.60 / RACE −1.91）
+      - label: 逐 token 路由对照
+        value: 熵阈值 10.00% / 13.33%；MATH-500 OTMass 74.00% 低于路由 83.20%
+    method: 从相同的 M₃ checkpoint（24B 总参 / 4.5B 激活）热启续训 100B tokens，通用、数学、代码配比固定为 33% / 40% / 27%。纯蒸馏拟合 DeepSeek V3.1 Base Top-256（温度 1）；领域路由只在通用域用蒸馏，数学与代码保留 NTP。AIME 2024 使用 zero-shot（Top-k=50、Top-p=0.95、温度 1）。
+    limit: 公开记录未报告 pass@1 差值的置信区间，不能据此断言路由损害单次作答。pass@128 仅衡量候选池“至少答对一次”的覆盖率，实际部署仍需检验投票或验证器能否选对答案；匹配 33% 全局 KD 权重与随机路由对照仍待目标模型实测。
+    links:
+      - label: 完整消融与公式
+        url: /portfolio/llm-distillation-objectives/
+      - label: 采样预算复盘
+        url: /blog/routing-pass-k/
+      - label: 实验配置仓库
+        url: https://github.com/Ben3892/domain_routing_distillation
+        external: true
+
+  - id: teacher-cot
+    label: 多 Teacher CoT
+    short_desc: K2.6 vs K3 验证比例与权衡
+    topic: 训练目标
+    stage: 配对轨迹观察 · Off-policy KD
+    title: K3 验证动作比例更低，但轨迹筛选需在“稳定性”与“覆盖率”间权衡
+    finding: 同题比较中，K3 在推理、代码、指令三类任务上的验证比例均低于 K2.6；但学 K3 的学生虽然同题重复答对更少，pass@32 却更高。
+    panels:
+      - title: 同题轨迹检查动作出现率（K2.6 vs K3）
+        scale_note: 比例尺 0–100%（按任务抽样轨迹）
+        badge: 推理差距 −27 个百分点
+        badge_tone: warn
+        kind: paired
+        legend:
+          - label: Kimi K2.6
+            tone: primary
+          - label: Kimi K3
+            tone: compare
+        rows:
+          - label: 推理 · 两轮推导验证
+            a_label: K2.6
+            a_value: "78%"
+            a_width: 78
+            b_label: K3
+            b_value: "51%"
+            b_width: 51
+            delta: "−27 pp"
+          - label: 代码 · 两轮执行检查
+            a_label: K2.6
+            a_value: "78%"
+            a_width: 78
+            b_label: K3
+            b_value: "61%"
+            b_width: 61
+            delta: "−17 pp"
+          - label: 指令 · 列约束/起草/核对
+            a_label: K2.6
+            a_value: "77%"
+            a_width: 77
+            b_label: K3
+            b_value: "69%"
+            b_width: 69
+            delta: "−8 pp"
+      - title: 混杂检验与训练权衡
+        scale_note: 同题诊断与训练侧观察
+        badge: 避免按单一比例外推
+        badge_tone: neutral
+        kind: facts
+        rows:
+          - label: K3 ≥ 3,000 token 推理轨迹
+            value: 91% 含两轮以上推导与验证
+            note: 长度、难度与验证次数共变
+          - label: SimpleQA 禁用工具（35 题配对）
+            value: 缺口 K2.6 4/35 vs K3 3/35
+            note: 短轨迹未表现出更高跳步率
+          - label: 学生重复采样对照（K3 vs K2.6）
+            value: 同题重复答对更少，pass@32 更高
+            note: 单题稳定度与多采样覆盖出现权衡
+          - label: AdvanceIF 与提示词改写
+            value: 提及约束 +5.4 pp · 改写 25/38 胜
+            note: 过滤“电报体”后多项通用评测回升
+    highlights:
+      - label: 150 题 AdvanceIF 约束覆盖
+        value: GLM 教师 51% vs 学生 52%（总量相近，差距在提及后执行）
+      - label: 关键训练改动
+        value: 筛除“电报体”省略轨迹 + 提示词要求交代推导与约束核对
+      - label: 评测拆解原则
+        value: 教师轨迹评分、学生总分与同题重复答对次数分开记录
+    method: 在离线蒸馏实验里按动作切分 K2.6 与 K3 同题思维链，统计推导验证、代码检查与指令核对出现率；辅以 150 道 AdvanceIF 约束类别逐项判分、35 道禁用工具 SimpleQA 事实依据追踪，以及 K3 提示词改写（固定 K2.6 打分，38 题）。
+    limit: 分任务抽样样本量未列出；轨迹长度与题目难度会同时影响检查次数，不能据此简单给所有示范追加检查段。过滤会改变样本组成，提示词改写（25/38）衡量的是教师输出而非训练后学生，均需等长度同题训练对照验证因果。
+    links:
+      - label: 查看思维链诊断项目
+        url: /portfolio/teacher-cot-transfer/
+
+  - id: rsi-memory
+    label: RSI 与实验记忆
+    short_desc: 四轮盲测与跨协议复验
+    topic: 检索与系统
+    stage: CPU 合成算术 · 同预算受控对照
+    title: 更新生成器拉高四轮盲测；旧实验记忆改顺序，却被新协议反例推翻
+    finding: 同预算四轮训练后，更新生成器组在 10 题盲测上比冻结生成器高 12.50 个百分点；跨实验记忆用 20 步旧记录把复验优先级从 10% 改为 50%，但在 19 步新协议上得到 −1.25 个百分点反例。
+    panels:
+      - title: RSI 四轮生成器对照 · 10 题盲测 pass@1
+        scale_note: 比例尺 0–100%（同预算 29,440 训练 / 7,680 采样位置）
+        badge: 更新生成器 +12.50 个百分点
+        badge_tone: positive
+        kind: bars
+        rows:
+          - label: 初始种子
+            value: "15.00%"
+            width: 15
+            tone: muted
+          - label: 冻结生成器
+            value: "71.25%"
+            width: 71.25
+            tone: primary
+          - label: 更新生成器
+            value: "83.75%"
+            width: 83.75
+            tone: compare
+      - title: 跨实验记忆 · 回放占比 50% vs 20%（dev pass@1 差值）
+        scale_note: 同步数按 seed 配对复验
+        badge: prediction_matched = false
+        badge_tone: warn
+        kind: deltas
+        rows:
+          - label: 原协议 20 步 · seed 42
+            value: "+3.125 pp"
+            width: 55.6
+            sign: pos
+            note: 达到晋级门槛
+          - label: 原协议 20 步 · seed 43
+            value: "+5.625 pp"
+            width: 100
+            sign: pos
+            note: 两 seed 为正，记忆优先排 50%
+          - label: 新协议 19 步 · seed 42
+            value: "−1.25 pp"
+            width: 22.2
+            sign: neg
+            note: 新协议复验反例，推翻旧预测
+    highlights:
+      - label: 晋级门控规则
+        value: 独立 dev 集同题正确率 + bootstrap 下界 + 题族最大回退限制
+      - label: 候选调度变化
+        value: 空白记录默认先试 10% 回放；读取旧实验记忆优先复验 50%
+      - label: 协议隔离与盲测纪律
+        value: 步数/数据/权重变化即开新协议，盲测仅在方案冻结后执行
+    method: PyTorch CPU 合成算术实验。RSI 对照固定回放配比与 seed 42，两组各跑 4 轮，整数验证器筛选带 EOS 正确回复并由独立 dev 集决定是否晋级；跨实验记忆通过 SQLite 保存协议与预算，在新协议（19 步）下先跑同 seed 基线再测候选。
+    limit: 盲测仅 10 道个位数加零模板题，19 步反例仅 1 个种子；两组实验均为 CPU 合成算术，用于检验控制流、配对校验与预测核对契约，不能外推为真实数学 benchmark 增益或 GPU 搜索效率结论。
+    links:
+      - label: RSI 生成器对照
+        url: /portfolio/training-experiment-framework/#rsi-generator
+      - label: 跨实验记忆复盘
+        url: /blog/replay-memory/
+      - label: 训练框架代码
+        url: https://github.com/Ben3892/nano_model_experiment_framework
+        external: true

@@ -6,7 +6,8 @@
 
 {% assign card_key = post.url | remove_first: "/portfolio/" | remove: "/" %}
 {% assign card_study = site.data.experiment_boards[card_key] %}
-<article class="project-card"{% if card_study %} data-topic="{{ card_study.group | escape }}"{% endif %}>
+{% assign card_topic = card_study.group | default: post.topic %}
+<article class="project-card"{% if card_topic %} data-topic="{{ card_topic | escape }}"{% endif %}>
   <div class="project-card__topline">
     <span>{{ post.project_type | default: post.type | default: "PROJECT" }}</span>
     {% if post.period %}

@@ -1,0 +1,129 @@
+{% assign tabs = site.data.homepage_evidence.tabs %}
+{% if tabs and tabs.size > 0 %}
+<div class="evidence-board" data-evidence-board>
+  <div class="evidence-tabs" role="tablist" aria-label="对照实验证据切换" hidden>
+    {% for tab in tabs %}
+      <button type="button" class="evidence-tab" role="tab" id="evidence-tab-{{ tab.id }}" aria-controls="evidence-panel-{{ tab.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" tabindex="{% if forloop.first %}0{% else %}-1{% endif %}" data-evidence-tab="{{ tab.id }}">
+        <span class="evidence-tab__label">{{ tab.label | escape }}</span>
+        <span class="evidence-tab__sub">{{ tab.short_desc | escape }}</span>
+      </button>
+    {% endfor %}
+  </div>
+  <div class="evidence-panels">
+    {% for tab in tabs %}
+      <section class="evidence-panel" role="tabpanel" id="evidence-panel-{{ tab.id }}" aria-labelledby="evidence-tab-{{ tab.id }}" data-evidence-panel="{{ tab.id }}" tabindex="0">
+        <div class="evidence-panel__meta">
+          <span class="exp-stage">{{ tab.stage | escape }}</span>
+          <span class="evidence-topic-chip">{{ tab.topic | escape }}</span>
+        </div>
+        <h3 class="evidence-panel__title">{{ tab.title | escape }}</h3>
+        <p class="evidence-panel__finding">{{ tab.finding | escape }}</p>
+        <div class="evidence-grid">
+          {% for panel in tab.panels %}
+            <div class="evidence-card">
+              <div class="evidence-card__head">
+                <div>
+                  <strong class="evidence-card__title">{{ panel.title | escape }}</strong>
+                  <span class="evidence-card__scale">{{ panel.scale_note | escape }}</span>
+                </div>
+                <span class="evidence-badge evidence-badge--{{ panel.badge_tone | escape }}">{{ panel.badge | escape }}</span>
+              </div>
+              {% if panel.kind == "bars" %}
+                <div class="evidence-bars">
+                  {% for row in panel.rows %}
+                    <div class="evidence-bar-row">
+                      <span class="evidence-bar-row__label">{{ row.label | escape }}</span>
+                      <span class="evidence-track" aria-hidden="true"><span class="evidence-track__fill evidence-track__fill--{{ row.tone | escape }}" style="width: {{ row.width }}%"></span></span>
+                      <b class="evidence-bar-row__value">{{ row.value | escape }}</b>
+                    </div>
+                  {% endfor %}
+                </div>
+              {% elsif panel.kind == "paired" %}
+                {% if panel.legend %}
+                  <div class="evidence-legend" aria-label="图例">
+                    {% for item in panel.legend %}
+                      <span class="evidence-legend__item"><span class="evidence-legend__swatch evidence-legend__swatch--{{ item.tone | escape }}" aria-hidden="true"></span>{{ item.label | escape }}</span>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+                <div class="evidence-paired">
+                  {% for row in panel.rows %}
+                    <div class="evidence-paired-row">
+                      <div class="evidence-paired-row__top">
+                        <span>{{ row.label | escape }}</span>
+                        <span class="evidence-delta-chip evidence-delta-chip--neg">{{ row.delta | escape }}</span>
+                      </div>
+                      <div class="evidence-paired-row__bars">
+                        <div class="evidence-subbar">
+                          <span class="evidence-subbar__tag">{{ row.a_label | escape }}</span>
+                          <span class="evidence-track" aria-hidden="true"><span class="evidence-track__fill evidence-track__fill--primary" style="width: {{ row.a_width }}%"></span></span>
+                          <b>{{ row.a_value | escape }}</b>
+                        </div>
+                        <div class="evidence-subbar">
+                          <span class="evidence-subbar__tag">{{ row.b_label | escape }}</span>
+                          <span class="evidence-track" aria-hidden="true"><span class="evidence-track__fill evidence-track__fill--compare" style="width: {{ row.b_width }}%"></span></span>
+                          <b>{{ row.b_value | escape }}</b>
+                        </div>
+                      </div>
+                    </div>
+                  {% endfor %}
+                </div>
+              {% elsif panel.kind == "deltas" %}
+                <div class="evidence-deltas">
+                  {% for row in panel.rows %}
+                    <div class="evidence-delta-row">
+                      <div class="evidence-delta-row__top">
+                        <span class="evidence-delta-row__label">{{ row.label | escape }}</span>
+                        <span class="evidence-delta-chip evidence-delta-chip--{{ row.sign | escape }}">{{ row.value | escape }}</span>
+                      </div>
+                      <div class="evidence-delta-row__bar">
+                        <span class="evidence-track" aria-hidden="true"><span class="evidence-track__fill evidence-track__fill--{{ row.sign | escape }}" style="width: {{ row.width }}%"></span></span>
+                        <span class="evidence-delta-row__note">{{ row.note | escape }}</span>
+                      </div>
+                    </div>
+                  {% endfor %}
+                </div>
+              {% elsif panel.kind == "facts" %}
+                <dl class="evidence-facts">
+                  {% for row in panel.rows %}
+                    <div class="evidence-fact">
+                      <dt>{{ row.label | escape }}</dt>
+                      <dd><strong>{{ row.value | escape }}</strong><span>{{ row.note | escape }}</span></dd>
+                    </div>
+                  {% endfor %}
+                </dl>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+        {% if tab.highlights and tab.highlights.size > 0 %}
+          <dl class="evidence-highlights">
+            {% for item in tab.highlights %}
+              <div class="evidence-highlight">
+                <dt>{{ item.label | escape }}</dt>
+                <dd>{{ item.value | escape }}</dd>
+              </div>
+            {% endfor %}
+          </dl>
+        {% endif %}
+        <details class="evidence-details">
+          <summary>控制条件与结论边界</summary>
+          <p><strong>控制条件：</strong>{{ tab.method | escape }}</p>
+          <p><strong>结论边界：</strong>{{ tab.limit | escape }}</p>
+        </details>
+        {% if tab.links and tab.links.size > 0 %}
+          <div class="evidence-links">
+            {% for link in tab.links %}
+              {% if link.external %}
+                <a href="{{ link.url | escape }}" target="_blank" rel="noopener noreferrer">{{ link.label | escape }} <span aria-hidden="true">↗</span></a>
+              {% else %}
+                <a href="{{ link.url | relative_url }}">{{ link.label | escape }} →</a>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endif %}
+      </section>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}

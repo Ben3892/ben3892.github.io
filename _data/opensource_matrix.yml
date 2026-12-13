@@ -1,0 +1,122 @@
+# 开源仓库与验证状态矩阵（首页开源实现与项目页方向筛选共用同一数据源）
+repos:
+  - id: domain_routing_distillation
+    name: domain_routing_distillation
+    title: 领域路由蒸馏配置与实验启动器
+    topic: 训练目标
+    area: 训练目标
+    summary: 提供领域路由、全局混合与随机路由 matched controls 的实验配置矩阵，以及 1B 代理模型超参预测脚本。
+    stage_summary: 主线 100B 目标续训已验证，仓库 matched controls 待目标实测
+    project_url: /portfolio/llm-distillation-objectives/
+    repo_url: https://github.com/Ben3892/domain_routing_distillation
+    statuses:
+      interface:
+        level: verified
+        label: 已提供
+        detail: 配置矩阵与启动器
+      offline:
+        level: verified
+        label: 已通过
+        detail: CPU smoke / 1B 代理 256 组
+      target:
+        level: partial
+        label: 部分验证
+        detail: 主线已测，matched controls 待测
+    boundary: 领域路由主线已在 24B/4.5B 目标模型完成 100B tokens 续训；仓库新增的全局混合与随机路由对照仅完成 CPU 合成 smoke。
+
+  - id: AgentProbe
+    name: AgentProbe
+    title: AgentProbe · 编程代理行为回放
+    topic: 数据与评测
+    area: Agent 行为评测
+    summary: 两个补丁都通过了测试，哪个真正复用了仓库函数？逐步检查代码复用、连续实验故障恢复与蒸馏归因。
+    stage_summary: 9 组成对实验，36 条脚本演示轨迹
+    project_url: /portfolio/agentprobe/
+    demo_url: /agentprobe/
+    repo_url: https://github.com/Ben3892/AgentProbe
+    statuses:
+      interface:
+        level: verified
+        label: 已通过
+        detail: 9 组成对任务与判分逻辑
+      offline:
+        level: verified
+        label: 已通过
+        detail: 36 条脚本轨迹与单测
+      target:
+        level: pending
+        label: 待验收
+        detail: 真实模型接入非当前演示范围
+    boundary: 9 组成对任务与 36 条脚本轨迹可离线复现并本地回放；使用手写脚本与虚拟时钟，不用于真实模型排名或大模型蒸馏外推。
+
+  - id: data_evaluation_loop
+    name: data_evaluation_loop
+    title: 能力诊断与题级评测闭环
+    topic: 数据与评测
+    area: 评测诊断
+    summary: 记录能力切片、过程标注和重复作答，支持 AIME 0–999 整数判分、公开响应回放与 pass@k 宏平均。
+    stage_summary: 已提供公开响应回放与契约校验
+    project_url: /portfolio/evaluation-diagnosis-loop/
+    repo_url: https://github.com/Ben3892/data_evaluation_loop
+    statuses:
+      interface:
+        level: verified
+        label: 已通过
+        detail: 题级契约、答案提取与 pass@k
+      offline:
+        level: verified
+        label: 已通过
+        detail: AIME 2024 小切片 12 条回放
+      target:
+        level: pending
+        label: 待验收
+        detail: 完整榜单与论文训练归因需外部产物
+    boundary: 公开小切片（2 道真题 × 2 模型 × 3 次采样）完成回归验收；完整榜单复现与训练归因仍需冻结题表、对照 checkpoint 与完整日志。
+
+  - id: nano_model_experiment_framework
+    name: nano_model_experiment_framework
+    title: 最小训练、递归 SFT 与实验记忆
+    topic: 检索与系统
+    area: 训练实验
+    summary: 以同 seed 配比对照和跨实验记忆组织研究，提供 Megatron Bridge 预训练、HF 导出与 verl GRPO 入口。
+    stage_summary: CPU 合成实验与契约测试，GPU 待验收
+    project_url: /portfolio/training-experiment-framework/
+    repo_url: https://github.com/Ben3892/nano_model_experiment_framework
+    statuses:
+      interface:
+        level: verified
+        label: 已通过
+        detail: Bridge/HF/verl 契约与清单校验
+      offline:
+        level: verified
+        label: 已通过
+        detail: CPU 合成 RSI 与跨实验记忆
+      target:
+        level: pending
+        label: 待验收
+        detail: A800 训练、rollout 与 OPD 待完成
+    boundary: CPU 合成算术与模拟 worker 契约测试已通过；A800 单/双卡训练、原生 Megatron rollout、真实 Bridge/verl 链路与真实 benchmark 均待验收。
+
+  - id: search_agent_environment
+    name: search_agent_environment
+    title: 搜索 Agent 离线检索环境
+    topic: 检索与系统
+    area: 检索环境
+    summary: 组合 BM25、Embedding/FAISS 与重排，提供文档与 chunk 检索及页面访问接口。
+    stage_summary: 检索服务已提供，目标环境待验证
+    project_url: /portfolio/search-agent-data-synthesis/
+    repo_url: https://github.com/Ben3892/search_agent_environment
+    statuses:
+      interface:
+        level: verified
+        label: 已提供
+        detail: /search、/search_chunks、/visit
+      offline:
+        level: partial
+        label: 方案就绪
+        detail: 分阶段召回/重排验收协议待实测
+      target:
+        level: pending
+        label: 待验收
+        detail: SGLang GPU 服务与端到端增益待测
+    boundary: 公开代码覆盖离线检索索引与访问接口；固定语料快照的分阶段实测、SGLang GPU 服务部署及端到端多跳搜索增益待目标环境验证。

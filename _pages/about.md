@@ -6,23 +6,35 @@ author_profile: true
 
 <div class="home-profile">
   <section class="profile-hero" aria-labelledby="intro-heading">
-    <p class="profile-kicker">PRE-TRAINING · DISTILLATION · EVALUATION</p>
+    <p class="profile-kicker">MID &amp; POST-TRAINING · DISTILLATION · EVALUATION</p>
     <h2 id="intro-heading">研究训练目标，<br>验证能力变化。</h2>
-    <p class="profile-hero__lead">我在百度搜索策略部从事大语言模型预训练与中训练，关注知识蒸馏、训练数据与评测归因，以及搜索 Agent。</p>
+    <p class="profile-hero__lead">我目前在百度 AMU 团队从事大语言模型中训练与后训练，关注知识蒸馏、思维链诊断、训练数据与评测归因，以及搜索 Agent。</p>
     <p class="profile-hero__focus">从监督信号选择、数据干预到目标模型验证，建立可复盘的实验闭环。</p>
     <div class="profile-actions">
-      <a class="profile-button profile-button--primary" href="#selected-work">查看研究项目</a>
+      <a class="profile-button profile-button--primary" href="#evidence-board">对照实验证据</a>
+      <a class="profile-button" href="#selected-work">查看研究项目</a>
       <a class="profile-button" href="{{ '/publications/' | relative_url }}">论文与研究</a>
       <a class="profile-text-link" href="{{ '/cv/' | relative_url }}">查看简历</a>
     </div>
   </section>
 
   <nav class="profile-nav" aria-label="本页导航">
+    <a href="#evidence-board">实验证据</a>
     <a href="#selected-work">研究项目</a>
     <a href="#open-source">开源实现</a>
     <a href="#about-me">关于我</a>
     <a href="#updates">最新动态</a>
   </nav>
+
+  <section id="evidence-board" class="profile-section" aria-labelledby="evidence-heading">
+    <div class="profile-section__heading">
+      <div><p class="profile-kicker">CONTROLLED EVIDENCE</p><h2 id="evidence-heading">对照实验证据看板</h2></div>
+      <a class="profile-text-link" href="{{ '/blog/' | relative_url }}">实验复盘</a>
+    </div>
+    <p class="profile-section__intro">切换三组核心对照实验，查看采样预算反转、教师思维链验证权衡与递归自训练盲测及反例。</p>
+    {% include home-evidence-board.html %}
+    <script defer src="{{ '/assets/js/home-evidence-tabs.js' | relative_url }}"></script>
+  </section>
 
   <section id="selected-work" class="profile-section" aria-labelledby="work-heading">
     <div class="profile-section__heading">
@@ -83,54 +95,46 @@ author_profile: true
     </aside>
   </section>
 
-  <section id="open-source" class="profile-section" aria-labelledby="opensource-heading">
+  <section id="open-source" class="profile-section" aria-labelledby="opensource-heading" data-filter-scope>
     <div class="profile-section__heading">
-      <div><p class="profile-kicker">OPEN SOURCE</p><h2 id="opensource-heading">开源实现</h2></div>
+      <div><p class="profile-kicker">OPEN SOURCE</p><h2 id="opensource-heading">开源实现与验证状态</h2></div>
       <a class="profile-text-link" href="https://github.com/Ben3892?tab=repositories">GitHub 仓库</a>
     </div>
-    <p class="profile-section__intro">将方法落到可运行的接口与实验中，同时保留实现和验证的边界。</p>
-    <div class="opensource-grid">
-      <article class="opensource-card">
-        <p class="opensource-card__area">Agent 行为评测</p>
-        <h3>AgentProbe · 编程代理行为回放</h3>
-        <p>两个补丁都通过了测试，哪个真正复用了仓库函数？逐步检查代码、连续实验的故障恢复和蒸馏归因。</p>
-        <p class="project-stage"><strong>当前状态</strong>9 组成对实验，36 条脚本演示轨迹</p>
-        <div class="opensource-card__links"><a href="/portfolio/agentprobe/">项目介绍</a><a href="/agentprobe/">交互回放</a><a href="https://github.com/Ben3892/AgentProbe">源代码</a></div>
-      </article>
-      <article class="opensource-card">
-        <p class="opensource-card__area">评测诊断</p>
-        <h3>能力诊断与题级评测闭环</h3>
-        <p>记录能力切片、过程标注和重复作答，支持 AIME 原始响应提取、整数判分与 pass@k。</p>
-        <p class="project-stage"><strong>当前状态</strong>已提供公开响应回放与契约校验</p>
-        <div class="opensource-card__links"><a href="{{ '/portfolio/evaluation-diagnosis-loop/' | relative_url }}">项目介绍</a><a href="https://github.com/Ben3892/data_evaluation_loop" aria-label="查看 data_evaluation_loop 源代码">源代码</a></div>
-      </article>
-      <article class="opensource-card">
-        <p class="opensource-card__area">训练实验</p>
-        <h3>最小训练、递归 SFT 与实验记忆</h3>
-        <p>以同 seed 配比对照和跨实验记忆组织研究，提供 Bridge 预训练、HF 导出与 verl GRPO 入口。</p>
-        <p class="project-stage"><strong>当前状态</strong>CPU 合成实验与契约测试，GPU 待验收</p>
-        <div class="opensource-card__links"><a href="{{ '/portfolio/training-experiment-framework/' | relative_url }}">项目介绍</a><a href="https://github.com/Ben3892/nano_model_experiment_framework" aria-label="查看 nano_model_experiment_framework 源代码">源代码</a></div>
-      </article>
-      <article class="opensource-card">
-        <p class="opensource-card__area">检索环境</p>
-        <h3>搜索 Agent 离线检索环境</h3>
-        <p>组合 BM25、Embedding/FAISS 与重排，提供文档、chunk 搜索和访问接口。</p>
-        <p class="project-stage"><strong>当前状态</strong>检索服务已提供，目标环境待验证</p>
-        <div class="opensource-card__links"><a href="{{ '/portfolio/search-agent-data-synthesis/' | relative_url }}">项目介绍</a><a href="https://github.com/Ben3892/search_agent_environment" aria-label="查看 search_agent_environment 源代码">源代码</a></div>
-      </article>
+    <p class="profile-section__intro">将方法落到可运行的接口与实验中，按研究方向联动筛选验证状态矩阵与仓库卡片，同时保留实现和验证的边界。</p>
+    <div class="exp-controls" hidden role="group" aria-label="按研究方向筛选开源仓库">
+      <button type="button" aria-pressed="true">全部</button>
+      <span role="status"></span>
     </div>
+    {% include opensource-matrix.html %}
+    <div class="opensource-grid">
+      {% for repo in site.data.opensource_matrix.repos %}
+        <article class="opensource-card" data-filter-item="card" data-topic="{{ repo.topic | escape }}">
+          <p class="opensource-card__area">{{ repo.area | escape }} · {{ repo.topic | escape }}</p>
+          <h3>{{ repo.title | escape }}</h3>
+          <p>{{ repo.summary | escape }}</p>
+          <p class="project-stage"><strong>当前状态</strong>{{ repo.stage_summary | escape }}</p>
+          <div class="opensource-card__links">
+            <a href="{{ repo.project_url | relative_url }}">项目介绍</a>
+            {% if repo.demo_url %}<a href="{{ repo.demo_url | relative_url }}">交互回放</a>{% endif %}
+            <a href="{{ repo.repo_url | escape }}" aria-label="查看 {{ repo.name | escape }} 源代码">源代码</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+    <script defer src="{{ '/assets/js/experiment-filter.js' | relative_url }}"></script>
   </section>
 
   <section id="about-me" class="profile-section" aria-labelledby="about-heading">
     <div class="profile-section__heading"><div><p class="profile-kicker">BACKGROUND</p><h2 id="about-heading">关于我</h2></div></div>
     <div class="profile-background">
       <div>
-        <p>2025 年 8 月至今，我在百度参与 100B 级 MoE 搜索大模型的预训练与中训练，主要负责蒸馏目标、数学与代码数据策略、评测归因和搜索 Agent 数据合成。</p>
+        <p>2026 年 2 月起，我在百度 AMU 团队从事大语言模型中训练与后训练，围绕知识蒸馏、多 Teacher SFT 与思维链诊断、搜索 Agent 数据合成及评测归因开展研究与实验。</p>
+        <p>此前自 2025 年 8 月起，我在百度搜索策略部参与 100B 级 MoE 搜索大模型的预训练与中训练，负责蒸馏目标设计与数学、代码数据策略。</p>
         <p>我在香港中文大学（深圳）获得数据科学硕士学位，本科毕业于华南理工大学。此前曾在字节跳动飞书搜索团队从事企业知识问答模型的 SFT 训练与优化。</p>
       </div>
       <dl class="profile-interests">
-        <div><dt>模型训练</dt><dd>预训练、中训练、知识蒸馏</dd></div>
-        <div><dt>数据与评测</dt><dd>数据质量、能力诊断、受控实验</dd></div>
+        <div><dt>模型训练</dt><dd>预训练、中训练、后训练、知识蒸馏</dd></div>
+        <div><dt>数据与评测</dt><dd>数据质量、思维链诊断、能力归因、受控实验</dd></div>
         <div><dt>训练与推理系统</dt><dd>分布式训练、并行策略、性能优化</dd></div>
       </dl>
     </div>
@@ -149,6 +153,7 @@ author_profile: true
         <li><time datetime="2026-11-23">2026-11-23</time><p>合并 <a href="https://github.com/Ben3892/nano_model_experiment_framework/pull/2">A800 smoke 脚本与原生 Megatron RSI 接入</a>，真实 GPU 验收待完成。</p></li>
         <li><time datetime="2026-11-20">2026-11-20</time><p>合并 <a href="https://github.com/Ben3892/data_evaluation_loop/pull/2">AIME 整数答案判分与 pass@k</a>，支持导入结果的离线评测。</p></li>
         <li><time datetime="2026-07">2026-07</time><p>预印本 <a href="https://arxiv.org/abs/2607.16246"><em>Let the Data Decide</em></a> 发布于 arXiv。</p></li>
+        <li><time datetime="2026-02">2026-02</time><p>加入百度 AMU 团队，从事大模型中训练与后训练。</p></li>
       </ul>
       <details class="profile-history">
         <summary>更多经历</summary>

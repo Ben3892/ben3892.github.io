@@ -30,8 +30,8 @@ redirect_from:
     </div>
 
     <ul class="resume-hero__meta" aria-label="基本信息">
-      <li><span>当前</span><strong>百度搜索策略部</strong></li>
-      <li><span>方向</span><strong>预训练 / 中训练 / 知识蒸馏</strong></li>
+      <li><span>当前</span><strong>百度 AMU 团队</strong></li>
+      <li><span>方向</span><strong>中训练 / 后训练 / 知识蒸馏</strong></li>
       <li><span>所在地</span><strong>北京</strong></li>
       <li><span>邮箱</span><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></li>
     </ul>
@@ -48,18 +48,36 @@ redirect_from:
       <div class="resume-entry__content">
         <div class="resume-entry__header">
           <div>
+            <h3 class="resume-entry__title">百度 · AMU 团队</h3>
+            <p class="resume-entry__role">大模型中训练 / 后训练算法</p>
+          </div>
+          <time class="resume-entry__period" datetime="2026-02">2026.02 — 至今</time>
+        </div>
+        <p class="resume-entry__summary">
+          从事大语言模型中训练与后训练，聚焦知识蒸馏、多 Teacher SFT 与思维链诊断、搜索 Agent 数据合成及评测归因。
+        </p>
+        <ul class="resume-bullets">
+          <li><strong>多 Teacher SFT 与思维链诊断：</strong>结合 AdvanceIF 逐项约束判分与 Kimi K2.6 / K3 同题轨迹动作分析，定位重复作答稳定度与多次采样覆盖（pass@32）的权衡，指导轨迹筛选与提示词改写。</li>
+          <li><strong>搜索 Agent 数据合成：</strong>基于 Wikipedia、BM25、向量召回、重排与实体图构建多跳推理数据，围绕查询改写、证据定位与状态转移等原子能力进行课程式中训练与评测。</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="resume-entry">
+      <div class="resume-entry__content">
+        <div class="resume-entry__header">
+          <div>
             <h3 class="resume-entry__title">百度 · 搜索策略部</h3>
             <p class="resume-entry__role">大模型预训练 / 中训练算法</p>
           </div>
-          <time class="resume-entry__period" datetime="2025-08">2025.08 — 至今</time>
+          <time class="resume-entry__period" datetime="2025-08">2025.08 — 2026.02</time>
         </div>
         <p class="resume-entry__summary">
-          参与 100B 级 MoE 搜索大模型预训练与中训练，负责数学/代码数据策略、训练目标设计、评测归因与搜索 Agent 数据合成。
+          参与 100B 级 MoE 搜索大模型预训练与中训练，负责蒸馏目标设计、数学/代码数据策略与评测归因。
         </p>
         <ul class="resume-bullets">
           <li><strong>蒸馏目标：</strong>完成裁剪后模型的离线 Forward KL 恢复训练，在代表性评测上保留 Teacher 约 92% 的能力；系统分析 Forward KL 与 NTP 的领域差异，并设计动态目标路由方案。</li>
           <li><strong>数学与代码数据：</strong>搭建合成、过滤、沙箱校验、投票与评测闭环，产出约 70B 有效 Token；等 Token 实验中，MATH 中等难度提升约 1 个百分点，Pass@128 从 0.77 提升至 0.83。</li>
-          <li><strong>搜索 Agent：</strong>基于 Wikipedia、BM25、向量召回、重排与实体图构建多跳推理数据，围绕查询改写、证据定位等能力进行课程式训练与评测。</li>
         </ul>
       </div>
     </article>
@@ -139,6 +157,7 @@ redirect_from:
 
     <div class="resume-links">
       <a href="{{ "/portfolio/llm-distillation-objectives/" | relative_url }}">蒸馏目标设计</a>
+      <a href="{{ "/portfolio/teacher-cot-transfer/" | relative_url }}">多 Teacher 思维链诊断</a>
       <a href="{{ "/portfolio/math-code-data-pipeline/" | relative_url }}">数学与代码数据闭环</a>
       <a href="{{ "/portfolio/search-agent-data-synthesis/" | relative_url }}">搜索 Agent 数据合成</a>
     </div>
@@ -156,6 +175,8 @@ redirect_from:
         <div class="resume-chip-list">
           <span class="resume-chip">LLM Pre-training</span>
           <span class="resume-chip">Mid-training</span>
+          <span class="resume-chip">Post-training</span>
+          <span class="resume-chip">SFT</span>
           <span class="resume-chip">Knowledge Distillation</span>
           <span class="resume-chip">Forward KL</span>
           <span class="resume-chip">NTP</span>

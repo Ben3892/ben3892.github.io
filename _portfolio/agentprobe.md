@@ -7,6 +7,7 @@ published: true
 order: 7
 period: "2026.12"
 project_type: "AGENT EVALUATION"
+topic: "数据与评测"
 project_status: "9 组成对实验 · 36 条脚本演示轨迹"
 role: "从工具调用中定位决策差异"
 stack: [Python, JSONL, Agent Evaluation]

@@ -1,0 +1,66 @@
+{% assign repos = site.data.opensource_matrix.repos %}
+{% if repos and repos.size > 0 %}
+{% assign matrix_heading = include.heading | default: "开源验证状态矩阵" %}
+{% assign matrix_caption = include.caption | default: "按接口契约、离线与 CPU 回放、目标 GPU 端到端三层记录验证边界；点击方向标签可与筛选联动。" %}
+<div class="os-matrix-wrap{% if include.compact %} os-matrix-wrap--compact{% endif %}" data-opensource-matrix>
+  <div class="os-matrix__head">
+    <div>
+      <h3 class="os-matrix__title">{{ matrix_heading | escape }}</h3>
+      <p class="os-matrix__caption">{{ matrix_caption | escape }}</p>
+    </div>
+    <div class="os-matrix__meta">
+      <span class="os-matrix__active" data-filter-active-label>全部方向</span>
+      <ul class="os-matrix__legend" aria-label="验证状态图例">
+        <li><span class="status-badge status-badge--verified"><span class="status-badge__dot" aria-hidden="true"></span>已通过/已提供</span></li>
+        <li><span class="status-badge status-badge--partial"><span class="status-badge__dot" aria-hidden="true"></span>部分验证/就绪</span></li>
+        <li><span class="status-badge status-badge--pending"><span class="status-badge__dot" aria-hidden="true"></span>待验收</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="os-matrix__scroll">
+    <table class="os-matrix">
+      <thead>
+        <tr>
+          <th scope="col">开源仓库与方向</th>
+          <th scope="col">接口与契约</th>
+          <th scope="col">离线 / CPU / 回放</th>
+          <th scope="col">目标 GPU / 端到端</th>
+          <th scope="col">当前验证边界</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for repo in repos %}
+          <tr class="os-matrix__row" data-matrix-row data-filter-item="repo" data-topic="{{ repo.topic | escape }}">
+            <th scope="row" class="os-matrix__repo" data-label="开源仓库与方向">
+              <a class="os-matrix__name" href="{{ repo.repo_url | escape }}">{{ repo.name | escape }}</a>
+              <span class="os-matrix__subtitle">{{ repo.title | escape }}</span>
+              <button type="button" class="os-topic-pill" data-topic-trigger="{{ repo.topic | escape }}" aria-pressed="false" disabled>{{ repo.topic | escape }}</button>
+            </th>
+            <td data-label="接口与契约">
+              <span class="status-badge status-badge--{{ repo.statuses.interface.level | escape }}"><span class="status-badge__dot" aria-hidden="true"></span>{{ repo.statuses.interface.label | escape }}</span>
+              <span class="os-matrix__detail">{{ repo.statuses.interface.detail | escape }}</span>
+            </td>
+            <td data-label="离线 / CPU / 回放">
+              <span class="status-badge status-badge--{{ repo.statuses.offline.level | escape }}"><span class="status-badge__dot" aria-hidden="true"></span>{{ repo.statuses.offline.label | escape }}</span>
+              <span class="os-matrix__detail">{{ repo.statuses.offline.detail | escape }}</span>
+            </td>
+            <td data-label="目标 GPU / 端到端">
+              <span class="status-badge status-badge--{{ repo.statuses.target.level | escape }}"><span class="status-badge__dot" aria-hidden="true"></span>{{ repo.statuses.target.label | escape }}</span>
+              <span class="os-matrix__detail">{{ repo.statuses.target.detail | escape }}</span>
+            </td>
+            <td class="os-matrix__boundary" data-label="当前验证边界">
+              <p>{{ repo.boundary | escape }}</p>
+              <div class="os-matrix__links">
+                <a href="{{ repo.project_url | relative_url }}">项目</a>
+                {% if repo.demo_url %}<a href="{{ repo.demo_url | relative_url }}">回放</a>{% endif %}
+                <a href="{{ repo.repo_url | escape }}">源码</a>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="os-matrix__empty" data-matrix-empty hidden>当前方向下暂无对应开源仓库。</p>
+</div>
+{% endif %}
