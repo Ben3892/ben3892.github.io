@@ -17,7 +17,7 @@ comments: false
 read_time: false
 ---
 
-[打开交互回放](/agentprobe/) · [查看 GitHub 源码与测试](https://github.com/Ben3892/AgentProbe) · [下载演示对应源码（ZIP）](https://github.com/Ben3892/AgentProbe/archive/e8272b3d65619bf3ece9222e3cb5472c3f380164.zip)
+[打开交互回放](/agentprobe/) · [演示对应源码](https://github.com/Ben3892/AgentProbe/tree/e8272b3d65619bf3ece9222e3cb5472c3f380164) · [下载演示源码（ZIP）](https://github.com/Ben3892/AgentProbe/archive/e8272b3d65619bf3ece9222e3cb5472c3f380164.zip) · [最新源码与测试](https://github.com/Ben3892/AgentProbe)
 
 ## 两个代理都通过了测试，谁更会安排工作？
 
@@ -42,7 +42,7 @@ read_time: false
 
 ## 如何复现
 
-在仓库根目录下用 Python 3.10 或更高版本运行以下命令。
+要复现本页演示，请下载并解压上方的固定版本 ZIP，在解压后的仓库根目录用 Python 3.10 或更高版本运行以下命令。
 
 ```bash
 python3 -m unittest -v
