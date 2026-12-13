@@ -172,6 +172,7 @@ author_profile: true
     <div>
       <div class="profile-section__heading"><div><p class="profile-kicker">UPDATES</p><h2>最新动态</h2></div></div>
       <ul class="profile-timeline">
+        <li><time datetime="2026-12-13">2026-12-13</time><p>训练框架加入<a href="{{ '/portfolio/training-experiment-framework/' | relative_url }}">在线策略蒸馏与稀疏 MoE 学生</a>，已通过 CPU 合成测试。verl OPD 入口目前仅做模拟 worker 检查。</p></li>
         <li><time datetime="2026-12-13">2026-12-13</time><p>发布 <a href="#pair-code">pair-code</a>，用三项代码修复检查执行与审查能否并行推进。</p></li>
         <li><time datetime="2026-12-11">2026-12-11</time><p>发布 <a href="/agentprobe/">AgentProbe 行为回放</a>，用成对任务检查编程代理如何处理依赖、授权和测试失败。</p></li>
         <li><time datetime="2026-12-06">2026-12-06</time><p>合并 <a href="https://github.com/Ben3892/nano_model_experiment_framework/pull/6">Bridge 预训练、HF 导出与 verl GRPO 入口</a>，已做模拟 worker 契约测试，真实 GPU 链路待验收。</p></li>

@@ -34,7 +34,7 @@ read_time: false
 
 | 模块 | 当前实现 |
 | --- | --- |
-| PyTorch 预训练与 SFT | 使用小型 Dense GPT；SFT 对 response 与 EOS 计算损失，支持从同后端的预训练权重热启。 |
+| PyTorch 预训练与 SFT | 支持小型 Dense GPT 和 Top-k 路由的稀疏 MoE；SFT 对 response 与 EOS 计算损失，支持从同后端的预训练权重热启。 |
 | Pai-Megatron-Patch | 适配上游 Qwen3 训练入口，生成预训练与 SFT 输入、tokenizer 和启动配置；保留分布式 checkpoint 与训练日志。 |
 | A800 验收 | 提供单卡与双卡 DP smoke 脚本，核对拓扑、有限 loss、checkpoint 文件及 SFT 实际加载的父目录和 iteration。 |
 | checkpoint 清单 | 检查 `metadata.json` 声明的分片/公共存储后端与版本，并将格式清单纳入文件摘要。 |
@@ -73,7 +73,13 @@ AutoResearch 将现有 Torch RSI 作为固定执行器，只改变 replay 配比
 
 [外部训练入口](https://github.com/Ben3892/nano_model_experiment_framework/blob/main/scripts/external_train.py)将 Bridge 预训练、具体 iteration 的 HF 导出、verl GRPO 分成可独立调用的阶段。每阶段保存启动参数和控制台日志，子进程成功且目标产物检查通过后才写完成摘要；GRPO 也可直接使用已有的本地 HF 模型。
 
-这些入口已合并，当前验证覆盖 dry-run 参数与模拟 worker 下的路径、失败处理和产物契约。真实 Bridge 训练、真实分片导出及 verl rollout/reward 仍需目标环境验收。它们尚未接入 AutoResearch 的固定 Torch RSI 研究协议，OPD 也仍待实现。
+这些入口已合并，当前验证覆盖 dry-run 参数与模拟 worker 下的路径、失败处理和产物契约。真实 Bridge 训练、真实分片导出及 verl rollout/reward 仍需目标环境验收。它们尚未接入 AutoResearch 的固定 Torch RSI 研究协议。
+
+## 在线策略蒸馏（OPD）
+
+学生先采样回复，冻结教师在同一轨迹上打分，只对回复与 EOS 计算正向 KL、反向 KL 或 JSD。[本地训练入口](https://github.com/Ben3892/nano_model_experiment_framework/blob/a9c43405a2520ffdf31ec0d3228179145209c629/src/opd/run_opd.py) 支持稠密或稀疏 MoE 学生。[CPU 合成测试](https://github.com/Ben3892/nano_model_experiment_framework/blob/a9c43405a2520ffdf31ec0d3228179145209c629/tests/test_opd.py) 检查相同权重下自蒸馏的 KL 为零、教师权重保持固定，以及不同蒸馏目标下的更新。
+
+外部 `verl-opd` 入口在启动前检查教师与学生的 tokenizer 对齐。公开测试使用模拟 worker 检查参数和产物；真实 GPU 上的采样、教师打分与学生更新仍待验收。
 
 ## 当前验证状态
 
@@ -89,8 +95,9 @@ AutoResearch 将现有 Torch RSI 作为固定执行器，只改变 replay 配比
 | --- | --- |
 | 已有 CPU 实验记录 | PyTorch 小模型预训练、SFT 热启、递归/固定生成器对照，以及跨运行记忆和源预测的目标复验；均使用合成算术数据。 |
 | 已合并、待目标环境验收 | A800 BF16 单卡/双卡 DP 训练、分布式 checkpoint、SFT 热启及 Megatron checkpoint 的递归 rollout。 |
-| 已实现、仅契约验证 | Bridge 预训练、HF 导出和 verl GRPO 的参数、路径、失败处理及产物检查；worker 为模拟实现。 |
-| 后续计划 | OPD 训练；AutoResearch 接入 GPU/真实 benchmark 并比较完整搜索效率。 |
+| 已实现、仅契约验证 | Bridge 预训练、HF 导出及 verl GRPO/OPD 的参数、路径、失败处理及产物检查；worker 为模拟实现。 |
+| CPU 合成测试通过 | PyTorch 在线蒸馏、稀疏 MoE 路由及学生更新。 |
+| 后续计划 | AutoResearch 接入 GPU/真实 benchmark 并比较完整搜索效率。 |
 
 CPU 合成实验用于验证流程与对照设计，其结果不能直接推广为真实模型能力提升。真实 A800 验收应以目标节点产生的日志、checkpoint 和验收汇总为准。
 

@@ -13,7 +13,7 @@ repos:
       interface:
         level: verified
         label: 已提供
-        detail: 配置矩阵与启动器
+        detail: 配置矩阵、启动器与教师 Top-k 缓存诊断
       offline:
         level: verified
         label: 已通过
@@ -90,11 +90,11 @@ repos:
       offline:
         level: verified
         label: 已通过
-        detail: CPU 合成 RSI 与跨实验记忆
+        detail: CPU 合成 RSI、实验记忆与 PyTorch OPD
       target:
         level: pending
         label: 待验收
-        detail: A800 训练、rollout 与 OPD 待完成
+        detail: A800 训练、rollout 与 verl OPD 待实机验证
     boundary: CPU 合成算术与模拟 worker 契约测试已通过；A800 单/双卡训练、原生 Megatron rollout、真实 Bridge/verl 链路与真实 benchmark 均待验收。
 
   - id: search_agent_environment
