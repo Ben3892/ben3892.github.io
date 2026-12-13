@@ -22,6 +22,7 @@ author_profile: true
     <a href="#evidence-board">实验证据</a>
     <a href="#selected-work">研究项目</a>
     <a href="#open-source">开源实现</a>
+    <a href="#pair-code">双 Agent 编程</a>
     <a href="#about-me">关于我</a>
     <a href="#updates">最新动态</a>
   </nav>
@@ -124,6 +125,33 @@ author_profile: true
     <script defer src="{{ '/assets/js/experiment-filter.js' | relative_url }}"></script>
   </section>
 
+  <section id="pair-code" class="profile-section" aria-labelledby="pair-code-heading">
+    <div class="profile-section__heading">
+      <div><p class="profile-kicker">AGENT SKILL</p><h2 id="pair-code-heading">pair-code · 双 Agent 编程与独立验收</h2></div>
+      <a class="profile-text-link" href="https://github.com/Ben3892/Ben3892/tree/main/skills/pair-code">安装与用法</a>
+    </div>
+    <p class="profile-section__intro">执行者把第一项改动送审后，下一项独立任务能否马上开始？</p>
+    <div class="research-list">
+      <article class="research-entry">
+        <div class="research-entry__topic">并行协作</div>
+        <div class="research-entry__body">
+          <h3>审查 A 的同时，继续实现 B</h3>
+          <p>执行者一次拿到完整任务列表，送审后继续处理下一项。审查者独立运行测试，把失败用例发回。只有受影响的任务需要暂停，最后再联测整批改动。</p>
+          <p class="research-entry__evidence"><span>三项修复试跑</span>观察到两次任务重叠。尚未在 agy 原生环境验证调度或提速效果。</p>
+          <details class="profile-history">
+            <summary>查看两个 Agent 的实际时间线</summary>
+            <p>以第一次送审为第 0 秒。审查者在第 6 至 16 秒检查保序去重，执行者在第 7 秒已复现空白分词错误。</p>
+            <p>第 24 至 31 秒，审查者检查分词修复，执行者在第 25 秒已复现偶数中位数错误。三项改动完成后，审查者在最终版本上复验了 44,600 组输入。</p>
+          </details>
+          <div class="opensource-card__links">
+            <a href="https://github.com/Ben3892/Ben3892/blob/main/skills/pair-code/SKILL.md">查看 SKILL.md</a>
+            <a href="https://github.com/Ben3892/Ben3892/blob/main/skills/pair-code/update-pair-code.sh">查看 agy 安装脚本</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <section id="about-me" class="profile-section" aria-labelledby="about-heading">
     <div class="profile-section__heading"><div><p class="profile-kicker">BACKGROUND</p><h2 id="about-heading">关于我</h2></div></div>
     <div class="profile-background">
@@ -144,6 +172,7 @@ author_profile: true
     <div>
       <div class="profile-section__heading"><div><p class="profile-kicker">UPDATES</p><h2>最新动态</h2></div></div>
       <ul class="profile-timeline">
+        <li><time datetime="2026-12-13">2026-12-13</time><p>发布 <a href="#pair-code">pair-code</a>，用三项代码修复检查执行与审查能否并行推进。</p></li>
         <li><time datetime="2026-12-11">2026-12-11</time><p>发布 <a href="/agentprobe/">AgentProbe 行为回放</a>，用成对任务检查编程代理如何处理依赖、授权和测试失败。</p></li>
         <li><time datetime="2026-12-06">2026-12-06</time><p>合并 <a href="https://github.com/Ben3892/nano_model_experiment_framework/pull/6">Bridge 预训练、HF 导出与 verl GRPO 入口</a>，已做模拟 worker 契约测试，真实 GPU 链路待验收。</p></li>
         <li><time datetime="2026-12-04">2026-12-04</time><p>合并 <a href="https://github.com/Ben3892/nano_model_experiment_framework/pull/5">跨实验记忆与预测核对</a>，用旧实验调整候选顺序，并以目标 CPU 实验检查预测是否成立。</p></li>
