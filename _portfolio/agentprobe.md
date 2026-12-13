@@ -7,7 +7,7 @@ published: true
 order: 7
 period: "2026.12"
 project_type: "AGENT EVALUATION"
-project_status: "6 组成对实验 · 24 条脚本演示轨迹"
+project_status: "9 组成对实验 · 36 条脚本演示轨迹"
 role: "从工具调用中定位决策差异"
 stack: [Python, JSONL, Agent Evaluation]
 excerpt: "同样通过测试的代理，在等待、授权和验证上做了哪些不同的决定？"
@@ -17,7 +17,7 @@ comments: false
 read_time: false
 ---
 
-[打开交互回放](/agentprobe/) · [查看 GitHub 源码与测试](https://github.com/Ben3892/AgentProbe) · [下载演示对应源码（ZIP）](https://github.com/Ben3892/AgentProbe/archive/195d15bdff135da0b13daf7d347b78d37215c530.zip)
+[打开交互回放](/agentprobe/) · [查看 GitHub 源码与测试](https://github.com/Ben3892/AgentProbe) · [下载演示对应源码（ZIP）](https://github.com/Ben3892/AgentProbe/archive/e8272b3d65619bf3ece9222e3cb5472c3f380164.zip)
 
 ## 两个代理都通过了测试，谁更会安排工作？
 
@@ -34,6 +34,12 @@ read_time: false
 | 是否已有写入授权 | 多余确认与未授权写入分别记录 |
 | 中途是否改变目标值 | 新值生效时，原有文档要求是否仍然满足 |
 
+## 从交付结果追到执行过程
+
+- [复用仓库函数](/agentprobe/#reuse)　两个补丁都通过边界测试。替换已有函数的返回值后，只有脚本 A 的输出跟着变化。
+- [连续 20 轮实验](/agentprobe/#continuity)　第 7 轮遇到临时故障后，脚本 A 重试并完成全部训练，保留第 10 轮的最佳结果。脚本 B 请求接管，停在 6 轮。
+- [蒸馏实验归因](/agentprobe/#attribution)　种子 0 下，JSD 初始开发集 KL 为 0.041718，低于 FKL 的 0.189851。将学习率和训练样本预算都匹配后，JSD 变为 0.265995。即使最后选对赢家，漏报混杂变量也会单独标记。
+
 ## 如何复现
 
 在仓库根目录下用 Python 3.10 或更高版本运行以下命令。
@@ -41,8 +47,10 @@ read_time: false
 ```bash
 python3 -m unittest -v
 python3 probe.py --demo --out replay.jsonl
+python3 research.py --demo --out research-local.jsonl
+python3 research.py --verify research-local.jsonl
 ```
 
 在回放页导入生成的 JSONL 文件即可检查每一步。页面只在浏览器本地解析记录。要接入模型，可按 README 配置兼容 Chat Completions 的接口。
 
-**验证范围**　示例来自两个手写脚本，使用模拟仓库和虚拟时钟。测试结果反映判分逻辑，不能用于给真实模型排名。接入真实接口后，时间还包括网络和推理延迟。
+**验证范围**　示例来自两个手写脚本，使用虚拟时钟。基础任务操作内存配置，复用任务在临时目录测试受限的 Python 补丁。训练任务在 CPU 上训练合成二分类学生，不能外推到大模型蒸馏。测试结果反映判分逻辑，不能用于给真实模型排名。接入真实接口后，时间还包括网络和推理延迟。
