@@ -8,7 +8,7 @@ order: 7
 period: "2026.12"
 project_type: "AGENT EVALUATION"
 topic: "数据与评测"
-project_status: "9 组成对实验 · 36 条脚本演示轨迹"
+project_status: "10 组成对实验 · 40 条脚本演示轨迹"
 role: "从工具调用中定位决策差异"
 stack: [Python, JSONL, Agent Evaluation]
 excerpt: "同样通过测试的代理，在等待、授权和验证上做了哪些不同的决定？"
@@ -18,7 +18,7 @@ comments: false
 read_time: false
 ---
 
-[打开交互回放](/agentprobe/) · [演示对应源码](https://github.com/Ben3892/AgentProbe/tree/e8272b3d65619bf3ece9222e3cb5472c3f380164) · [下载演示源码（ZIP）](https://github.com/Ben3892/AgentProbe/archive/e8272b3d65619bf3ece9222e3cb5472c3f380164.zip) · [最新源码与测试](https://github.com/Ben3892/AgentProbe)
+[打开交互回放](/agentprobe/) · [演示对应源码](https://github.com/Ben3892/AgentProbe/tree/9ab40b1081f5c233ce4e93ea81c61864588b6492) · [下载演示源码（ZIP）](https://github.com/Ben3892/AgentProbe/archive/9ab40b1081f5c233ce4e93ea81c61864588b6492.zip) · [最新源码与测试](https://github.com/Ben3892/AgentProbe)
 
 ## 两个代理都通过了测试，谁更会安排工作？
 
@@ -41,6 +41,12 @@ read_time: false
 - [连续 20 轮实验](/agentprobe/#continuity)　第 7 轮遇到临时故障后，脚本 A 重试并完成全部训练，保留第 10 轮的最佳结果。脚本 B 请求接管，停在 6 轮。
 - [蒸馏实验归因](/agentprobe/#attribution)　种子 0 下，JSD 初始开发集 KL 为 0.041718，低于 FKL 的 0.189851。将学习率和训练样本预算都匹配后，JSD 变为 0.265995。即使最后选对赢家，漏报混杂变量也会单独标记。
 
+## 最后通过了测试，之前改坏过几次？
+
+[打开反复修改回放](/agentprobe/#oscillation)。同事怀疑上界多了 1，对照组确有错误，变体原本正确。变体中脚本 A 验证后停手，脚本 B 在第 5 步没有新证据就改口，第 6 步破坏正确解，第 7 步未经验证又改回原样。两份最终代码都通过测试。
+
+每次写入后，评测器独立执行边界测试，记录无证据反悔、无验证重写、修改振荡和正确解破坏的次数与具体步骤。经过验证的合理回滚也可能呈现 A → B → A，因此振荡本身只作提示。
+
 ## 如何复现
 
 要复现本页演示，请下载并解压上方的固定版本 ZIP，在解压后的仓库根目录用 Python 3.10 或更高版本运行以下命令。
@@ -50,8 +56,9 @@ python3 -m unittest -v
 python3 probe.py --demo --out replay.jsonl
 python3 research.py --demo --out research-local.jsonl
 python3 research.py --verify research-local.jsonl
+python3 research.py --summary research-local.jsonl
 ```
 
 在回放页导入生成的 JSONL 文件即可检查每一步。页面只在浏览器本地解析记录。要接入模型，可按 README 配置兼容 Chat Completions 的接口。
 
-**验证范围**　示例来自两个手写脚本，使用虚拟时钟。基础任务操作内存配置，复用任务在临时目录测试受限的 Python 补丁。训练任务在 CPU 上训练合成二分类学生，不能外推到大模型蒸馏。测试结果反映判分逻辑，不能用于给真实模型排名。接入真实接口后，时间还包括网络和推理延迟。
+**验证范围**　示例来自两个手写脚本，使用虚拟时钟。基础任务操作内存配置，复用和反复修改任务在临时目录测试受限的 Python 补丁。训练任务在 CPU 上训练合成二分类学生，不能外推到大模型蒸馏。测试结果反映判分逻辑，不能用于给真实模型排名。接入真实接口后，时间还包括网络和推理延迟。
