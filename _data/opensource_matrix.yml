@@ -29,8 +29,8 @@ repos:
     title: AgentProbe · 编程代理行为回放
     topic: 数据与评测
     area: Agent 行为评测
-    summary: 两个补丁都通过了测试，哪个真正复用了仓库函数？逐步检查代码复用、连续实验故障恢复与蒸馏归因。
-    stage_summary: 9 组成对实验，36 条脚本演示轨迹
+    summary: 两个补丁都通过了测试，哪个真正复用了仓库函数？回放可核对代码复用、故障恢复与蒸馏归因，也能定位最终测试通过前，哪次改动曾破坏正确解。
+    stage_summary: 10 组成对实验，40 条脚本演示轨迹
     project_url: /portfolio/agentprobe/
     demo_url: /agentprobe/
     repo_url: https://github.com/Ben3892/AgentProbe
@@ -38,16 +38,16 @@ repos:
       interface:
         level: verified
         label: 已通过
-        detail: 9 组成对任务与判分逻辑
+        detail: 10 组成对任务与判分逻辑
       offline:
         level: verified
         label: 已通过
-        detail: 36 条脚本轨迹与单测
+        detail: 40 条脚本轨迹与单测
       target:
         level: pending
         label: 待验收
         detail: 真实模型接入非当前演示范围
-    boundary: 9 组成对任务与 36 条脚本轨迹可离线复现并本地回放；使用手写脚本与虚拟时钟，不用于真实模型排名或大模型蒸馏外推。
+    boundary: 10 组成对任务与 40 条脚本轨迹可离线复现并本地回放；使用手写脚本与虚拟时钟，不用于真实模型排名或大模型蒸馏外推。
 
   - id: data_evaluation_loop
     name: data_evaluation_loop
