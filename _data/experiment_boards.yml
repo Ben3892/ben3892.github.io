@@ -68,3 +68,16 @@ training-experiment-framework:
   method: 在同一训练步数内按随机种子配对。核对初始权重、数据、采样轨迹和实际预算，再比较候选模型的验证集成绩。
   limit: 19 步只有一个配对结果。还不能据此判断最优配比或搜索效率，也不能外推到真实 benchmark。
   note: /blog/replay-memory/
+
+deepseek-tool-calls:
+  group: 数据与评测
+  stage: 公开评测 · Senior SWE-Bench
+  metric: 首次编辑前执行的命令数（中位数）
+  rows:
+    - ["DeepSeek V4.1 Flash 1214","78 条",100]
+    - ["Kimi K3.1 Pro","18 条",23.08]
+    - ["Claude Haiku 5.5","15 条",19.23]
+  finding: DeepSeek 在动手前执行的命令数是 Kimi 的 4.3 倍，两者的功能通过率分别为 47.3% 和 49.5%。
+  method: 数据来自 Snorkel AI 与 Fireworks 对 99 道编程任务的评测。条形长度以 78 条命令为基准。
+  limit: 这里只统计第一次编辑前的命令。一次工具调用可以执行多条命令，读得多也可能是为了排除错误假设。
+  note: /blog/deepseek-tool-calls/
