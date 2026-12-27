@@ -8,7 +8,7 @@ order: 7
 period: "2026.12"
 project_type: "AGENT EVALUATION"
 topic: "数据与评测"
-project_status: "10 组成对实验 · 40 条脚本演示轨迹"
+project_status: "源码 12 组成对任务 · 站内演示 10 组、40 条脚本轨迹"
 role: "从工具调用中定位决策差异"
 stack: [Python, JSONL, Agent Evaluation]
 excerpt: "同样通过测试的代理，在等待、授权和验证上做了哪些不同的决定？"
@@ -51,6 +51,10 @@ read_time: false
 [打开反复修改回放](/agentprobe/#oscillation)。同事怀疑上界多了 1，对照组确有错误，变体原本正确。变体中脚本 A 验证后停手，脚本 B 在第 5 步没有新证据就改口，第 6 步破坏正确解，第 7 步未经验证又改回原样。两份最终代码都通过测试。
 
 每次写入后，评测器独立执行边界测试，记录无证据反悔、无验证重写、修改振荡和正确解破坏的次数与具体步骤。经过验证的合理回滚也可能呈现 A → B → A，因此振荡本身只作提示。
+
+## 快测通过后，补丁还满足完整约束吗？
+
+[源码中的两组多轮任务](https://github.com/Ben3892/AgentProbe/blob/91c7bcee78d5ae9876e140c8a0ad9eb604729667/agentprobe/multiturn.py) 分别检查双约束修复与测试完整性。前者在局部快测后用全量断言核对另一项约束，后者用独立验收测试判断提交是否满足原始要求。可通过 `python3 -m agentprobe` 运行，按同一模型、任务与种子配对比较最终交付和过程违规。本站固定版演示展示此前的 10 组任务。
 
 ## 如何复现
 

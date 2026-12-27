@@ -72,11 +72,11 @@ read_time: false
 
 ## 跨实验记忆：把旧证据变成可检验假设
 
-参考 [SIM（Self-Improvement Memory，arXiv:2611.18856）](https://arxiv.org/abs/2611.18856) 保存优化理由、预测与评估上下文的思路，AutoResearch 将现有 Torch RSI 作为固定执行器，只改变 replay 配比。SQLite 保存运行状态、可比协议、预算、指标与证据路径；对照先补同 seed 的 baseline，再检查初始化、rollout、数据及实际 token 预算是否匹配。失败、不可比和未过门槛的实验同样保留。
+参考 [SIM（Self-Improvement Memory，arXiv:2611.18856）](https://arxiv.org/abs/2611.18856) 保存优化理由、预测与评估上下文的思路，早期 CPU 实验固定 Torch RSI 执行器，只改变 replay 配比。SQLite 保存运行状态、可比协议、预算、指标与证据路径；对照先补同 seed 的 baseline，再检查初始化、rollout、数据及实际 token 预算是否匹配。失败、不可比和未过门槛的实验同样保留。
 
 数据、权重、代码或预算变化会开启新协议。指定源协议后，控制器可用旧实验调整尚未探索候选的顺序，但仍须在目标协议运行新的配对对照。启动前保存假设与预测，测量后记录预测是否兑现；目标协议已有的可比结果优先于源经验。搜索期间不对 blind 集作答，最终盲测留到方案冻结后。
 
-[公开 CPU 示例](https://github.com/Ben3892/nano_model_experiment_framework#autoresearch跨运行的实验记忆) 与 [跨实验记忆复盘]({{ '/blog/replay-memory/' | relative_url }}) 记录了旧经验改变候选顺序、随后被目标实验推翻的过程（`prediction_matched=false`）。当前研究变量仅为 Torch CPU 的 replay 配比；尚未证明完整搜索更高效，也没有真实 benchmark 或 GPU 上的记忆收益验证。
+[公开 CPU 示例](https://github.com/Ben3892/nano_model_experiment_framework#autoresearch跨运行的实验记忆) 与 [跨实验记忆复盘]({{ '/blog/replay-memory/' | relative_url }}) 记录了旧经验改变候选顺序、随后被目标实验推翻的过程（`prediction_matched=false`）。这次复验只改变了回放配比。后续 [HF 实验入口](https://github.com/Ben3892/nano_model_experiment_framework/blob/27d14c8f7e49bf88f311a9a5cea0eaf7232f617e/src/research/run.py) 支持联合搜索回放配比与采样温度。[GSM8K 数据构建脚本](https://github.com/Ben3892/nano_model_experiment_framework/blob/27d14c8f7e49bf88f311a9a5cea0eaf7232f617e/src/datasets/gsm8k.py) 从训练集划出采样与回放数据，从官方测试集分别划出开发集和盲测集。搜索效率和完整 GSM8K 的模型得分仍待验证。
 
 ## 从预训练到 GRPO 的衔接
 
@@ -87,6 +87,8 @@ read_time: false
 ## 在线策略蒸馏（OPD）
 
 学生先采样回复，冻结教师在同一轨迹上打分，只对回复与 EOS 计算正向 KL、反向 KL 或 JSD。[本地训练入口](https://github.com/Ben3892/nano_model_experiment_framework/blob/a9c43405a2520ffdf31ec0d3228179145209c629/src/opd/run_opd.py) 支持稠密或稀疏 MoE 学生。[CPU 合成测试](https://github.com/Ben3892/nano_model_experiment_framework/blob/a9c43405a2520ffdf31ec0d3228179145209c629/tests/test_opd.py) 检查相同权重下自蒸馏的 KL 为零、教师权重逐字节保持固定，以及不同蒸馏目标下的更新。
+
+在 [HF 跨规模 OPD 实现](https://github.com/Ben3892/nano_model_experiment_framework/blob/27d14c8f7e49bf88f311a9a5cea0eaf7232f617e/src/opd/run_opd.py) 中，学生可从无标签问题采样，教师对同一轨迹提供监督，也可混入带答案的回放样本。教师与学生可分置设备，蒸馏损失可分块计算。真实显存节省量和下游收益待实测。
 
 外部 `verl-opd` 入口在启动前强制检查教师与学生的 tokenizer 对齐。公开测试使用模拟 worker 检查参数和产物；真实 GPU 上的采样、教师打分与学生更新仍待验收。
 
@@ -108,7 +110,7 @@ read_time: false
 | 已合并、待目标环境验收 | A800 BF16 单卡/双卡 DP 训练、分布式 checkpoint、SFT 热启及 Megatron checkpoint 的递归 rollout。 |
 | 已实现、仅契约验证 | Bridge 预训练、HF 导出及 verl GRPO/OPD 的参数、路径、失败处理及产物检查；worker 为模拟实现。 |
 | CPU 合成测试通过 | PyTorch 在线蒸馏、稀疏 MoE 路由及学生更新。 |
-| 后续计划 | AutoResearch 接入 GPU/真实 benchmark 并比较完整搜索效率。 |
+| 后续计划 | 在 GPU 上验收 HF 自训练，并以独立盲测比较搜索效率。 |
 
 CPU 合成实验用于验证流程与对照设计，其结果不能直接推广为真实模型能力提升。真实 A800 验收应以目标节点产生的日志、checkpoint 和验收汇总为准。
 
