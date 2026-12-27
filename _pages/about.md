@@ -32,7 +32,7 @@ author_profile: true
       <div><p class="profile-kicker">CONTROLLED EVIDENCE</p><h2 id="evidence-heading">对照实验证据看板</h2></div>
       <a class="profile-text-link" href="{{ '/blog/' | relative_url }}">实验复盘</a>
     </div>
-    <p class="profile-section__intro">切换三组核心对照实验，查看采样预算反转、教师思维链验证权衡与递归自训练盲测及反例。</p>
+    <p class="profile-section__intro">切换四组核心实验与诊断证据，对比领域路由采样预算反转、评测诊断与数学定向采样闭环、多 Teacher 思维链分层观测，以及递归自训练盲测与反例。</p>
     {% include home-evidence-board.html %}
     <script defer src="{{ '/assets/js/home-evidence-tabs.js' | relative_url }}"></script>
   </section>
@@ -47,19 +47,46 @@ author_profile: true
         <div class="research-entry__topic">训练目标</div>
         <div class="research-entry__body">
           <h3><a href="{{ '/portfolio/llm-distillation-objectives/' | relative_url }}">大模型蒸馏目标设计与规模化验证</a></h3>
-          <p>Forward KL 与 NTP 在不同领域各有优势。通过拆分训练目标与蒸馏配置，验证领域条件监督策略。</p>
-          <p class="research-entry__evidence"><span>验证路径</span>代理实验、受控消融与目标模型验证</p>
+          <p>在相同 100B token 续训预算下，按领域拆分 Forward KL 与 NTP（通用域蒸馏、数学与代码保留 NTP），结合 Top-k 与温度正交消融及 1B 语料 CondOTMass 分布诊断，验证领域条件监督策略。</p>
+          <p class="research-entry__evidence"><span>受控对照</span>M₃（24B/4.5B）续训下 AIME 2024 pass@128 达 33.33%（纯 NTP 23.33% / 纯蒸馏 10.00%），pass@1 0.52% vs 0.57%；仓库 matched controls 与超参回归待目标实测。</p>
         </div>
         <a class="research-entry__link" href="{{ '/portfolio/llm-distillation-objectives/' | relative_url }}" aria-label="阅读蒸馏目标项目详情">项目详情</a>
       </article>
       <article class="research-entry">
-        <div class="research-entry__topic">后训练蒸馏</div>
+        <div class="research-entry__topic">后训练诊断</div>
         <div class="research-entry__body">
           <h3><a href="{{ '/portfolio/teacher-cot-transfer/' | relative_url }}">多 Teacher SFT 与思维链诊断</a></h3>
-          <p>同一底座学习不同教师后，数学成绩出现排序反转。沿着复杂指令的逐项得分和 Kimi K2.6、K3 的同题轨迹，追踪学生学到的解题行为。</p>
-          <p class="research-entry__evidence"><span>评测方法</span>约束逐项判分、推导与验证动作标注、重复作答统计</p>
+          <p>针对更强教师的思维链反而引发学生退化或竞赛排序反转，建立同题动作切分框架，归纳推理跳步（「电报体」）、约束软化/草稿漏核对与无依据主动给答三类可复现故障，并衔接规则过滤、提示词复查与拒绝采样。</p>
+          <p class="research-entry__evidence"><span>分层观测</span>K2.6 vs K3 推理检查率 78% vs 51%（K3 ≥3,000 token 达 91% 混杂控制）、AdvanceIF 150 题显式提及 +5.4 pp、SimpleQA 35 题配对 4/35 vs 3/35、提示词盲评 25/38（教师侧），与学生单题稳定度/pass@32 权衡分列记录。</p>
         </div>
         <a class="research-entry__link" href="{{ '/portfolio/teacher-cot-transfer/' | relative_url }}" aria-label="阅读多教师蒸馏与思维链诊断项目详情">项目详情</a>
+      </article>
+      <article class="research-entry">
+        <div class="research-entry__topic">数据策略</div>
+        <div class="research-entry__body">
+          <h3><a href="{{ '/portfolio/math-code-data-pipeline/' | relative_url }}">数学与代码数据合成—过滤—评测闭环</a></h3>
+          <p>聚焦退火与持续预训练上游数据生产与质量治理：以版本化任务串联知识点组合合成、类 KodCode 代码生成与保语义改写，经成本递增式硬/软过滤漏斗（F0–F6）、内在产率评估与有界单纯形预算投影连接下游评测闭环。</p>
+          <p class="research-entry__evidence"><span>对照与边界</span>开源 Data-only MVP 提供确定性校验与离线重放；等预算对照见 arXiv:2606.28471v1 §4.2（10B 数学定向采样使 AIME 2025/2026 pass@128 均由 6.67% 升至 26.67%），生产沙箱与子环节独立消融待补测。</p>
+        </div>
+        <a class="research-entry__link" href="{{ '/portfolio/math-code-data-pipeline/' | relative_url }}" aria-label="阅读数学与代码数据项目详情">项目详情</a>
+      </article>
+      <article class="research-entry">
+        <div class="research-entry__topic">评测诊断</div>
+        <div class="research-entry__body">
+          <h3><a href="{{ '/portfolio/evaluation-diagnosis-loop/' | relative_url }}">能力诊断与题级评测闭环</a></h3>
+          <p>以四维能力切片（背景/任务/求解操作/输出约束）与三层操作组合诊断（单操作、成对退化 Δ_pair、三元组超加性效应）定位失败根因，经 arXiv 式 (11) 最高阶优先赋权与有界加权蓄水池采样（d_max=2）回测闭环。</p>
+          <p class="research-entry__evidence"><span>双案例验证</span>单变量恢复 EOS 监督使 BBH 由 25.14 回升至 66.44（热启 47.27）；等预算定向采样使 MATH500 pass@128 升至 81.00%、Top-10 三元组 10/10 提升（+4.47 pp）。开源仓提供 AIME 0–999 判分与 12 条公开响应回放。</p>
+        </div>
+        <a class="research-entry__link" href="{{ '/portfolio/evaluation-diagnosis-loop/' | relative_url }}" aria-label="阅读能力诊断与题级评测闭环项目详情">项目详情</a>
+      </article>
+      <article class="research-entry">
+        <div class="research-entry__topic">搜索 Agent</div>
+        <div class="research-entry__body">
+          <h3><a href="{{ '/portfolio/search-agent-data-synthesis/' | relative_url }}">搜索 Agent 多跳推理数据合成与原子能力拆解</a></h3>
+          <p>围绕 Wikipedia 离线混合检索底座（bm25s + Qwen3-Embedding/FAISS IVF65536,SQ8 + SGLang yes/no logprobs 精排），设计实体关系图多跳采样与 4 态信念状态机（null/hypothesis/commit/reject），将搜索轨迹拆解为 5 类可门控原子能力课程。</p>
+          <p class="research-entry__evidence"><span>开源与边界</span>已开源 search_agent_environment（/search、/search_chunks、/visit 接口与 CPU Mock 冒烟脚本）；全量 GPU 建库、多跳轨迹合成、原子能力课程中训练及 BrowseComp 端到端评测已完成设计，待目标环境验证。</p>
+        </div>
+        <a class="research-entry__link" href="{{ '/portfolio/search-agent-data-synthesis/' | relative_url }}" aria-label="阅读搜索 Agent 项目详情">项目详情</a>
       </article>
       <article class="research-entry">
         <div class="research-entry__topic">递归自训练</div>
@@ -70,29 +97,16 @@ author_profile: true
         </div>
         <a class="research-entry__link" href="{{ '/portfolio/training-experiment-framework/' | relative_url }}#rsi-generator" aria-label="查看 RSI 生成器对照实验">查看对照实验</a>
       </article>
-      <article class="research-entry">
-        <div class="research-entry__topic">数据策略</div>
-        <div class="research-entry__body">
-          <h3><a href="{{ '/portfolio/math-code-data-pipeline/' | relative_url }}">数学与代码数据质量闭环</a></h3>
-          <p>将知识点驱动合成、分领域过滤与沙箱校验连接到错误归因，针对薄弱能力调整数据。</p>
-          <p class="research-entry__evidence"><span>验证路径</span>等 Token 对照、能力切片与 pass@k 分析</p>
-        </div>
-        <a class="research-entry__link" href="{{ '/portfolio/math-code-data-pipeline/' | relative_url }}" aria-label="阅读数学与代码数据项目详情">项目详情</a>
-      </article>
-      <article class="research-entry">
-        <div class="research-entry__topic">搜索 Agent</div>
-        <div class="research-entry__body">
-          <h3><a href="{{ '/portfolio/search-agent-data-synthesis/' | relative_url }}">多跳推理数据合成与原子能力拆解</a></h3>
-          <p>结合离线检索与实体图构造搜索轨迹，将查询改写、证据定位和状态转移拆解为原子任务。</p>
-          <p class="research-entry__evidence"><span>评测方式</span>原子能力 Benchmark 与在线搜索评测</p>
-        </div>
-        <a class="research-entry__link" href="{{ '/portfolio/search-agent-data-synthesis/' | relative_url }}" aria-label="阅读搜索 Agent 项目详情">项目详情</a>
-      </article>
     </div>
-    <aside class="research-note" aria-label="相关预印本">
-      <span class="profile-kicker">RELATED PREPRINT · 2026</span>
-      <a href="https://arxiv.org/abs/2607.16246"><em>Let the Data Decide</em></a>
-      <p>持续预训练中的监督信号选择、能力权衡与自适应目标路由。</p>
+    <aside class="research-note" aria-label="相关预印本 · Let the Data Decide">
+      <span class="profile-kicker">RELATED PREPRINT · 2026 · 共同第一作者（排第 1）</span>
+      <a href="https://arxiv.org/abs/2607.16246" target="_blank" rel="noopener noreferrer"><em>Let the Data Decide</em></a> · <a href="{{ '/publication/let-the-data-decide/' | relative_url }}">论文摘要</a> · <a href="{{ '/portfolio/llm-distillation-objectives/' | relative_url }}">消融详解</a>
+      <p>分析持续预训练离线蒸馏与语言模型目标的梯度差异、能力权衡及领域条件目标路由。</p>
+    </aside>
+    <aside class="research-note" aria-label="相关预印本 · Data and Evaluation Closed-Loop">
+      <span class="profile-kicker">RELATED PREPRINT · 2026 · 共同第一作者（排第 2）</span>
+      <a href="https://arxiv.org/abs/2606.28471" target="_blank" rel="noopener noreferrer"><em>Data and Evaluation Closed-Loop for Model Capability Enhancement</em></a> · <a href="{{ '/publication/data-and-evaluation-closed-loop/' | relative_url }}">论文摘要</a> · <a href="{{ '/portfolio/evaluation-diagnosis-loop/' | relative_url }}">评测诊断</a> · <a href="{{ '/portfolio/math-code-data-pipeline/' | relative_url }}">数据流水线</a>
+      <p>以四维能力切片连接评测诊断与数据干预，涵盖 EOS 监督修复与数学操作组合定向采样两项受控验证。</p>
     </aside>
   </section>
 
@@ -157,7 +171,7 @@ author_profile: true
     <div class="profile-background">
       <div>
         <p>2026 年 2 月起，我在百度 AMU 团队从事大语言模型中训练与后训练，围绕知识蒸馏、多 Teacher SFT 与思维链诊断、搜索 Agent 数据合成及评测归因开展研究与实验。</p>
-        <p>此前自 2025 年 8 月起，我在百度搜索策略部参与 100B 级 MoE 搜索大模型的预训练与中训练，负责蒸馏目标设计与数学、代码数据策略。</p>
+        <p>此前自 2025 年 8 月起，我在百度搜索策略部参与大规模 MoE 搜索大模型的预训练与中训练，负责蒸馏目标设计与数学、代码数据策略。</p>
         <p>我在香港中文大学（深圳）获得数据科学硕士学位，本科毕业于华南理工大学。此前曾在字节跳动飞书搜索团队从事企业知识问答模型的 SFT 训练与优化。</p>
       </div>
       <dl class="profile-interests">
@@ -182,7 +196,8 @@ author_profile: true
         <li><time datetime="2026-11-25">2026-11-25</time><p>合并 <a href="https://github.com/Ben3892/nano_model_experiment_framework/pull/3">checkpoint 清单校验与单 rank rollout 验收入口</a>，真实 A800 验证仍待完成。</p></li>
         <li><time datetime="2026-11-23">2026-11-23</time><p>合并 <a href="https://github.com/Ben3892/nano_model_experiment_framework/pull/2">A800 smoke 脚本与原生 Megatron RSI 接入</a>，真实 GPU 验收待完成。</p></li>
         <li><time datetime="2026-11-20">2026-11-20</time><p>合并 <a href="https://github.com/Ben3892/data_evaluation_loop/pull/2">AIME 整数答案判分与 pass@k</a>，支持导入结果的离线评测。</p></li>
-        <li><time datetime="2026-07">2026-07</time><p>预印本 <a href="https://arxiv.org/abs/2607.16246"><em>Let the Data Decide</em></a> 发布于 arXiv。</p></li>
+        <li><time datetime="2026-07">2026-07</time><p>共同一作（排第 1）预印本 <a href="https://arxiv.org/abs/2607.16246" target="_blank" rel="noopener noreferrer"><em>Let the Data Decide</em></a> 公开于 arXiv（2026-07 编号期号，非提交月；v1 实际提交日 2026-06-26，<a href="{{ '/publication/let-the-data-decide/' | relative_url }}">摘要</a>）。</p></li>
+        <li><time datetime="2026-06">2026-06</time><p>共同一作（排第 2）预印本 <a href="https://arxiv.org/abs/2606.28471" target="_blank" rel="noopener noreferrer"><em>Data and Evaluation Closed-Loop</em></a> 公开于 arXiv（2026-06 编号期号；v1 实际提交日 2026-06-26，<a href="{{ '/publication/data-and-evaluation-closed-loop/' | relative_url }}">摘要</a>）。</p></li>
         <li><time datetime="2026-02">2026-02</time><p>加入百度 AMU 团队，从事大模型中训练与后训练。</p></li>
       </ul>
       <details class="profile-history">

@@ -1,0 +1,242 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 725" width="1120" height="725" role="img" aria-labelledby="sa-title sa-desc">
+  <title id="sa-title">搜索 Agent 多跳推理数据合成与离线检索架构</title>
+  <desc id="sa-desc">展示从已开源的 Wikipedia 离线混合检索环境（bm25s、FAISS IVF65536 SQ8、SGLang Qwen3-Embedding 与 /v1/completions yes/no 精排），到设计中的实体关系图路径采样、4 态信念状态机、5 类原子能力任务与两阶段评测闭环的整体架构。</desc>
+  <defs>
+    <style>
+      .f { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+
+  <!-- Outer light card for light & dark mode legibility -->
+  <rect x="2" y="2" width="1116" height="721" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="2" y="2" width="1116" height="68" rx="18" fill="#f8fafc"/>
+  <rect x="2" y="52" width="1116" height="18" fill="#f8fafc"/>
+  <line x1="2" y1="70" x2="1118" y2="70" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="28" y="34" class="f" font-size="19" font-weight="700" fill="#0f172a">搜索 Agent 多跳推理数据合成与离线检索架构</text>
+  <text x="28" y="56" class="f" font-size="12.5" fill="#475569">离线混合检索环境（已开源接口）→ 实体图多跳采样 → 4 态信念状态机与 5 类原子任务 → 两阶段评测（待目标环境验证）</text>
+  <rect x="922" y="20" width="170" height="28" rx="14" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="1007" y="39" text-anchor="middle" class="f" font-size="12" font-weight="600" fill="#1d4ed8">Mid-training &amp; Eval Loop</text>
+
+  <!-- ================= STAGE 1: OFFLINE HYBRID RETRIEVAL ================= -->
+  <rect x="26" y="88" width="510" height="168" rx="12" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.4"/>
+  <rect x="38" y="100" width="24" height="22" rx="6" fill="#2563eb"/>
+  <text x="50" y="115" text-anchor="middle" class="f" font-size="12" font-weight="700" fill="#ffffff">1</text>
+  <text x="70" y="116" class="f" font-size="14.5" font-weight="700" fill="#0f172a">Wikipedia 离线混合检索环境</text>
+  <rect x="320" y="100" width="204" height="22" rx="11" fill="#dcfce7" stroke="#86efac" stroke-width="1"/>
+  <text x="422" y="115" text-anchor="middle" class="f" font-size="10.4" font-weight="700" fill="#166534">已开源 · search_agent_environment</text>
+
+  <!-- Corpus -->
+  <rect x="38" y="132" width="124" height="72" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1"/>
+  <text x="100" y="153" text-anchor="middle" class="f" font-size="12.2" font-weight="700" fill="#1e293b">Wikipedia 语料</text>
+  <text x="100" y="172" text-anchor="middle" class="mono" font-size="10.3" fill="#475569">JSONL / Parquet</text>
+  <text x="100" y="191" text-anchor="middle" class="f" font-size="9.6" fill="#64748b">向量化 DocumentIndex</text>
+
+  <!-- Arrows from Corpus to BM25 & FAISS -->
+  <path d="M 162 150 L 180 150" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arr-slate)"/>
+  <path d="M 162 184 L 180 184" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arr-slate)"/>
+
+  <!-- Dual Recall -->
+  <rect x="184" y="132" width="176" height="31" rx="7" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="272" y="152" text-anchor="middle" class="f" font-size="11" font-weight="600" fill="#1e40af">bm25s 词法召回（mmap · 并发）</text>
+
+  <rect x="184" y="168" width="176" height="36" rx="7" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="272" y="183" text-anchor="middle" class="f" font-size="10.8" font-weight="600" fill="#1e40af">FAISS IVF65536,SQ8 稠密召回</text>
+  <text x="272" y="198" text-anchor="middle" class="mono" font-size="9.6" fill="#2563eb">Qwen3-Emb · 20ms 微合批</text>
+
+  <!-- Arrows to Reranker -->
+  <path d="M 360 148 L 380 162" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arr-slate)"/>
+  <path d="M 360 186 L 380 174" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arr-slate)"/>
+
+  <!-- Reranker -->
+  <rect x="384" y="132" width="140" height="72" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.1"/>
+  <text x="454" y="153" text-anchor="middle" class="f" font-size="12.2" font-weight="700" fill="#065f46">候选合并与精排</text>
+  <text x="454" y="172" text-anchor="middle" class="mono" font-size="10.4" fill="#047857">Qwen3-Reranker</text>
+  <text x="454" y="191" text-anchor="middle" class="mono" font-size="9.5" fill="#065f46">yes/no logprobs</text>
+
+  <!-- API Bar -->
+  <rect x="40" y="214" width="484" height="30" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="50" y="233" class="f" font-size="11.3" font-weight="600" fill="#334155">FastAPI：</text>
+  <rect x="114" y="219" width="60" height="20" rx="5" fill="#f1f5f9"/>
+  <text x="144" y="233" text-anchor="middle" class="mono" font-size="10.5" fill="#0f172a">/search</text>
+  <rect x="182" y="219" width="104" height="20" rx="5" fill="#f1f5f9"/>
+  <text x="234" y="233" text-anchor="middle" class="mono" font-size="10.5" fill="#0f172a">/search_chunks</text>
+  <rect x="294" y="219" width="52" height="20" rx="5" fill="#f1f5f9"/>
+  <text x="320" y="233" text-anchor="middle" class="mono" font-size="10.5" fill="#0f172a">/visit</text>
+  <text x="356" y="233" class="f" font-size="10.8" fill="#475569">SGLang + Mock 冒烟脚本</text>
+
+  <!-- Connector Stage 1 -> Stage 2 -->
+  <line x1="536" y1="172" x2="574" y2="172" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+  <!-- ================= STAGE 2: ENTITY GRAPH & MULTI-HOP SYNTHESIS ================= -->
+  <rect x="578" y="88" width="516" height="168" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="590" y="100" width="24" height="22" rx="6" fill="#2563eb"/>
+  <text x="602" y="115" text-anchor="middle" class="f" font-size="12" font-weight="700" fill="#ffffff">2</text>
+  <text x="622" y="116" class="f" font-size="14.5" font-weight="700" fill="#0f172a">实体关系图与多跳轨迹合成</text>
+  <rect x="954" y="100" width="128" height="22" rx="11" fill="#fef3c7" stroke="#fcd34d" stroke-width="1"/>
+  <text x="1018" y="115" text-anchor="middle" class="f" font-size="10.8" font-weight="700" fill="#92400e">方案设计 · 待验证</text>
+
+  <!-- Step 2a -->
+  <rect x="592" y="132" width="150" height="72" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1"/>
+  <text x="667" y="153" text-anchor="middle" class="f" font-size="12.2" font-weight="700" fill="#1e293b">实体关系图 G=(V,E)</text>
+  <text x="667" y="173" text-anchor="middle" class="f" font-size="11.2" fill="#475569">文档实体 + 页面超链接</text>
+  <text x="667" y="191" text-anchor="middle" class="f" font-size="11.2" fill="#475569">+ LLM 关系边抽取</text>
+
+  <line x1="742" y1="168" x2="766" y2="168" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-slate)"/>
+
+  <!-- Step 2b -->
+  <rect x="770" y="132" width="146" height="72" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.1"/>
+  <text x="843" y="153" text-anchor="middle" class="f" font-size="12.2" font-weight="700" fill="#1e40af">路径 / 子图采样</text>
+  <text x="843" y="173" text-anchor="middle" class="f" font-size="11.2" fill="#1e3a8a">采样多跳路径 π 与证据</text>
+  <text x="843" y="191" text-anchor="middle" class="f" font-size="11.2" fill="#1e3a8a">避免单文档直接泄密</text>
+
+  <line x1="916" y1="168" x2="940" y2="168" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-slate)"/>
+
+  <!-- Step 2c -->
+  <rect x="944" y="132" width="138" height="72" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.1"/>
+  <text x="1013" y="153" text-anchor="middle" class="f" font-size="12.2" font-weight="700" fill="#065f46">问题与轨迹合成</text>
+  <text x="1013" y="173" text-anchor="middle" class="f" font-size="11.2" fill="#047857">LLM 构造多跳题 q</text>
+  <text x="1013" y="191" text-anchor="middle" class="f" font-size="11.2" fill="#047857">与可回溯检索轨迹 τ</text>
+
+  <!-- Quality Gate strip -->
+  <rect x="592" y="214" width="490" height="30" rx="7" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/>
+  <text x="837" y="233" text-anchor="middle" class="f" font-size="11.2" font-weight="600" fill="#92400e">离线双门控：回放本地索引验证 Recall 可达性，且推理步骤忠于已检索片段</text>
+
+  <!-- Downward connectors -->
+  <path d="M 837 256 L 837 280" stroke="#2563eb" stroke-width="2" fill="none" marker-end="url(#arr-blue)"/>
+  <path d="M 280 256 L 280 280" stroke="#2563eb" stroke-width="2" fill="none" marker-end="url(#arr-blue)"/>
+
+  <!-- ================= STAGE 3: 4-STATE BELIEF MACHINE & 5 ATOMIC TASKS ================= -->
+  <rect x="26" y="284" width="1068" height="272" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="38" y="296" width="24" height="22" rx="6" fill="#2563eb"/>
+  <text x="50" y="311" text-anchor="middle" class="f" font-size="12" font-weight="700" fill="#ffffff">3</text>
+  <text x="72" y="312" class="f" font-size="14.5" font-weight="700" fill="#0f172a">轨迹信念状态标注（4 态状态机）与 5 类原子能力任务拆解</text>
+  <rect x="954" y="296" width="128" height="22" rx="11" fill="#fef3c7" stroke="#fcd34d" stroke-width="1"/>
+  <text x="1018" y="311" text-anchor="middle" class="f" font-size="10.8" font-weight="700" fill="#92400e">方案设计 · 待验证</text>
+
+  <!-- LEFT HALF OF STAGE 3: 4-STATE BELIEF STATE MACHINE -->
+  <rect x="42" y="330" width="424" height="210" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="58" y="352" class="f" font-size="13" font-weight="700" fill="#1e293b">4 态实体关系信念状态机（Belief State）</text>
+  <text x="58" y="370" class="f" font-size="11.3" fill="#64748b">对轨迹中每个隐实体与实体关系动态追踪隐状态转移</text>
+
+  <!-- State: null -->
+  <rect x="52" y="416" width="94" height="54" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="99" y="439" text-anchor="middle" class="mono" font-size="13.5" font-weight="700" fill="#334155">null</text>
+  <text x="99" y="457" text-anchor="middle" class="f" font-size="10.6" fill="#475569">未出现 / 无线索</text>
+
+  <!-- Arrow null -> hypothesis -->
+  <line x1="146" y1="443" x2="196" y2="443" stroke="#2563eb" stroke-width="1.7" marker-end="url(#arr-blue)"/>
+  <text x="171" y="434" text-anchor="middle" class="f" font-size="9.8" fill="#2563eb">候选线索</text>
+
+  <!-- State: hypothesis -->
+  <rect x="200" y="416" width="112" height="54" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="256" y="439" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#b45309">hypothesis</text>
+  <text x="256" y="457" text-anchor="middle" class="f" font-size="11" fill="#92400e">待核实假设</text>
+
+  <!-- Arrow hypothesis -> commit -->
+  <path d="M 312 430 L 348 408" stroke="#0f766e" stroke-width="1.7" fill="none" marker-end="url(#arr-teal)"/>
+  <text x="322" y="412" text-anchor="middle" class="f" font-size="10.2" font-weight="600" fill="#0f766e">证实</text>
+
+  <!-- State: commit -->
+  <rect x="352" y="384" width="98" height="48" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="401" y="405" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#065f46">commit</text>
+  <text x="401" y="422" text-anchor="middle" class="f" font-size="11" fill="#047857">证据确认</text>
+
+  <!-- Arrow hypothesis -> reject -->
+  <path d="M 312 456 L 348 478" stroke="#b91c1c" stroke-width="1.7" fill="none" marker-end="url(#arr-red)"/>
+  <text x="326" y="484" text-anchor="middle" class="f" font-size="10.2" font-weight="600" fill="#b91c1c">证伪</text>
+
+  <!-- State: reject -->
+  <rect x="352" y="456" width="98" height="48" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="401" y="477" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#991b1b">reject</text>
+  <text x="401" y="494" text-anchor="middle" class="f" font-size="11" fill="#b91c1c">证据排除</text>
+
+  <!-- Direct shortcut arrow null -> commit -->
+  <path d="M 99 416 C 99 392, 300 388, 348 402" stroke="#0f766e" stroke-width="1.3" stroke-dasharray="4 3" fill="none" marker-end="url(#arr-teal)"/>
+  <rect x="176" y="376" width="112" height="16" rx="4" fill="#ffffff"/>
+  <text x="232" y="388" text-anchor="middle" class="f" font-size="10.2" font-weight="600" fill="#0f766e">表层线索直接确认</text>
+
+  <text x="58" y="524" class="f" font-size="11" fill="#475569">注：状态标注把端到端长轨迹拆为可独立监督的核验与规划节点</text>
+
+  <!-- Connector 4-state -> 5 atomic tasks -->
+  <line x1="466" y1="435" x2="494" y2="435" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+
+  <!-- RIGHT HALF OF STAGE 3: 5 ATOMIC TASKS -->
+  <rect x="498" y="330" width="584" height="210" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="514" y="352" class="f" font-size="13" font-weight="700" fill="#1e293b">5 类原子能力任务（Atomic Capabilities）</text>
+
+  <!-- Task 1 -->
+  <rect x="514" y="362" width="552" height="30" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="524" y="381" class="mono" font-size="10.8" font-weight="700" fill="#1d4ed8">T1 Belief State Classification</text>
+  <text x="748" y="381" class="f" font-size="11.2" fill="#334155">上下文 + 问题 + 历史信念 → 判定最新关系状态</text>
+
+  <!-- Task 2 -->
+  <rect x="514" y="397" width="552" height="30" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="524" y="416" class="mono" font-size="10.8" font-weight="700" fill="#0f766e">T2 Transition (null/hyp→commit)</text>
+  <text x="748" y="416" class="f" font-size="11.2" fill="#334155">仅给上下文表层线索 → 定位并确认具体目标实体</text>
+
+  <!-- Task 3 -->
+  <rect x="514" y="432" width="552" height="30" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="524" y="451" class="mono" font-size="10.8" font-weight="700" fill="#0f766e">T3 Transition (hyp→commit/rej)</text>
+  <text x="748" y="451" class="f" font-size="11.2" fill="#334155">上下文 + 匿名实体描述 → 判别三态候选真伪</text>
+
+  <!-- Task 4 -->
+  <rect x="514" y="467" width="552" height="30" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="524" y="486" class="mono" font-size="10.8" font-weight="700" fill="#b45309">T4 Next Focus</text>
+  <text x="748" y="486" class="f" font-size="11.2" fill="#334155">压缩已确认/假设/缺口状态 → 规划下一步检索焦点</text>
+
+  <!-- Task 5 -->
+  <rect x="514" y="502" width="552" height="30" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="524" y="521" class="mono" font-size="10.8" font-weight="700" fill="#b45309">T5 Query Reformulation</text>
+  <text x="748" y="521" class="f" font-size="11.2" fill="#334155">基于压缩状态生成查询 Query（离线 Recall 门控）</text>
+
+  <!-- Downward connector Stage 3 -> Stage 4 -->
+  <line x1="560" y1="556" x2="560" y2="582" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+  <!-- ================= STAGE 4: CURRICULUM MID-TRAINING & EVALUATION ================= -->
+  <rect x="26" y="586" width="1068" height="90" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="38" y="598" width="24" height="22" rx="6" fill="#2563eb"/>
+  <text x="50" y="613" text-anchor="middle" class="f" font-size="12" font-weight="700" fill="#ffffff">4</text>
+  <text x="72" y="614" class="f" font-size="14.5" font-weight="700" fill="#0f172a">课程式中训练与两阶段评测闭环</text>
+  <rect x="954" y="598" width="128" height="22" rx="11" fill="#fef3c7" stroke="#fcd34d" stroke-width="1"/>
+  <text x="1018" y="613" text-anchor="middle" class="f" font-size="10.8" font-weight="700" fill="#92400e">待目标环境验证</text>
+
+  <!-- Box 4a -->
+  <rect x="42" y="626" width="240" height="38" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="162" y="649" text-anchor="middle" class="f" font-size="12" font-weight="600" fill="#1e40af">按跳数与干扰度分层课程</text>
+
+  <line x1="282" y1="645" x2="310" y2="645" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+
+  <!-- Box 4b -->
+  <rect x="314" y="626" width="222" height="38" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1"/>
+  <text x="425" y="649" text-anchor="middle" class="f" font-size="12" font-weight="600" fill="#0f172a">Mid-training 注入原子能力</text>
+
+  <line x1="536" y1="645" x2="564" y2="645" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+
+  <!-- Box 4c -->
+  <rect x="568" y="626" width="242" height="38" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="689" y="649" text-anchor="middle" class="f" font-size="12" font-weight="600" fill="#065f46">自建原子能力 Benchmark 验收</text>
+
+  <line x1="810" y1="645" x2="838" y2="645" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+
+  <!-- Box 4d -->
+  <rect x="842" y="626" width="238" height="38" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="961" y="649" text-anchor="middle" class="f" font-size="12" font-weight="700" fill="#1d4ed8">SFT 后训练 → BrowseComp 评测</text>
+
+  <!-- Footer -->
+  <text x="28" y="704" class="f" font-size="11.3" fill="#64748b">系统架构与边界说明：阶段 1（离线混合检索、重排与页面访问接口）已在 search_agent_environment 开源；阶段 2–4 为设计方案，待目标 GPU 环境验证。</text>
+</svg>
