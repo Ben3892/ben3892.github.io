@@ -1,33 +1,33 @@
-# Token Distribution
+---
+title: "不同领域下的 Token 概率分布与熵模式观察"
+date: 2026-08-16
+permalink: /blog/token-distribution/
+redirect_from:
+  - /blog-token_distribution/
+excerpt: "按数学、代码与通用语料观察模型预测的高熵与低熵 token 模式，为理解蒸馏与语言模型目标的领域差异提供直觉。"
+comments: false
+related: false
+share: false
+read_time: false
+---
 
-动机：统计模型生成的token概率分布，用来更好地理解模型的预测过程。
+**动机**：统计模型生成时的 token 概率分布与熵特征，帮助理解不同领域中预测不确定性的来源。
 
+下面按数学、代码、通用三个领域记录 Case Study 观察：
 
-分不同领域（数学、代码、通用）统计token概率分布
-一些有趣的发现（通过case study）：
-数学领域：
-低熵token：
-- 公式/答案的token
+## 数学领域
 
-高熵token：
-- 模型生成自然语言描述的token
+- **低熵 token**：公式符号与确定性的答案 token。
+- **高熵 token**：推理过程周围的自然语言描述与衔接表达。
 
-代码领域：
-高熵token：
-- 开头部分类似于special token
-    - 类似于<repo_name>, <branch_name>, <commit_id>, 等，使用"<"预测"repo"，模型预测不确定
-- 代码中的注释、字符串等，部分确定部分不确定
+## 代码领域
 
-低熵token：
-- 代码中的变量、函数、类等
+- **高熵 token**：
+  - 类似特殊标签或元信息的开头片段：例如 `<repo_name>`、`<branch_name>`、`<commit_id>` 等，在看到 `"<"` 后预测 `"repo"` 时不确定性较高。
+  - 代码中的注释与自由文本字符串（部分确定、部分不确定）。
+- **低熵 token**：受上下文语法与命名约束较强的变量、函数与类标识符。
 
+## 通用领域
 
-
-通用领域：
-高熵token：
-- 模型预测数字的部分
-
-低熵模式：
-- 现实生活的语法：
-    - 例如把一个单词分割为几个token，在预测后面的token的时候模型确定。
-    
+- **高熵 token**：缺少强约束时的数字预测片段。
+- **低熵模式**：常见词法与语法衔接，例如多 token 切分单词中，前缀出现后对后续子词 token 的预测高度确定。

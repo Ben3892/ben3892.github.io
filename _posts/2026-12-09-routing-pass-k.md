@@ -28,4 +28,4 @@ read_time: false
 
 如果正确答案已经进入候选池，但选择器依旧经常错过它，就优先检查选择环节。若候选池里始终没有正确答案，再回到训练目标与数据覆盖。以上是待做的对照，表中仅列已公开的采样结果。
 
-[查看领域路由项目的完整消融]({{ '/portfolio/llm-distillation-objectives/' | relative_url }}) · [实验配置与复现范围](https://github.com/Ben3892/domain_routing_distillation/tree/383ff67d1ebba8e351776b2247f0f607bb0360b5/projects)
+[查看领域路由项目的完整消融]({{ '/portfolio/llm-distillation-objectives/' | relative_url }}) · [论文摘要（arXiv:2607.16246）]({{ '/publication/let-the-data-decide/' | relative_url }}) · [实验配置与复现范围](https://github.com/Ben3892/domain_routing_distillation/tree/c66fc42235b32a24fba19b92c1fa4219d144a367/projects)
