@@ -30,7 +30,7 @@ repos:
     topic: 数据与评测
     area: Agent 行为评测
     summary: 两个补丁都通过了测试，哪个真正复用了仓库函数？回放可核对代码复用、故障恢复与蒸馏归因，也能定位最终测试通过前，哪次改动曾破坏正确解。
-    stage_summary: 10 组成对实验，40 条脚本演示轨迹
+    stage_summary: 源码 12 组任务，站内固定演示 10 组
     project_url: /portfolio/agentprobe/
     demo_url: /agentprobe/
     repo_url: https://github.com/Ben3892/AgentProbe
@@ -38,7 +38,7 @@ repos:
       interface:
         level: verified
         label: 已通过
-        detail: 10 组成对任务与判分逻辑
+        detail: 12 组成对任务，含双约束与测试完整性检查
       offline:
         level: verified
         label: 已通过
@@ -47,7 +47,7 @@ repos:
         level: pending
         label: 待验收
         detail: 真实模型接入非当前演示范围
-    boundary: 10 组成对任务与 40 条脚本轨迹可离线复现并本地回放；使用手写脚本与虚拟时钟，不用于真实模型排名或大模型蒸馏外推。
+    boundary: 站内固定演示的 10 组成对任务与 40 条脚本轨迹可离线复现并本地回放；使用手写脚本与虚拟时钟，不用于真实模型排名或大模型蒸馏外推。
 
   - id: data_evaluation_loop
     name: data_evaluation_loop
@@ -78,7 +78,7 @@ repos:
     title: 最小训练、递归 SFT 与实验记忆
     topic: 检索与系统
     area: 训练实验
-    summary: 以同 seed 配比对照和跨实验记忆组织研究，提供 Megatron Bridge 预训练、HF 导出与 verl GRPO 入口。
+    summary: 用配对实验研究回放配比与采样温度，提供 HF 跨规模在线蒸馏、Bridge 预训练与 verl 后训练入口。
     stage_summary: CPU 合成实验与契约测试，GPU 待验收
     project_url: /portfolio/training-experiment-framework/
     repo_url: https://github.com/Ben3892/nano_model_experiment_framework
