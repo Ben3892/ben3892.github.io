@@ -51,7 +51,7 @@
                     <div class="evidence-paired-row">
                       <div class="evidence-paired-row__top">
                         <span>{{ row.label | escape }}</span>
-                        <span class="evidence-delta-chip evidence-delta-chip--neg">{{ row.delta | escape }}</span>
+                        <span class="evidence-delta-chip evidence-delta-chip--{{ row.delta_tone | default: 'neg' | escape }}">{{ row.delta | escape }}</span>
                       </div>
                       <div class="evidence-paired-row__bars">
                         <div class="evidence-subbar">

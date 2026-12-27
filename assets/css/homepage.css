@@ -1,6 +1,6 @@
 /* Presentation for the profile home and project index; theme colors come from custom.css. */
 .home-profile {
-  --profile-space: clamp(2.5rem, 6vw, 4rem);
+  --profile-space: clamp(1.75rem, 3.8vw, 2.6rem);
   min-width: 0;
 }
 
@@ -25,43 +25,43 @@
 }
 
 .home-profile .profile-kicker {
-  margin: 0 0 0.65rem;
+  margin: 0 0 0.4rem;
   color: var(--site-accent);
-  font-size: 0.875rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  line-height: 1.6;
-  letter-spacing: 0.065em;
+  line-height: 1.5;
+  letter-spacing: 0.07em;
 }
 
 .profile-hero {
-  padding: clamp(1.5rem, 4vw, 2.75rem);
+  padding: clamp(1.15rem, 2.8vw, 1.85rem);
   border: 1px solid var(--global-border-color);
   border-top: 3px solid var(--site-accent);
-  border-radius: 4px 4px 18px 18px;
+  border-radius: 4px 4px 14px 14px;
   background: var(--site-surface);
 }
 
 .home-profile .profile-hero h2 {
-  margin: 0.5rem 0 1.25rem;
-  font-size: clamp(1.9rem, 3.5vw, 3rem);
+  margin: 0.3rem 0 0.8rem;
+  font-size: clamp(1.45rem, 2.5vw, 2.15rem);
   font-weight: 750;
-  line-height: 1.35;
+  line-height: 1.28;
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
 .profile-hero__lead {
-  max-width: 39rem;
-  margin: 0 0 0.75rem;
-  font-size: 1.0625rem;
-  line-height: 1.85;
+  max-width: 46rem;
+  margin: 0 0 0.55rem;
+  font-size: 0.96rem;
+  line-height: 1.72;
 }
 
 .profile-hero__focus {
-  max-width: 39rem;
+  max-width: 46rem;
   margin: 0;
   color: var(--global-text-color-light);
-  font-size: 0.9375rem;
+  font-size: 0.88rem;
 }
 
 .profile-actions,
@@ -69,11 +69,11 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.65rem 1rem;
+  gap: 0.5rem 0.8rem;
 }
 
 .profile-actions {
-  margin-top: 1.75rem;
+  margin-top: 1.15rem;
 }
 
 .profile-button,
@@ -83,15 +83,15 @@
 .project-card__footer a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  font-size: 0.9375rem;
+  min-height: 36px;
+  font-size: 0.88rem;
   font-weight: 650;
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
 .home-profile .profile-button {
   justify-content: center;
-  padding: 0.65rem 1rem;
+  padding: 0.45rem 0.85rem;
   border: 1px solid var(--global-border-color);
   border-radius: 8px;
   color: var(--global-text-color);
@@ -113,24 +113,24 @@
 .profile-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 1.5rem;
-  margin: 1rem 0 var(--profile-space);
-  padding: 0.45rem 0;
+  gap: 0 1.15rem;
+  margin: 0.65rem 0 var(--profile-space);
+  padding: 0.25rem 0;
   border-bottom: 1px solid var(--global-border-color);
 }
 
 .profile-nav a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  font-size: 0.9375rem;
+  min-height: 36px;
+  font-size: 0.88rem;
   font-weight: 650;
   text-decoration: none;
 }
 
 .profile-section {
   margin-bottom: var(--profile-space);
-  scroll-margin-top: 6rem;
+  scroll-margin-top: 4.75rem;
 }
 
 .profile-section__heading {
@@ -138,21 +138,21 @@
   flex-wrap: wrap;
   align-items: end;
   justify-content: space-between;
-  gap: 0.5rem 1rem;
-  margin-bottom: 1.5rem;
+  gap: 0.4rem 0.85rem;
+  margin-bottom: 0.95rem;
 }
 
 .home-profile .profile-section__heading h2,
 .home-profile .profile-contact h2 {
   margin: 0;
-  font-size: clamp(1.45rem, 2.5vw, 1.85rem);
-  line-height: 1.4;
+  font-size: clamp(1.2rem, 2vw, 1.48rem);
+  line-height: 1.35;
 }
 
 .profile-section__intro {
-  margin: -0.5rem 0 1.5rem;
+  margin: -0.35rem 0 1rem;
   color: var(--global-text-color-light);
-  font-size: 0.9375rem;
+  font-size: 0.88rem;
 }
 
 .research-list {
@@ -161,16 +161,16 @@
 
 .research-entry {
   display: grid;
-  grid-template-columns: 6.5rem minmax(0, 1fr);
-  gap: 0.4rem 1.25rem;
-  padding: 1.5rem 0;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0.3rem 1rem;
+  padding: 1rem 0;
   border-bottom: 1px solid var(--global-border-color);
 }
 
 .research-entry__topic {
-  padding-top: 0.15rem;
+  padding-top: 0.12rem;
   color: var(--site-accent);
-  font-size: 0.9375rem;
+  font-size: 0.86rem;
   font-weight: 700;
 }
 
@@ -179,9 +179,9 @@
 }
 
 .home-profile .research-entry h3 {
-  margin: 0 0 0.65rem;
-  font-size: clamp(1.125rem, 2vw, 1.35rem);
-  line-height: 1.55;
+  margin: 0 0 0.42rem;
+  font-size: clamp(1rem, 1.6vw, 1.16rem);
+  line-height: 1.45;
 }
 
 .research-entry h3 a {
@@ -194,19 +194,19 @@
 }
 
 .research-entry__body > p {
-  margin: 0 0 0.65rem;
-  font-size: 1rem;
-  line-height: 1.85;
+  margin: 0 0 0.45rem;
+  font-size: 0.92rem;
+  line-height: 1.72;
 }
 
 .home-profile .research-entry__evidence {
   margin-bottom: 0;
   color: var(--global-text-color-light);
-  font-size: 0.875rem;
+  font-size: 0.84rem;
 }
 
 .research-entry__evidence span {
-  margin-right: 0.65rem;
+  margin-right: 0.55rem;
   color: var(--global-text-color);
   font-weight: 650;
 }
@@ -217,8 +217,8 @@
 }
 
 .research-note {
-  margin-top: 1.5rem;
-  padding: 1rem 1.25rem;
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
   border-left: 3px solid var(--site-accent);
   background: var(--site-accent-soft);
 }
@@ -228,49 +228,49 @@
 }
 
 .research-note p {
-  margin: 0.45rem 0 0;
-  font-size: 0.9375rem;
+  margin: 0.35rem 0 0;
+  font-size: 0.88rem;
 }
 
 .opensource-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.85rem;
 }
 
 .opensource-card {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 1.25rem;
+  padding: 1rem;
   border: 1px solid var(--global-border-color);
   border-radius: 12px;
   background: var(--site-surface);
 }
 
 .home-profile .opensource-card__area {
-  margin: 0 0 0.65rem;
+  margin: 0 0 0.42rem;
   color: var(--site-accent);
-  font-size: 0.875rem;
+  font-size: 0.8rem;
   font-weight: 650;
 }
 
 .home-profile .opensource-card h3 {
-  margin: 0 0 0.75rem;
-  font-size: 1.125rem;
-  line-height: 1.55;
+  margin: 0 0 0.5rem;
+  font-size: 1.02rem;
+  line-height: 1.45;
 }
 
 .opensource-card > p {
-  margin: 0 0 1rem;
-  font-size: 0.9375rem;
-  line-height: 1.8;
+  margin: 0 0 0.7rem;
+  font-size: 0.88rem;
+  line-height: 1.68;
 }
 
 .project-stage {
   color: var(--global-text-color-light);
-  font-size: 0.875rem;
-  line-height: 1.65;
+  font-size: 0.82rem;
+  line-height: 1.55;
 }
 
 .project-stage strong {
@@ -282,45 +282,47 @@
 .opensource-card__links {
   justify-content: space-between;
   margin-top: auto;
-  padding-top: 0.5rem;
+  padding-top: 0.4rem;
   border-top: 1px solid var(--global-border-color);
 }
 
 .profile-background {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(13rem, 1fr);
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 .profile-background p {
-  margin: 0 0 1rem;
+  margin: 0 0 0.75rem;
+  font-size: 0.92rem;
+  line-height: 1.72;
 }
 
 .profile-interests {
   margin: 0;
-  padding: 1rem 1.25rem;
+  padding: 0.8rem 1rem;
   border-left: 1px solid var(--global-border-color);
 }
 
 .profile-interests div + div {
-  margin-top: 1rem;
+  margin-top: 0.75rem;
 }
 
 .profile-interests dt {
-  font-size: 0.9375rem;
+  font-size: 0.88rem;
   font-weight: 700;
 }
 
 .profile-interests dd {
-  margin: 0.25rem 0 0;
+  margin: 0.2rem 0 0;
   color: var(--global-text-color-light);
-  font-size: 0.875rem;
+  font-size: 0.82rem;
 }
 
 .profile-updates {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
 .profile-timeline {
@@ -330,37 +332,37 @@
 }
 
 .profile-timeline li {
-  padding: 0.85rem 0;
+  padding: 0.65rem 0;
   border-bottom: 1px solid var(--global-border-color);
 }
 
 .profile-timeline time {
   color: var(--global-text-color-light);
-  font-size: 0.875rem;
+  font-size: 0.82rem;
   font-variant-numeric: tabular-nums;
 }
 
 .profile-timeline p {
-  margin: 0.35rem 0 0;
-  font-size: 0.9375rem;
-  line-height: 1.8;
+  margin: 0.25rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.68;
 }
 
 .profile-history {
-  margin-top: 0.75rem;
+  margin-top: 0.55rem;
 }
 
 .profile-history summary {
-  min-height: 44px;
-  padding: 0.55rem 0;
+  min-height: 36px;
+  padding: 0.4rem 0;
   color: var(--site-accent);
-  font-size: 0.9375rem;
+  font-size: 0.88rem;
   cursor: pointer;
 }
 
 .profile-writing-note {
   color: var(--global-text-color-light);
-  font-size: 0.9375rem;
+  font-size: 0.88rem;
 }
 
 .profile-contact {
@@ -368,31 +370,31 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem 2rem;
-  padding: 1.75rem 0;
+  gap: 0.85rem 1.5rem;
+  padding: 1.25rem 0;
   border-top: 1px solid var(--global-border-color);
 }
 
 .profile-contact p:last-child {
-  margin: 0.75rem 0 0;
+  margin: 0.5rem 0 0;
   color: var(--global-text-color-light);
-  font-size: 0.9375rem;
+  font-size: 0.88rem;
 }
 
 .project-card__tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
-  margin-top: 1rem;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
 }
 
 .project-card .meta-chip {
-  font-size: 0.875rem;
+  font-size: 0.78rem;
 }
 
 .project-card__footer {
   justify-content: space-between;
-  gap: 0.5rem 1rem;
+  gap: 0.45rem 0.85rem;
 }
 
 @media (max-width: 1100px) {
@@ -404,22 +406,31 @@
   .profile-interests {
     border-left: 0;
     border-top: 1px solid var(--global-border-color);
-    padding: 1rem 0 0;
+    padding: 0.85rem 0 0;
   }
 }
 
 @media (max-width: 600px) {
   .home-profile .profile-hero h2 {
-    font-size: clamp(1.65rem, 7vw, 2.15rem);
+    font-size: clamp(1.38rem, 6vw, 1.75rem);
   }
 
   .profile-hero {
-    padding: 1.25rem;
+    padding: 0.95rem;
+  }
+
+  .profile-button,
+  .profile-text-link,
+  .profile-nav a,
+  .research-entry__link,
+  .opensource-card__links a,
+  .project-card__footer a {
+    min-height: 40px;
   }
 
   .research-entry {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.6rem;
+    gap: 0.45rem;
   }
 
   .research-entry__link {
@@ -428,11 +439,11 @@
 
   .profile-nav {
     justify-content: space-between;
-    gap: 0 0.75rem;
+    gap: 0 0.65rem;
   }
 
   .profile-actions .profile-button {
-    flex: 1 1 10rem;
+    flex: 1 1 9.5rem;
   }
 
   .profile-contact .profile-button {

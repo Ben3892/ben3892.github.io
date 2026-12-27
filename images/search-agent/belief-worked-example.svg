@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 660" width="1120" height="660" role="img" aria-labelledby="we-title we-desc">
+  <title id="we-title">3 跳推理轨迹的 4 态信念转移与 5 类原子样本拆解示意</title>
+  <desc id="we-desc">以 3 跳 Wikipedia 检索问题为例，演示 Turn 1 到 Turn 3 中隐实体 E1、E2、E3 经 null、hypothesis、commit 与 reject 状态流转，并从同一条轨迹拆解出 T1 到 T5 五类原子训练样本。</desc>
+  <defs>
+    <style>
+      .f { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+    <marker id="we-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/>
+    </marker>
+    <marker id="we-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Outer card -->
+  <rect x="2" y="2" width="1116" height="656" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="2" y="2" width="1116" height="68" rx="18" fill="#f8fafc"/>
+  <rect x="2" y="52" width="1116" height="18" fill="#f8fafc"/>
+  <line x1="2" y1="70" x2="1118" y2="70" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="28" y="34" class="f" font-size="18.5" font-weight="700" fill="#0f172a">Worked Example：一条 3 跳轨迹如何拆解为 5 类原子样本</text>
+  <text x="28" y="56" class="f" font-size="12.3" fill="#475569">隐实体链 E₁（导演）→ E₂（本科高校）→ E₃（主校区所属伦敦自治市）；全程记录 null / hypothesis / commit / reject 转移</text>
+  <rect x="936" y="20" width="156" height="28" rx="14" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="1014" y="39" text-anchor="middle" class="f" font-size="11.8" font-weight="600" fill="#1d4ed8">设计示意 · 非实测结果</text>
+
+  <!-- Question Banner -->
+  <rect x="26" y="84" width="1068" height="36" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="42" y="107" class="f" font-size="12.3" font-weight="700" fill="#1e40af">示例问题 q：</text>
+  <text x="122" y="107" class="f" font-size="12.2" fill="#1e293b">2010 年电影《盗梦空间》的导演曾就读于伦敦一所大学并修读英国文学；该校主校区位于伦敦哪个自治市（Borough）？</text>
+
+  <!-- ================= UPPER: 3 TURNS ================= -->
+  <!-- Turn 1 -->
+  <rect x="26" y="134" width="336" height="218" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="40" y="146" width="66" height="22" rx="11" fill="#2563eb"/>
+  <text x="73" y="161" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#ffffff">Turn 1</text>
+  <rect x="114" y="146" width="76" height="22" rx="6" fill="#e2e8f0"/>
+  <text x="152" y="161" text-anchor="middle" class="mono" font-size="10.8" font-weight="600" fill="#0f172a">/search</text>
+  <text x="200" y="161" class="f" font-size="11.5" font-weight="600" fill="#334155">定位导演与候选</text>
+
+  <rect x="40" y="176" width="308" height="46" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="50" y="194" class="mono" font-size="10.3" fill="#1d4ed8">Q: Inception 2010 film director</text>
+  <text x="50" y="213" class="f" font-size="11.2" fill="#475569">命中 Inception 摘要：导演为 Nolan，曾在伦敦读大学</text>
+
+  <text x="42" y="242" class="f" font-size="11.5" font-weight="700" fill="#1e293b">信念状态更新：</text>
+  <!-- E1 -->
+  <rect x="40" y="250" width="308" height="26" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="50" y="267" class="mono" font-size="10.8" font-weight="700" fill="#065f46">E₁ Nolan</text>
+  <text x="196" y="267" class="mono" font-size="10.5" font-weight="600" fill="#047857">null → commit</text>
+  <!-- E2 -->
+  <rect x="40" y="282" width="308" height="26" rx="6" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+  <text x="50" y="299" class="mono" font-size="10.8" font-weight="700" fill="#92400e">E₂ UCL / KCL</text>
+  <text x="196" y="299" class="mono" font-size="10.5" font-weight="600" fill="#b45309">null → hypothesis</text>
+  <!-- E3 -->
+  <rect x="40" y="314" width="308" height="26" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="50" y="331" class="mono" font-size="10.8" font-weight="700" fill="#475569">E₃ 伦敦自治市</text>
+  <text x="196" y="331" class="mono" font-size="10.5" fill="#64748b">保持 null</text>
+
+  <!-- Arrow T1 -> T2 -->
+  <line x1="362" y1="243" x2="388" y2="243" stroke="#2563eb" stroke-width="2" marker-end="url(#we-blue)"/>
+
+  <!-- Turn 2 -->
+  <rect x="392" y="134" width="336" height="218" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="406" y="146" width="66" height="22" rx="11" fill="#2563eb"/>
+  <text x="439" y="161" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#ffffff">Turn 2</text>
+  <rect x="480" y="146" width="62" height="22" rx="6" fill="#e2e8f0"/>
+  <text x="511" y="161" text-anchor="middle" class="mono" font-size="10.8" font-weight="600" fill="#0f172a">/visit</text>
+  <text x="552" y="161" class="f" font-size="11.5" font-weight="600" fill="#334155">页面核验并分流</text>
+
+  <rect x="406" y="176" width="308" height="46" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="416" y="194" class="mono" font-size="10.1" fill="#1d4ed8">visit(Christopher_Nolan, "English lit")</text>
+  <text x="416" y="213" class="f" font-size="11.2" fill="#475569">精排段落写明：在 UCL 修读英国文学（排除 KCL）</text>
+
+  <text x="408" y="242" class="f" font-size="11.5" font-weight="700" fill="#1e293b">信念状态更新（触发证实与排除）：</text>
+  <!-- E2 commit -->
+  <rect x="406" y="250" width="308" height="26" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="416" y="267" class="mono" font-size="10.8" font-weight="700" fill="#065f46">E₂ UCL</text>
+  <text x="546" y="267" class="mono" font-size="10.5" font-weight="600" fill="#047857">hypothesis → commit</text>
+  <!-- E2 reject -->
+  <rect x="406" y="282" width="308" height="26" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+  <text x="416" y="299" class="mono" font-size="10.8" font-weight="700" fill="#991b1b">E₂ KCL</text>
+  <text x="546" y="299" class="mono" font-size="10.5" font-weight="600" fill="#b91c1c">hypothesis → reject</text>
+  <!-- E3 -->
+  <rect x="406" y="314" width="308" height="26" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="416" y="331" class="mono" font-size="10.8" font-weight="700" fill="#475569">E₃ 缺口聚焦</text>
+  <text x="546" y="331" class="f" font-size="10.8" fill="#64748b">待查 UCL 主校区位置</text>
+
+  <!-- Arrow T2 -> T3 -->
+  <line x1="728" y1="243" x2="754" y2="243" stroke="#2563eb" stroke-width="2" marker-end="url(#we-blue)"/>
+
+  <!-- Turn 3 -->
+  <rect x="758" y="134" width="336" height="218" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="772" y="146" width="66" height="22" rx="11" fill="#0f766e"/>
+  <text x="805" y="161" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#ffffff">Turn 3</text>
+  <rect x="846" y="146" width="110" height="22" rx="6" fill="#e2e8f0"/>
+  <text x="901" y="161" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#0f172a">/search_chunks</text>
+  <text x="966" y="161" class="f" font-size="11.5" font-weight="600" fill="#334155">确认终态作答</text>
+
+  <rect x="772" y="176" width="308" height="46" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="782" y="194" class="mono" font-size="10.1" fill="#1d4ed8">Q: UCL main campus London borough</text>
+  <text x="782" y="213" class="f" font-size="11.2" fill="#475569">命中 UCL 段落：主校区 Bloomsbury 位于 Camden</text>
+
+  <text x="774" y="242" class="f" font-size="11.5" font-weight="700" fill="#1e293b">终态确认与输出：</text>
+  <!-- E3 commit -->
+  <rect x="772" y="250" width="308" height="26" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="782" y="267" class="mono" font-size="10.8" font-weight="700" fill="#065f46">E₃ Camden</text>
+  <text x="932" y="267" class="mono" font-size="10.5" font-weight="600" fill="#047857">null → commit</text>
+  <!-- Final answer -->
+  <rect x="772" y="284" width="308" height="56" rx="7" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="782" y="304" class="f" font-size="11.3" font-weight="700" fill="#1e40af">完整证据链闭合（3 篇独立文档）：</text>
+  <text x="782" y="325" class="mono" font-size="10.2" fill="#1e293b">Inception → Nolan → UCL → Camden</text>
+
+  <!-- Connector down to atomic tasks -->
+  <line x1="560" y1="352" x2="560" y2="378" stroke="#2563eb" stroke-width="2" marker-end="url(#we-blue)"/>
+
+  <!-- ================= LOWER: 5 EXTRACTED ATOMIC SAMPLES ================= -->
+  <rect x="26" y="382" width="1068" height="232" rx="12" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.3"/>
+  <text x="42" y="405" class="f" font-size="14" font-weight="700" fill="#0f172a">从上述同一条轨迹拆解出的 5 类原子训练样本（Mid-training 独立监督单元）</text>
+
+  <!-- Row 1: T1, T2, T3 -->
+  <rect x="42" y="418" width="336" height="86" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="52" y="427" width="176" height="20" rx="5" fill="#eff6ff"/>
+  <text x="60" y="441" class="mono" font-size="10.5" font-weight="700" fill="#1d4ed8">T1 Belief Classification</text>
+  <text x="52" y="464" class="f" font-size="11.2" fill="#334155">输入：Turn 2 上下文 + 历史信念（E₂=hyp）</text>
+  <text x="52" y="484" class="f" font-size="11.2" font-weight="600" fill="#0f172a">目标：输出 UCL=commit, KCL=reject, E₃=null</text>
+
+  <rect x="392" y="418" width="336" height="86" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="402" y="427" width="186" height="20" rx="5" fill="#ecfdf5"/>
+  <text x="410" y="441" class="mono" font-size="10.5" font-weight="700" fill="#065f46">T2 Grounding (→commit)</text>
+  <text x="402" y="464" class="f" font-size="11.2" fill="#334155">输入：Turn 1 片段 + 线索「《盗梦空间》导演」</text>
+  <text x="402" y="484" class="f" font-size="11.2" font-weight="600" fill="#0f172a">目标：确认并定位实体 Christopher Nolan</text>
+
+  <rect x="742" y="418" width="336" height="86" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="752" y="427" width="194" height="20" rx="5" fill="#ecfdf5"/>
+  <text x="760" y="441" class="mono" font-size="10.5" font-weight="700" fill="#065f46">T3 Verify (hyp→com/rej)</text>
+  <text x="752" y="464" class="f" font-size="11.2" fill="#334155">输入：/visit 段落 + 匿名描述「修读英国文学的高校」</text>
+  <text x="752" y="484" class="f" font-size="11.2" font-weight="600" fill="#0f172a">目标：判别 UCL=verified，KCL=reject</text>
+
+  <!-- Row 2: T4, T5 -->
+  <rect x="42" y="516" width="510" height="84" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="52" y="525" width="116" height="20" rx="5" fill="#fffbeb"/>
+  <text x="60" y="539" class="mono" font-size="10.5" font-weight="700" fill="#b45309">T4 Next Focus</text>
+  <text x="178" y="539" class="f" font-size="11" fill="#64748b">下一步搜索规划（自然语言焦点）</text>
+  <text x="52" y="562" class="f" font-size="11.2" fill="#334155">输入压缩状态：已确认 Nolan、UCL；已排除 KCL；当前缺口为 E₃</text>
+  <text x="52" y="583" class="f" font-size="11.2" font-weight="600" fill="#0f172a">目标输出：「确认 UCL 主校区 Bloomsbury 所属的伦敦自治市」</text>
+
+  <rect x="568" y="516" width="510" height="84" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="1.2"/>
+  <rect x="578" y="525" width="174" height="20" rx="5" fill="#fffbeb"/>
+  <text x="586" y="539" class="mono" font-size="10.5" font-weight="700" fill="#b45309">T5 Query Reformulation</text>
+  <text x="762" y="539" class="f" font-size="11" font-weight="600" fill="#b45309">离线索引 Recall 门控入库</text>
+  <text x="578" y="562" class="f" font-size="11.2" fill="#334155">输入同上压缩状态 → 生成查询 "UCL main campus London borough"</text>
+  <text x="578" y="583" class="f" font-size="11.2" font-weight="600" fill="#0f172a">质量门控：回放本地 /search 校验目标证据文档召回率达标后保留</text>
+
+  <!-- Footer -->
+  <text x="28" y="638" class="f" font-size="11.2" fill="#64748b">说明：本例为方法论示意样例，展示实体图多跳轨迹如何通过状态标注转化为可独立验收的原子能力训练数据；端到端训练与评测仍待目标环境验证。</text>
+</svg>

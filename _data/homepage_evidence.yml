@@ -47,7 +47,7 @@ tabs:
       - label: 13 项常规评测 vs 逐项较强基线
         value: 4 项更高 · 1 项持平 · 8 项更低（MBPP +3.60 / RACE −1.91）
       - label: 逐 token 路由对照
-        value: 熵阈值 10.00% / 13.33%；MATH-500 OTMass 74.00% 低于路由 83.20%
+        value: 熵阈值 0.1 / 0.5，AIME 2024 pass@128 分别为 10.00% / 13.33%；MATH-500 OTMass 74.00% 低于路由 83.20%
     method: 从相同的 M₃ checkpoint（24B 总参 / 4.5B 激活）热启续训 100B tokens，通用、数学、代码配比固定为 33% / 40% / 27%。纯蒸馏拟合 DeepSeek V3.1 Base Top-256（温度 1）；领域路由只在通用域用蒸馏，数学与代码保留 NTP。AIME 2024 使用 zero-shot（Top-k=50、Top-p=0.95、温度 1）。
     limit: 公开记录未报告 pass@1 差值的置信区间，不能据此断言路由损害单次作答。pass@128 仅衡量候选池“至少答对一次”的覆盖率，实际部署仍需检验投票或验证器能否选对答案；匹配 33% 全局 KD 权重与随机路由对照仍待目标模型实测。
     links:
@@ -59,26 +59,113 @@ tabs:
         url: https://github.com/Ben3892/domain_routing_distillation
         external: true
 
+  - id: eval-closed-loop
+    label: 评测与数据闭环
+    short_desc: EOS 修复与数学定向采样
+    topic: 数据与评测
+    stage: 受控续训 · arXiv:2606.28471v1
+    title: 同一套能力切片诊断，分别把一次掉分定位到 EOS 监督、把数学弱项定位到数据采样
+    finding: 模型写出正确答案却继续生成时，仅恢复 EOS 监督即让 BBH 从 25.14 回升至 66.44；另一组热启模型上，等预算数学操作组合定向采样将 AIME 2025/2026 pass@128 均从 6.67% 提高至 26.67%。
+    panels:
+      - title: 案例一 · 恢复 EOS 监督前后（表 23、25）
+        scale_note: 比例尺 0–100（BBH 得分与前缀审计比例）
+        badge: BBH +41.30 分
+        badge_tone: positive
+        kind: paired
+        legend:
+          - label: 屏蔽 EOS loss（Base）
+            tone: primary
+          - label: 恢复 EOS loss（Exp）
+            tone: compare
+        rows:
+          - label: BBH 基准得分（续训前 47.27）
+            a_label: 屏蔽
+            a_value: "25.14"
+            a_width: 25.14
+            b_label: 恢复
+            b_value: "66.44"
+            b_width: 66.44
+            delta: "+41.30"
+            delta_tone: pos
+          - label: 金标答案作为前缀命中率
+            a_label: 屏蔽
+            a_value: "69.25%"
+            a_width: 69.25
+            b_label: 恢复
+            b_value: "69.31%"
+            b_width: 69.31
+            delta: "+0.06 pp"
+            delta_tone: pos
+          - label: 前缀命中后的评分器判对率
+            a_label: 屏蔽
+            a_value: "37.34%"
+            a_width: 37.34
+            b_label: 恢复
+            b_value: "99.69%"
+            b_width: 99.69
+            delta: "+62.35 pp"
+            delta_tone: pos
+      - title: 案例二 · 数学操作组合定向采样（表 33）
+        scale_note: 同等 100B 续训预算 · 10B 数学指令子集对照
+        badge: AIME +20.00 pp
+        badge_tone: positive
+        kind: facts
+        rows:
+          - label: MATH500 pass@128（Base vs Exp）
+            value: 77.20% → 81.00%（+3.80 pp）
+            note: Top-10 目标三元组合切片 10/10 提升，均值 +4.47 pp
+          - label: AIME 2025 pass@128（Base vs Exp）
+            value: 6.67% → 26.67%（+20.00 pp）
+            note: 固定 50/30/20 配方与 10B 合成指令预算
+          - label: AIME 2026 pass@128（Base vs Exp）
+            value: 6.67% → 26.67%（+20.00 pp）
+            note: 热启基线为 0.00%，常规续训为 6.67%；pass@1 0.08% → 0.47%
+          - label: 诊断集 few-shot（Fig. 6，arXiv 公开版）
+            value: Top-10 三元组合均值 +0.19 pp（8/10 提升）
+            note: 与 MATH500 pass@128 属不同题集与协议，不能单独分离两者影响
+    highlights:
+      - label: 案例一控制条件（§4.1）
+        value: 200B tokens 续训，保持数据与超参不变，仅恢复 EOS loss；filtered_resps 中位数 96 → 3 字符
+      - label: 案例二控制条件（§4.2）
+        value: 独立热启续训 100B tokens，按式 11 最高阶优先赋权并有界采样 10B 指令（d_max=2）
+      - label: 公开来源与代码
+        value: arXiv:2606.28471v1（表 23/25/28/33、图 6/9）与 data_evaluation_loop
+    method: 两组案例源自公开预印本 arXiv:2606.28471v1，采用各自独立的热启模型与续训预算（案例一 200B tokens；案例二 100B tokens，替换 10B 数学合成指令），均在固定架构、优化器与数据配比（50/30/20）下执行单变量对照。
+    limit: 映射规则用于提出可验证假设而非直接因果声明；两项实验结论均限定于各自热启模型、数据池与评测协议。公开仓库 data_evaluation_loop 覆盖 Data-only MVP、离线判分、pass@k 与 12 条公开响应回放契约，完整训练复现需原始语料与对照 checkpoint。
+    links:
+      - label: 评测诊断闭环
+        url: /portfolio/evaluation-diagnosis-loop/
+      - label: 数学与代码数据流水线
+        url: /portfolio/math-code-data-pipeline/
+      - label: 论文摘要
+        url: /publication/data-and-evaluation-closed-loop/
+      - label: arXiv:2606.28471v1
+        url: https://arxiv.org/html/2606.28471v1
+        external: true
+      - label: 评测闭环仓库
+        url: https://github.com/Ben3892/data_evaluation_loop
+        external: true
+
   - id: teacher-cot
     label: 多 Teacher CoT
-    short_desc: K2.6 vs K3 验证比例与权衡
-    topic: 训练目标
-    stage: 配对轨迹观察 · Off-policy KD
-    title: K3 验证动作比例更低，但轨迹筛选需在“稳定性”与“覆盖率”间权衡
-    finding: 同题比较中，K3 在推理、代码、指令三类任务上的验证比例均低于 K2.6；但学 K3 的学生虽然同题重复答对更少，pass@32 却更高。
+    short_desc: 检查率、混杂与采样权衡
+    topic: 后训练诊断
+    stage: 行为诊断与教师侧评估 · 分层记录
+    title: 同底座学习不同教师会反转排序：动作检查率受长度混杂，学生还存在稳定度与覆盖率权衡
+    finding: K2.6 与 K3 在推理题上的验证动作出现率相差 27 个百分点，但 K3 达到 ≥3,000 tokens 的长推理轨迹中仍有 91% 包含多轮验证；禁用工具事实问答审计进一步说明短轨迹未必更易跳步，而学 K3 的学生在单题稳定度更低的同时拥有更高 pass@32 覆盖。
     panels:
-      - title: 同题轨迹检查动作出现率（K2.6 vs K3）
-        scale_note: 比例尺 0–100%（按任务抽样轨迹）
-        badge: 推理差距 −27 个百分点
+      - title: 教师轨迹动作检查率 · K2.6 vs K3
+        scale_note: 比例尺 0–100%（教师轨迹动作切分观察，非学生得分）
+        badge: 推理差值 −27 pp
         badge_tone: warn
         kind: paired
         legend:
-          - label: Kimi K2.6
+          - label: K2.6 轨迹
             tone: primary
-          - label: Kimi K3
+          - label: K3 轨迹
             tone: compare
         rows:
-          - label: 推理 · 两轮推导验证
+          - label: 推理题（≥2 轮推导→验证）
             a_label: K2.6
             a_value: "78%"
             a_width: 78
@@ -86,7 +173,8 @@ tabs:
             b_value: "51%"
             b_width: 51
             delta: "−27 pp"
-          - label: 代码 · 两轮执行检查
+            delta_tone: neg
+          - label: 代码题（≥2 轮执行→检查）
             a_label: K2.6
             a_value: "78%"
             a_width: 78
@@ -94,7 +182,8 @@ tabs:
             b_value: "61%"
             b_width: 61
             delta: "−17 pp"
-          - label: 指令 · 列约束/起草/核对
+            delta_tone: neg
+          - label: 指令题（列约束→起草→核对）
             a_label: K2.6
             a_value: "77%"
             a_width: 77
@@ -102,36 +191,41 @@ tabs:
             b_value: "69%"
             b_width: 69
             delta: "−8 pp"
-      - title: 混杂检验与训练权衡
-        scale_note: 同题诊断与训练侧观察
-        badge: 避免按单一比例外推
+            delta_tone: neg
+      - title: 混杂控制、配对审计与采样权衡
+        scale_note: 按证据层级分列记录，不与训练后因果混同
+        badge: 非训练因果
         badge_tone: neutral
         kind: facts
         rows:
-          - label: K3 ≥ 3,000 token 推理轨迹
-            value: 91% 含两轮以上推导与验证
-            note: 长度、难度与验证次数共变
-          - label: SimpleQA 禁用工具（35 题配对）
-            value: 缺口 K2.6 4/35 vs K3 3/35
-            note: 短轨迹未表现出更高跳步率
-          - label: 学生重复采样对照（K3 vs K2.6）
-            value: 同题重复答对更少，pass@32 更高
-            note: 单题稳定度与多采样覆盖出现权衡
-          - label: AdvanceIF 与提示词改写
-            value: 提及约束 +5.4 pp · 改写 25/38 胜
-            note: 过滤“电报体”后多项通用评测回升
+          - label: 长度混杂控制（K3 推理 ≥3,000 tokens）
+            value: 91% 仍含 ≥2 轮推导验证
+            note: 长度、难度与检查轮次强共变，不能给所有样本机械追加检查段
+          - label: AdvanceIF 150 题逐项约束对齐
+            value: 学生显式提及对应类别 +5.4 pp
+            note: 教师/学生覆盖 51% vs 52%；单次生成组间观察，非训练因果
+          - label: SimpleQA 禁用工具 35 题配对审计
+            value: 推理缺口 K2.6 4/35 vs K3 3/35
+            note: K3 轨迹更短却未更常跳步，诊断重点转向伪搜索与无依据给答
+          - label: 提示词盲评（教师侧）与重复采样权衡
+            value: 改写盲评 25/38（65.8%）· K3 pass@32 更高
+            note: 固定 K2.6 裁判盲评教师输出；学生侧呈单题稳定度 vs pass@32 权衡
     highlights:
-      - label: 150 题 AdvanceIF 约束覆盖
-        value: GLM 教师 51% vs 学生 52%（总量相近，差距在提及后执行）
-      - label: 关键训练改动
-        value: 筛除“电报体”省略轨迹 + 提示词要求交代推导与约束核对
-      - label: 评测拆解原则
-        value: 教师轨迹评分、学生总分与同题重复答对次数分开记录
-    method: 在离线蒸馏实验里按动作切分 K2.6 与 K3 同题思维链，统计推导验证、代码检查与指令核对出现率；辅以 150 道 AdvanceIF 约束类别逐项判分、35 道禁用工具 SimpleQA 事实依据追踪，以及 K3 提示词改写（固定 K2.6 打分，38 题）。
-    limit: 分任务抽样样本量未列出；轨迹长度与题目难度会同时影响检查次数，不能据此简单给所有示范追加检查段。过滤会改变样本组成，提示词改写（25/38）衡量的是教师输出而非训练后学生，均需等长度同题训练对照验证因果。
+      - label: 三类可复现故障模式
+        value: 推理跳步（「电报体」）、约束软化/草稿漏核对、无依据主动给答
+      - label: 三条可执行数据干预
+        value: 动作规则过滤、System Prompt 约束复查、错因归因拒绝采样
+      - label: 下一步受控验证协议
+        value: 固定题目、答案与有效 token 的三组等长对照（原始 / 安慰剂 / 显式核对）
+    method: 围绕同底座多教师 SFT 排序反转问题，在数学/代码推理、AdvanceIF（150 题）与禁用工具 SimpleQA（35 题配对）上开展同题思维链动作切分与逐项约束核对；K3 系统提示词改写由固定裁判 K2.6 对 38 题教师输出做同题成对盲评，并同步跟踪学生单题重复答对稳定度与 pass@32 覆盖率。
+    limit: 本栏各项数据严格按证据层级分列：K2.6/K3 检查率与长度切片为教师轨迹行为观察；AdvanceIF +5.4 pp 为单次生成按约束类别的组间相关性观察；25/38 为教师侧输出盲评；均不能直接等同于训练后学生因果提升。精确因果收益仍待等长同题安慰剂对照验证。
     links:
-      - label: 查看思维链诊断项目
+      - label: 完整诊断与脱敏样例
         url: /portfolio/teacher-cot-transfer/
+      - label: 蒸馏目标对照
+        url: /portfolio/llm-distillation-objectives/
+      - label: 采样预算复盘
+        url: /blog/routing-pass-k/
 
   - id: rsi-memory
     label: RSI 与实验记忆

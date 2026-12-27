@@ -28,4 +28,4 @@ read_time: false
 
 这个反例只说明原预测在这次复验中没有兑现。19 步目前只有一个种子的记录。要判断记忆能否节约搜索预算，可以让两种策略从相同目标条件出发，分别跑完等预算搜索，记录第一次达到门槛前花掉的训练和采样 token，再在冻结方案后做独立盲测。这项比较尚未完成。
 
-[查看训练框架]({{ '/portfolio/training-experiment-framework/' | relative_url }}) · [CPU 实验记录与命令](https://github.com/Ben3892/nano_model_experiment_framework/pull/5) · [配对与预测逻辑](https://github.com/Ben3892/nano_model_experiment_framework/blob/368c3ca6a6253241a4e9fb08009fa9bad4837e97/src/research/memory.py)
+[查看训练框架]({{ '/portfolio/training-experiment-framework/' | relative_url }}) · [CPU 实验记录与命令](https://github.com/Ben3892/nano_model_experiment_framework/pull/5) · [配对与预测逻辑](https://github.com/Ben3892/nano_model_experiment_framework/blob/a9c43405a2520ffdf31ec0d3228179145209c629/src/research/memory.py)

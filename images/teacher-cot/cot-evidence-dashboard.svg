@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 568" width="1120" height="568" role="img" aria-labelledby="cev-title cev-desc">
+  <title id="cev-title">多 Teacher 思维链诊断：公开核实证据与采样权衡</title>
+  <desc id="cev-desc">多面板汇总公开核实的思维链诊断观察：左侧对比 K2.6 与 K3 在推理、代码、指令三类任务上的检查动作出现率（78%/78%/77% 对比 51%/61%/69%）及 K3 达到 3000 token 时 91% 的长度混杂控制；右上列出 AdvanceIF 150 题（51% vs 52%，+5.4 pp）、SimpleQA 无工具 35 题配对（4/35 vs 3/35）与 Prompt 改写 K2.6 盲评（25/38）；右下展示单题重复稳定度与 pass@32 覆盖率的采样权衡。</desc>
+  <defs>
+    <style>
+      .f { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Outer card -->
+  <rect x="2" y="2" width="1116" height="564" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="2" y="2" width="1116" height="68" rx="18" fill="#f8fafc"/>
+  <rect x="2" y="52" width="1116" height="18" fill="#f8fafc"/>
+  <line x1="2" y1="70" x2="1118" y2="70" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="28" y="34" class="f" font-size="18.5" font-weight="700" fill="#0f172a">多 Teacher 思维链诊断：公开核实观察与采样权衡</text>
+  <text x="28" y="56" class="f" font-size="12.3" fill="#475569">按证据层级分栏呈现：教师轨迹检查率、混杂控制、配对审计、教师侧盲评与学生侧重复采样取舍</text>
+  <rect x="916" y="20" width="176" height="28" rx="14" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="1004" y="39" text-anchor="middle" class="f" font-size="11.6" font-weight="600" fill="#1d4ed8">Evidence &amp; Trade-off</text>
+
+  <!-- ================= LEFT PANEL: K2.6 vs K3 CHECK RATES ================= -->
+  <rect x="26" y="86" width="536" height="426" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="44" y="112" class="f" font-size="14.5" font-weight="700" fill="#0f172a">A. K2.6 vs K3 三类任务检查动作出现率（%）</text>
+  <rect x="434" y="95" width="112" height="22" rx="11" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="490" y="110" text-anchor="middle" class="f" font-size="10.8" font-weight="700" fill="#1d4ed8">教师轨迹观察</text>
+
+  <!-- Legend -->
+  <rect x="44" y="128" width="14" height="10" rx="2" fill="#2563eb"/>
+  <text x="64" y="137" class="mono" font-size="11.5" font-weight="700" fill="#1e293b">K2.6</text>
+  <rect x="116" y="128" width="14" height="10" rx="2" fill="#d97706"/>
+  <text x="136" y="137" class="mono" font-size="11.5" font-weight="700" fill="#1e293b">K3</text>
+  <text x="166" y="137" class="f" font-size="11" fill="#64748b">（各任务抽样轨迹出现比例；未披露单任务样本量）</text>
+
+  <!-- Plot Grid (x=196..496 => width 300px, 1% = 3.0px) -->
+  <line x1="196" y1="154" x2="196" y2="352" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="271" y1="154" x2="271" y2="352" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="346" y1="154" x2="346" y2="352" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="421" y1="154" x2="421" y2="352" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="496" y1="154" x2="496" y2="352" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <!-- X-axis ticks -->
+  <text x="196" y="368" text-anchor="middle" class="mono" font-size="10.5" fill="#64748b">0%</text>
+  <text x="271" y="368" text-anchor="middle" class="mono" font-size="10.5" fill="#64748b">25%</text>
+  <text x="346" y="368" text-anchor="middle" class="mono" font-size="10.5" fill="#64748b">50%</text>
+  <text x="421" y="368" text-anchor="middle" class="mono" font-size="10.5" fill="#64748b">75%</text>
+  <text x="496" y="368" text-anchor="middle" class="mono" font-size="10.5" fill="#64748b">100%</text>
+
+  <!-- Group 1: Reasoning (78% vs 51%) -->
+  <text x="186" y="182" text-anchor="end" class="f" font-size="12" font-weight="700" fill="#1e293b">推理任务</text>
+  <text x="186" y="198" text-anchor="end" class="f" font-size="10.5" fill="#64748b">≥2 轮推导→验证</text>
+  <rect x="196" y="164" width="234" height="16" rx="4" fill="#2563eb"/>
+  <text x="438" y="176" class="mono" font-size="11.5" font-weight="700" fill="#1d4ed8">78%</text>
+  <rect x="196" y="186" width="153" height="16" rx="4" fill="#d97706"/>
+  <text x="357" y="198" class="mono" font-size="11.5" font-weight="700" fill="#b45309">51% (−27 pp)</text>
+
+  <!-- Group 2: Code (78% vs 61%) -->
+  <text x="186" y="248" text-anchor="end" class="f" font-size="12" font-weight="700" fill="#1e293b">代码任务</text>
+  <text x="186" y="264" text-anchor="end" class="f" font-size="10.5" fill="#64748b">≥2 轮执行→检查</text>
+  <rect x="196" y="230" width="234" height="16" rx="4" fill="#2563eb"/>
+  <text x="438" y="242" class="mono" font-size="11.5" font-weight="700" fill="#1d4ed8">78%</text>
+  <rect x="196" y="252" width="183" height="16" rx="4" fill="#d97706"/>
+  <text x="387" y="264" class="mono" font-size="11.5" font-weight="700" fill="#b45309">61% (−17 pp)</text>
+
+  <!-- Group 3: Instruction (77% vs 69%) -->
+  <text x="186" y="314" text-anchor="end" class="f" font-size="12" font-weight="700" fill="#1e293b">指令遵循</text>
+  <text x="186" y="330" text-anchor="end" class="f" font-size="10.5" fill="#64748b">列约束→起草→核对</text>
+  <rect x="196" y="296" width="231" height="16" rx="4" fill="#2563eb"/>
+  <text x="435" y="308" class="mono" font-size="11.5" font-weight="700" fill="#1d4ed8">77%</text>
+  <rect x="196" y="318" width="207" height="16" rx="4" fill="#d97706"/>
+  <text x="411" y="330" class="mono" font-size="11.5" font-weight="700" fill="#b45309">69% (−8 pp)</text>
+
+  <!-- Confounder Control Box -->
+  <rect x="44" y="388" width="500" height="106" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <rect x="58" y="400" width="126" height="22" rx="11" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.9"/>
+  <text x="121" y="415" text-anchor="middle" class="f" font-size="11" font-weight="700" fill="#92400e">长度与难度混杂控制</text>
+  <text x="58" y="452" class="mono" font-size="24" font-weight="800" fill="#b45309">91%</text>
+  <text x="124" y="445" class="f" font-size="12" font-weight="700" fill="#78350f">K3 推理轨迹达到 ≥ 3,000 tokens 时的 ≥2 轮验证率</text>
+  <text x="124" y="466" class="f" font-size="11.2" fill="#92400e">说明长度、题目难度与检查轮次强共变：仅凭总体比例差</text>
+  <text x="124" y="483" class="f" font-size="11.2" fill="#92400e">不足以给所有示范机械追加检查段，需控制长度做同题干预。</text>
+
+  <!-- ================= RIGHT TOP PANEL: 3 AUDIT CARDS ================= -->
+  <rect x="580" y="86" width="514" height="256" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="598" y="112" class="f" font-size="14.5" font-weight="700" fill="#0f172a">B. 配对诊断与教师侧盲评核心观测</text>
+
+  <!-- Card B1: AdvanceIF -->
+  <rect x="596" y="126" width="482" height="64" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="610" y="147" class="f" font-size="12.2" font-weight="700" fill="#0f172a">AdvanceIF 150 题 · 约束类别显式提及</text>
+  <rect x="974" y="133" width="92" height="20" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="0.9"/>
+  <text x="1020" y="147" text-anchor="middle" class="f" font-size="10.4" font-weight="700" fill="#1d4ed8">单次组间观察</text>
+  <text x="610" y="167" class="f" font-size="11.3" fill="#334155">GLM 教师 / 学生约束覆盖相近（51% vs 52%）；学生显式提及对应</text>
+  <text x="610" y="183" class="f" font-size="11.3" font-weight="700" fill="#065f46">类别时逐项通过率 +5.4 pp（扣除模型整体水平；教师未见同等关联）</text>
+
+  <!-- Card B2: SimpleQA 35 pairs -->
+  <rect x="596" y="198" width="482" height="64" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="610" y="219" class="f" font-size="12.2" font-weight="700" fill="#0f172a">SimpleQA 无工具 35 题配对审计</text>
+  <rect x="974" y="205" width="92" height="20" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="0.9"/>
+  <text x="1020" y="219" text-anchor="middle" class="f" font-size="10.4" font-weight="700" fill="#92400e">反直觉证伪</text>
+  <text x="610" y="239" class="f" font-size="11.3" fill="#334155">同题推理缺口标注：K2.6 为 4/35，严格提示词 K3 为 3/35。</text>
+  <text x="610" y="255" class="f" font-size="11.3" fill="#475569">K3 轨迹更短但缺口未增多 → 诊断重心转向追踪无依据伪搜索引入。</text>
+
+  <!-- Card B3: Prompt Rewrite 25/38 -->
+  <rect x="596" y="270" width="482" height="60" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="610" y="291" class="f" font-size="12.2" font-weight="700" fill="#0f172a">K3 系统提示词改写 · 固定 K2.6 裁判成对盲评</text>
+  <rect x="974" y="277" width="92" height="20" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="0.9"/>
+  <text x="1020" y="291" text-anchor="middle" class="f" font-size="10.4" font-weight="700" fill="#065f46">教师侧评估</text>
+  <text x="610" y="314" class="f" font-size="11.5" font-weight="700" fill="#065f46">25 / 38 题（65.8%）改写版得分更高</text>
+  <text x="830" y="314" class="f" font-size="11.1" fill="#64748b">（衡量教师输出，非学生训练增益）</text>
+
+  <!-- ================= RIGHT BOTTOM PANEL: SAMPLING TRADE-OFF ================= -->
+  <rect x="580" y="356" width="514" height="156" rx="12" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.3"/>
+  <text x="598" y="382" class="f" font-size="14.5" font-weight="700" fill="#0f172a">C. 重复采样权衡：稳定度 vs pass@32 覆盖</text>
+  <rect x="974" y="365" width="104" height="22" rx="11" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="1026" y="380" text-anchor="middle" class="f" font-size="10.8" font-weight="700" fill="#1d4ed8">学生侧重复采样</text>
+
+  <!-- Subcard Left -->
+  <rect x="596" y="396" width="234" height="82" rx="9" fill="#ffffff" stroke="#93c5fd" stroke-width="1.1"/>
+  <rect x="608" y="406" width="92" height="20" rx="5" fill="#eff6ff"/>
+  <text x="654" y="420" text-anchor="middle" class="f" font-size="11" font-weight="700" fill="#1d4ed8">学 K2.6 的学生</text>
+  <text x="608" y="443" class="f" font-size="11.5" font-weight="700" fill="#0f172a">单题重复答对次数更高</text>
+  <text x="608" y="463" class="f" font-size="11" fill="#475569">更偏向单次生成稳定性与一致输出</text>
+
+  <!-- Subcard Right -->
+  <rect x="844" y="396" width="234" height="82" rx="9" fill="#ffffff" stroke="#fcd34d" stroke-width="1.1"/>
+  <rect x="856" y="406" width="84" height="20" rx="5" fill="#fffbeb"/>
+  <text x="898" y="420" text-anchor="middle" class="f" font-size="11" font-weight="700" fill="#b45309">学 K3 的学生</text>
+  <text x="856" y="443" class="f" font-size="11.5" font-weight="700" fill="#0f172a">pass@32 题目覆盖率更高</text>
+  <text x="856" y="463" class="f" font-size="11" fill="#475569">单题稳定度更低，但多采样上限更高</text>
+
+  <text x="598" y="499" class="f" font-size="11.2" fill="#475569">选型结论：评估一批教师轨迹是否适配训练，须同时记录单题稳定度与 pass@k 覆盖。</text>
+
+  <!-- Footer -->
+  <text x="28" y="544" class="f" font-size="11.2" fill="#64748b">证据边界说明：面板 A/B 属行为观察、配对审计与教师侧盲评；面板 C 属学生重复采样对照。上述记录均已脱敏，不含未授权内部指标。</text>
+</svg>

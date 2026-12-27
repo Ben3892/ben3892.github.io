@@ -187,6 +187,7 @@ exclude:
   - talkmap.ipynb
   - talkmap_out.ipynb
   - markdown_generator
+  - agentprobe/AgentProbe.zip
   - files/paper1.pdf
   - files/paper2.pdf
   - files/paper3.pdf

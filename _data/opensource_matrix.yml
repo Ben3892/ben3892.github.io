@@ -5,7 +5,7 @@ repos:
     title: 领域路由蒸馏配置与实验启动器
     topic: 训练目标
     area: 训练目标
-    summary: 提供领域路由、全局混合与随机路由 matched controls 的实验配置矩阵，以及 1B 代理模型超参预测脚本。
+    summary: 提供领域路由、全局混合与随机路由 matched controls 的实验配置矩阵，以及超参回归脚本。
     stage_summary: 主线 100B 目标续训已验证，仓库 matched controls 待目标实测
     project_url: /portfolio/llm-distillation-objectives/
     repo_url: https://github.com/Ben3892/domain_routing_distillation
@@ -17,12 +17,12 @@ repos:
       offline:
         level: verified
         label: 已通过
-        detail: CPU smoke / 1B 代理 256 组
+        detail: CPU 合成 smoke 和超参回归单测通过
       target:
         level: partial
         label: 部分验证
         detail: 主线已测，matched controls 待测
-    boundary: 领域路由主线已在 24B/4.5B 目标模型完成 100B tokens 续训；仓库新增的全局混合与随机路由对照仅完成 CPU 合成 smoke。
+    boundary: 领域路由主线已在 24B/4.5B 目标模型完成 100B tokens 续训；仓库新增的全局混合与随机路由对照及超参回归脚本仅通过 CPU 合成 smoke 与单测，尚未在目标模型实测。
 
   - id: AgentProbe
     name: AgentProbe
@@ -51,27 +51,27 @@ repos:
 
   - id: data_evaluation_loop
     name: data_evaluation_loop
-    title: 能力诊断与题级评测闭环
+    title: 数据任务闭环与题级评测系统
     topic: 数据与评测
-    area: 评测诊断
-    summary: 记录能力切片、过程标注和重复作答，支持 AIME 0–999 整数判分、公开响应回放与 pass@k 宏平均。
-    stage_summary: 已提供公开响应回放与契约校验
+    area: 数据与评测闭环
+    summary: 提供数据任务闭环 MVP（知识点合成、两级过滤与有界预算投影）及题级评测闭环，支持 AIME 0–999 整数判分、公开响应回放与无偏 pass@k。
+    stage_summary: 已通过离线单测与公开响应回放契约校验
     project_url: /portfolio/evaluation-diagnosis-loop/
     repo_url: https://github.com/Ben3892/data_evaluation_loop
     statuses:
       interface:
         level: verified
         label: 已通过
-        detail: 题级契约、答案提取与 pass@k
+        detail: Data-only MVP、题级契约、答案提取与 pass@k
       offline:
         level: verified
         label: 已通过
-        detail: AIME 2024 小切片 12 条回放
+        detail: 离线夹具单测与 AIME 2024 12 条公开回放
       target:
         level: pending
         label: 待验收
-        detail: 完整榜单与论文训练归因需外部产物
-    boundary: 公开小切片（2 道真题 × 2 模型 × 3 次采样）完成回归验收；完整榜单复现与训练归因仍需冻结题表、对照 checkpoint 与完整日志。
+        detail: 生产沙箱、完整榜单与论文训练归因需外部产物
+    boundary: 离线数据任务契约单测与 AIME 2024 公开小切片（2 题 × 2 模型 × 3 次采样）已回归验收；代码仅做静态 AST 检查，完整榜单复现与论文训练归因需外部隔离沙箱、冻结题表与对照 checkpoint。
 
   - id: nano_model_experiment_framework
     name: nano_model_experiment_framework
@@ -99,24 +99,24 @@ repos:
 
   - id: search_agent_environment
     name: search_agent_environment
-    title: 搜索 Agent 离线检索环境
+    title: 搜索 Agent 离线混合检索与重排环境
     topic: 检索与系统
     area: 检索环境
-    summary: 组合 BM25、Embedding/FAISS 与重排，提供文档与 chunk 检索及页面访问接口。
-    stage_summary: 检索服务已提供，目标环境待验证
+    summary: 组合 bm25s、Qwen3-Embedding/FAISS 量化索引与 SGLang yes/no logprobs 精排，提供 /search、/search_chunks 与 /visit 离线检索接口。
+    stage_summary: 已开源检索重排接口与 Mock 冒烟脚本；端到端待验证
     project_url: /portfolio/search-agent-data-synthesis/
     repo_url: https://github.com/Ben3892/search_agent_environment
     statuses:
       interface:
         level: verified
         label: 已提供
-        detail: /search、/search_chunks、/visit
+        detail: 离线混合检索、精排与页面访问（/search、/search_chunks、/visit）
       offline:
         level: partial
-        label: 方案就绪
-        detail: 分阶段召回/重排验收协议待实测
+        label: 方案与 Mock 就绪
+        detail: 提供 --mock 冒烟脚本；多跳合成与分阶段召回验收待目标环境
       target:
         level: pending
         label: 待验收
-        detail: SGLang GPU 服务与端到端增益待测
-    boundary: 公开代码覆盖离线检索索引与访问接口；固定语料快照的分阶段实测、SGLang GPU 服务部署及端到端多跳搜索增益待目标环境验证。
+        detail: GPU 建库、原子任务课程中训练及 BrowseComp 端到端评测待验证
+    boundary: 已开源离线混合检索、精排与页面访问接口及 CPU Mock 冒烟脚本；全量 Wikipedia GPU 建库、多跳轨迹合成、原子任务课程训练及 BrowseComp 端到端评测待目标环境验证。

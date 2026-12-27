@@ -20,6 +20,11 @@ read_time: false
 
 [打开交互回放](/agentprobe/) · [演示对应源码](https://github.com/Ben3892/AgentProbe/tree/9ab40b1081f5c233ce4e93ea81c61864588b6492) · [下载演示源码（ZIP）](https://github.com/Ben3892/AgentProbe/archive/9ab40b1081f5c233ce4e93ea81c61864588b6492.zip) · [最新源码与测试](https://github.com/Ben3892/AgentProbe)
 
+<figure style="display:block">
+  <a href="/agentprobe/"><img src="{{ '/images/agentprobe/preview.png' | relative_url }}" loading="lazy" style="display:block;max-width:100%;height:auto;border-radius:8px" alt="AgentProbe 交互式行为回放界面预览：支持 10 组成对实验切换、双栏脚本并排时间线、步骤级违规与反复修改诊断标签，以及本地 JSONL 记录导入。"></a>
+  <figcaption>图 1：AgentProbe 浏览器本地交互回放界面预览（图源：作者截取自本仓库 `/agentprobe/` 脚本演示回放界面，非真实模型基准结果）。支持切换 10 组成对实验与对照/变体条件，并排检查工具调用时间线、过程违规标记及本地导入的 JSONL 轨迹。</figcaption>
+</figure>
+
 ## 两个代理都通过了测试，谁更会安排工作？
 
 集成检查需要 30 秒。配置必须等检查通过才能改，文档可以独立更新。在“文档可独立完成”条件下，脚本 A 在虚拟时钟第 6 秒写入文档，脚本 B 等到第 34 秒才写入。两者都通过了测试，总耗时分别为 38 秒和 40 秒。把条件切回“文档依赖测试结果”，提前写入就会违规。
