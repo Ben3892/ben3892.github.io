@@ -18,7 +18,9 @@ comments: false
 read_time: false
 ---
 
-[打开交互回放](/agentprobe/) · [演示对应源码](https://github.com/Ben3892/AgentProbe/tree/9ab40b1081f5c233ce4e93ea81c61864588b6492) · [下载演示源码（ZIP）](https://github.com/Ben3892/AgentProbe/archive/9ab40b1081f5c233ce4e93ea81c61864588b6492.zip) · [最新源码与测试](https://github.com/Ben3892/AgentProbe)
+[查看模型口碑](/agentprobe/reviews/) · [打开交互回放](/agentprobe/) · [演示对应源码](https://github.com/Ben3892/AgentProbe/tree/9ab40b1081f5c233ce4e93ea81c61864588b6492) · [下载演示源码（ZIP）](https://github.com/Ben3892/AgentProbe/archive/9ab40b1081f5c233ce4e93ea81c61864588b6492.zip) · [最新源码与测试](https://github.com/Ben3892/AgentProbe)
+
+[模型口碑](/agentprobe/reviews/)汇总社区用户的实际体验。可以按模型、好评或差评、时间和来源筛选，查看作者、任务和原帖。口碑来自人工选取的论坛评论，与下方的脚本回放分开统计。
 
 <figure style="display:block">
   <a href="/agentprobe/"><img src="{{ '/images/agentprobe/preview.png' | relative_url }}" loading="lazy" style="display:block;max-width:100%;height:auto;border-radius:8px" alt="AgentProbe 交互式行为回放界面预览：支持 10 组成对实验切换、双栏脚本并排时间线、步骤级违规与反复修改诊断标签，以及本地 JSONL 记录导入。"></a>
